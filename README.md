@@ -1,0 +1,191 @@
+# Inteli - Instituto de Tecnologia e Liderança 
+
+<p align="center">
+<a href= "https://www.inteli.edu.br/"><img src="" alt="Inteli - Instituto de Tecnologia e Liderança" border="0" width=40% height=40%></a>
+</p>
+
+<br>
+
+# Arquitetura de software flexível e sustentável
+
+## Grupo Sé
+
+## 👨‍🎓 Integrantes:
+
+<div align="center">
+<table>
+  <tr>
+    <td align="center">
+      <a href="https://www.linkedin.com/in/joao-souza-campos/">
+        <img src="https://media.licdn.com/dms/image/v2/D4D03AQHKwbxIL3V1Mw/profile-displayphoto-shrink_400_400/profile-displayphoto-shrink_400_400/0/1709898966003?e=1762387200&v=beta&t=nRN0fZ-6GAbtsRVYnwUOvgYR92aQiOVf4vkkM7JqQzI" width="100px;" alt="Foto de João Victor de Souza Campos" style="border-radius:50%"/>
+        <br />
+        <b>João Victor de Souza Campos</b>
+      </a>
+      <br />
+      <a href="https://github.com/souzajv">
+        <img src="https://img.shields.io/badge/GitHub-%23121011.svg?logo=github&logoColor=white)" alt="GitHub" height="25"/>
+      </a>
+      <a href="https://www.linkedin.com/in/joao-souza-campos/">
+        <img src="https://custom-icon-badges.demolab.com/badge/LinkedIn-0A66C2?logo=linkedin-white&logoColor=fff" alt="LinkedIn" height="25"/>
+      </a>
+    </td>
+    <td align="center">
+      <a href="https://www.linkedin.com/in/kauanmassuia/">
+        <img src="https://media.licdn.com/dms/image/v2/D4D35AQHSb1a0Y2v5ow/profile-framedphoto-shrink_400_400/B4DZmbl_v2HwAg-/0/1759252053316?e=1761685200&v=beta&t=I9QKKlnQTuysiJZgBZqWwkGXeMVfkdFIAHd3uhdjSL0" width="100px;" alt="Foto de Kauan Massuia" style="border-radius:50%"/>
+        <br />
+        <b>Kauan Massuia</b>
+      </a>
+      <br />
+      <a href="https://github.com/kauanmassuia">
+        <img src="https://img.shields.io/badge/GitHub-%23121011.svg?logo=github&logoColor=white)" alt="GitHub" height="25"/>
+      </a>
+      <a href="https://www.linkedin.com/in/kauanmassuia/">
+        <img src="https://custom-icon-badges.demolab.com/badge/LinkedIn-0A66C2?logo=linkedin-white&logoColor=fff" alt="LinkedIn" height="25"/>
+      </a>
+    </td>
+    <td align="center">
+      <a href="https://www.linkedin.com/in/kauarodrigues/">
+        <img src="https://media.licdn.com/dms/image/v2/D4D03AQF0mKKXHIJR4g/profile-displayphoto-shrink_400_400/B4DZUM8wp8HkAg-/0/1739679010737?e=1762387200&v=beta&t=MNugzRKVrNbOnSaKzYm819UPlCN3OxlnGzj0lc6Ozr4" width="100px;" alt="Foto de Kauã Rodrigues" style="border-radius:50%"/>
+        <br />
+        <b>Kauã Rodrigues</b>
+      </a>
+      <br />
+      <a href="https://github.com/kauarodriguessss">
+        <img src="https://img.shields.io/badge/GitHub-%23121011.svg?logo=github&logoColor=white)" alt="GitHub" height="25"/>
+      </a>
+      <a href="https://www.linkedin.com/in/kauarodrigues/">
+        <img src="https://custom-icon-badges.demolab.com/badge/LinkedIn-0A66C2?logo=linkedin-white&logoColor=fff" alt="LinkedIn" height="25"/>
+      </a>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <a href="https://www.linkedin.com/in/lucas-tort/">
+        <img src="https://media.licdn.com/dms/image/v2/D4D03AQFi2jGB-sFsaA/profile-displayphoto-shrink_400_400/profile-displayphoto-shrink_400_400/0/1713397134880?e=1762387200&v=beta&t=uEWPkiIFkg-n7wBtZwgJWoihGs4ci6RgdJlvCtY3XRM" width="100px;" alt="Foto de Lucas Cozzolino Tort" style="border-radius:50%"/>
+        <br />
+        <b>Lucas Cozzolino Tort</b>
+      </a>
+      <br />
+      <a href="https://github.com/lucastort1">
+        <img src="https://img.shields.io/badge/GitHub-%23121011.svg?logo=github&logoColor=white)" alt="GitHub" height="25"/>
+      </a>
+      <a href="https://www.linkedin.com/in/lucas-tort/">
+        <img src="https://custom-icon-badges.demolab.com/badge/LinkedIn-0A66C2?logo=linkedin-white&logoColor=fff" alt="LinkedIn" height="25"/>
+      </a>
+    </td>
+    <td align="center">
+      <a href="https://www.linkedin.com/in/lucas-nunes-matheus/">
+        <img src="https://media.licdn.com/dms/image/v2/D4D03AQHN4SR2WsAIdA/profile-displayphoto-shrink_400_400/profile-displayphoto-shrink_400_400/0/1710163486566?e=1762387200&v=beta&t=xPkj1xd_Dj7h9sczgVIA6eg7X3r0gWwScQxuYxXd7fo" width="100px;" alt="Foto de Lucas Matheus Nunes" style="border-radius:50%"/>
+        <br />
+        <b>Lucas Matheus Nunes</b>
+      </a>
+      <br />
+      <a href="https://github.com/lucas-nunes-matheus">
+        <img src="https://img.shields.io/badge/GitHub-%23121011.svg?logo=github&logoColor=white)" alt="GitHub" height="25"/>
+      </a>
+      <a href="https://www.linkedin.com/in/lucas-nunes-matheus/">
+        <img src="https://custom-icon-badges.demolab.com/badge/LinkedIn-0A66C2?logo=linkedin-white&logoColor=fff" alt="LinkedIn" height="25"/>
+      </a>
+    </td>
+    <td align="center">
+      <a href="https://www.linkedin.com/in/lucas-brasil9/">
+        <img src="https://media.licdn.com/dms/image/v2/D4D03AQFDsBYKaItIRA/profile-displayphoto-shrink_400_400/profile-displayphoto-shrink_400_400/0/1730302709675?e=1762387200&v=beta&t=bxADMVZ0yb2kSOXTzzFqj6FJlQN127aTF1tw0J1bXcw" width="100px;" alt="Foto de Lucas Paiva Brasil" style="border-radius:50%"/>
+        <br />
+        <b>Lucas Paiva Brasil</b>
+      </a>
+      <br />
+      <a href="https://github.com/lucasbrasil9">
+        <img src="https://img.shields.io/badge/GitHub-%23121011.svg?logo=github&logoColor=white)" alt="GitHub" height="25"/>
+      </a>
+      <a href="https://www.linkedin.com/in/lucas-brasil9/">
+        <img src="https://custom-icon-badges.demolab.com/badge/LinkedIn-0A66C2?logo=linkedin-white&logoColor=fff" alt="LinkedIn" height="25"/>
+      </a>
+    </td>
+  </tr>
+  <tr align="center">
+    <td colspan="3"  align="center">
+      <a href="https://www.linkedin.com/in/vinicius-ibiapina/">
+        <img src="https://media.licdn.com/dms/image/v2/D4D03AQHzC4gBmXI9Gg/profile-displayphoto-shrink_400_400/profile-displayphoto-shrink_400_400/0/1708378799274?e=1762387200&v=beta&t=klqpXCaKXqtJdirKNAvck-WqSWfyF4nuEtss36NLsf8" width="100px;" alt="Foto de Vinícius Ibiapina" style="border-radius:50%"/>
+        <br />
+        <b>Vinícius Ibiapina</b>
+      </a>
+      <br />
+      <a href="https://github.com/Viniciusibin">
+        <img src="https://img.shields.io/badge/GitHub-%23121011.svg?logo=github&logoColor=white)" alt="GitHub" height="25"/>
+      </a>
+      <a href="https://www.linkedin.com/in/vinicius-ibiapina/">
+        <img src="https://custom-icon-badges.demolab.com/badge/LinkedIn-0A66C2?logo=linkedin-white&logoColor=fff" alt="LinkedIn" height="25"/>
+      </a>
+    </td>
+  </tr>
+</table>
+</div>
+
+## 👩‍🏫 Professores:
+### Orientador(a) 
+- <a href="https://www.linkedin.com/in/vanunes/">Vanessa Nunes</a>
+
+### Instrutores
+- <a href="https://www.linkedin.com/in/reginaldo-arakaki-9574222b/">Reginaldo Arakaki</a>
+- <a href="https://www.linkedin.com/in/ovidio-netto/">Ovídio Lopes</a>
+- <a href="https://www.linkedin.com/in/pedroteberga/">Pedro Teberga</a>
+- <a href="https://www.linkedin.com/in/cristinagramani/">Maria Cristina</a>
+- <a href="https://www.linkedin.com/in/francisco-escobar/">Francisco Escobar</a>
+- <a href="https://www.linkedin.com/in/filipe-gon%C3%A7alves-08a55015b/">Filipe Gonçalves</a>
+
+## 📜 Descrição
+
+Avaliação e evolução da arquitetura de software da plataforma de gestão de portfólio de projetos do <strong><a href="https://www.metro.sp.gov.br/pt_BR">METRÔ São Paulo</a></strong>, usando técnicas arquiteturais, simulação e controle de requisitos não funcionais relacionados a segurança e gerenciamento de, rastreabilidade, integridade e consistência de dados e interoperabilidade.
+
+## 📁 Estrutura de pastas
+```
+docs/
+  |_assets
+  |_README.md
+src/
+README.md
+```
+Dentre os arquivos e pastas presentes na raiz do projeto, definem-se:
+
+- <b>docs</b>: aqui estão todos os documentos do projeto. Há também um arquivo README para o grupo registrar a localização de cada artefato.
+
+- <b>src</b>: Todo o código fonte criado para o desenvolvimento do projeto.
+
+- <b>README.md</b>: arquivo que serve como guia e explicação geral sobre o projeto (o mesmo que você está lendo agora).
+
+## 🔧 Instalação
+
+Para configurar o desenvolvimento da aplicação, [instale o git](https://git-scm.com/downloads) e clone esse repositório em seu computador através do comando:
+
+```
+git clone https://github.com/Inteli-College/2025-2B-T13-ES08-G05.git
+```
+
+
+## 🗃 Histórico de lançamentos
+
+* 0.1.0 - 24/10/2025
+    * Arquitetura do Sistema Atual - Visão Negócio
+    * Arquitetura do Sistema Novo - Especificação de Requisitos
+    * Visão Modelo Comportamental (Simulação do Atual)
+* 0.2.0 - 07/11/2025
+    * Avaliação dos mecanismos utilizados no sistema atual (ATAM)
+    * Especificação da solução técnica do sistema novo
+    * Simulação do sistema novo
+* 0.3.0 - 19/11/2024
+    * Implementação dos Mecanismos Arquiteturais
+    * Testes automatizados não funcionais
+    * Revisão do Modelo de Simulação do Sistema Novo
+* 0.4.0 - 05/12/2024
+    * Ajustes de implementação
+    * Evidências de testes não funcionais para ajustes
+    * Medir o sistema novo
+    * Identificar os tradeoffs arquiteturais
+* 0.5.0 - 19/12/2024
+    * Arquitetura do Sistema Novo (Storytelling de dados)
+    * Revisão do Repositório Github
+
+
+
+## 📋 Licença/License
+<img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/cc.svg?ref=chooser-v1"><img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/by.svg?ref=chooser-v1"><p xmlns:cc="http://creativecommons.org/ns#" xmlns:dct="http://purl.org/dc/terms/"><a property="dct:title" rel="cc:attributionURL" href="https://github.com/Inteli-College/2025-2A-T13-ES07-G01">Projeto</a> by <a rel="cc:attributionURL dct:creator" property="cc:attributionName" href="https://www.inteli.edu.br/">Inteli</a>, <a href="https://github.com/gabrielsnascimento">Gabriel Nascimento</a>, <a href="https://github.com/Zema02">Giacomo Zema</a>, <a href="https://github.com/iwsmimsantos">Iasmim Jesus</a>, <a href="https://github.com/lucas-nunes-matheus">Lucas Nunes</a>, <a href="https://github.com/Renan-Coding">Renan Reis</a>, <a href="https://github.com/thalytaviana">Thalyta Viana</a>, <a href="https://github.com/viniciusmflor">Vinicius Maciel</a>, <a href="https://github.com/ViniciusSavian">Vinicius Savian<a> is licensed under <a href="http://creativecommons.org/licenses/by/4.0/?ref=chooser-v1" target="_blank" rel="license noopener noreferrer" style="display:inline-block;">Attribution 4.0 International</a>.</p>
