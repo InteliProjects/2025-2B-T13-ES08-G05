@@ -7,23 +7,56 @@
   </tr>
 </table>
 
-# Nome do Projeto: <nome do projeto>
+# Nome do Projeto: <architecture of Sé>
 
-## Nome do Grupo: <nome do grupo>
+## Nome do Grupo: <Grupo Sé>
 
 ## Integrantes:
 
-- <a href="https://www.linkedin.com/in/username/">Nome</a>
-- <a href="https://www.linkedin.com/in/username/">Nome</a>
-- <a href="https://www.linkedin.com/in/username/">Nome</a>
-- <a href="https://www.linkedin.com/in/username/">Nome</a>
-- <a href="https://www.linkedin.com/in/username/">Nome</a>
-- <a href="https://www.linkedin.com/in/username/">Nome</a>
-- <a href="https://www.linkedin.com/in/username/">Nome</a>
-- <a href="https://www.linkedin.com/in/username/">Nome</a>
+- <a href="https://www.linkedin.com/in/vinicius-ibiapina/">Vinicius Ibiapina</a>
+- <a href="https://www.linkedin.com/in/lucas-tort/">Lucas Tort</a>
+- <a href="https://www.linkedin.com/in/lucas-nunes-matheus/">Lucas Nunes</a>
+- <a href="https://www.linkedin.com/in/lucas-brasil9/">Lucas Brasil</a>
+- <a href="https://www.linkedin.com/in/joao-souza-campos/">João Campos</a>
+- <a href="https://www.linkedin.com/in/kauarodrigues/">Kauã Rodrigues</a>
+- <a href="https://www.linkedin.com/in/kauanmassuia/">Kauan Massui</a>
 
-# Sumário
-Incluir Sumário
+## Sumário
+
+- [1. Introdução](#1-introdução)
+  - [1.1 Termos e Abreviações](#11-termos-e-abreviações)
+  - [1.2 Contexto e Motivação](#12-contexto-e-motivação)
+  - [1.3 Objetivo](#13-objetivo)
+- [2. Descrição do Sistema Atual](#2-descrição-do-sistema-atual)
+  - [2.1 Visão Geral e Contexto de Negócio](#21-visão-geral-e-contexto-de-negócio)
+  - [2.2 Riscos e Oportunidades](#22-riscos-e-oportunidades)
+- [3. Visão de Modelo Comportamental (Simulação do Sistema Atual)](#3-visão-de-modelo-comportamental-simulação-do-sistema-atual)
+  - [3.1 Estrutura Estática do Modelo](#31-estrutura-estática-do-modelo)
+  - [3.2 Modelagem Comportamental e Simulação dos RNFs](#32-modelagem-comportamental-e-simulação-dos-rnfs)
+  - [3.3 Consolidação dos Resultados da Simulação](#33-consolidação-dos-resultados-da-simulação)
+- [4. Arquitetura do Sistema Novo – Especificação de Requisitos](#4-arquitetura-do-sistema-novo--especificação-de-requisitos)
+  - [4.1 Requisitos Não Funcionais do Sistema Novo](#41-requisitos-não-funcionais-do-sistema-novo)
+  - [4.2 Justificativas e Melhorias Esperadas](#42-justificativas-e-melhorias-esperadas)
+  - [4.3 Consolidação dos Requisitos e Diretrizes para a Nova Arquitetura](#43-consolidação-dos-requisitos-e-diretrizes-para-a-nova-arquitetura)
+- [5. Avaliação dos Mecanismos Utilizados no Sistema Atual (Diagnóstico ATAM)](#5-avaliação-dos-mecanismos-utilizados-no-sistema-atual-diagnóstico-atam)
+  - [5.1 Revisão do Mapa de RNFs e Vulnerabilidades](#51-revisão-do-mapa-de-rnfs-e-vulnerabilidades)
+  - [5.2 Táticas Arquiteturais e Componentes Adotados](#52-táticas-arquiteturais-e-componentes-adotados)
+  - [5.3 Análise de Causas e Impactos](#53-análise-de-causas-e-impactos)
+- [6. Especificação da Solução Técnica do Sistema Novo](#6-especificação-da-solução-técnica-do-sistema-novo)
+  - [6.1 Revisão do Mapa de RNFs do Sistema Novo](#61-revisão-do-mapa-de-rnfs-do-sistema-novo)
+  - [6.2 Táticas Arquiteturais e Componentes Adotados](#62-táticas-arquiteturais-e-componentes-adotados)
+  - [6.3 Justificativas Arquiteturais e Racional das Decisões](#63-justificativas-arquiteturais-e-racional-das-decisões)
+  - [6.4 Consolidação Técnica da Solução](#64-consolidação-técnica-da-solução)
+- [7. Simulação do Sistema Novo](#7-simulação-do-sistema-novo)
+- [8. Implementação dos Mecanismos Arquiteturais](#8-implementação-dos-mecanismos-arquiteturais)
+  - [8.1 Testes e Validação dos Mecanismos](#81-testes-e-validação-dos-mecanismos)
+- [9. Revisão do Modelo de Simulação do Sistema Novo](#9-revisão-do-modelo-de-simulação-do-sistema-novo)
+- [10. Ajustes na Implementação](#10-ajustes-na-implementação)
+- [11. Evidências de Testes Não Funcionais](#11-evidências-de-testes-não-funcionais)
+- [12. Medição e Avaliação do Sistema Novo](#12-medição-e-avaliação-do-sistema-novo)
+- [13. Tradeoffs Arquiteturais](#13-tradeoffs-arquiteturais)
+- [14. A construir](#14-a-construir)
+- [Referências](#referências)
 
 # Projeto · Módulo 08 – Arquitetura Digital Segura e Tolerante a Falhas
 
@@ -39,6 +72,89 @@ _(Descreva o contexto do parceiro, o problema identificado e a motivação para 
 
 ## 1.3 Objetivo
 _(Apresente o objetivo geral e os objetivos específicos do projeto.)_
+
+
+
+# D. Volumes – Indicação dos volumes associados ao sistema e pontos de vulnerabilidade
+
+O sistema de gestão de portfólio do PMO do Metrô-SP reúne informações sobre todos os programas e projetos da empresa, incluindo dados de acompanhamento, cronogramas, relatórios e mapas de benefícios.  
+Esses projetos envolvem diferentes áreas, como expansão, revitalização, segurança e eficiência energética.
+
+As informações são atualizadas e consolidadas mensalmente, semestralmente e anualmente, servindo de base para relatórios apresentados à diretoria e à presidência.  
+
+Atualmente, as atividades são realizadas em um ambiente composto por ferramentas do ecossistema Microsoft, como:
+- SharePoint
+- Power BI
+- Power Automate
+- Miro
+- Excel
+- Word
+- PowerPoint
+
+As listas do SharePoint são usadas como base de dados e alimentam os relatórios do Power BI, que realizam atualizações automáticas diárias.  
+Mesmo com essa estrutura, grande parte do trabalho ainda é feita manualmente, o que gera vulnerabilidades e dificulta o controle das informações.
+
+---
+
+## Principais pontos de vulnerabilidade
+
+### Acesso e controle de permissões
+Os grupos de acesso no SharePoint são criados manualmente, e o controle entre os diferentes níveis de PMO é feito por fluxos no Power Automate.  
+Não existe um sistema automático que defina quem pode ver, editar ou excluir arquivos conforme o cargo ou o portfólio.  
+Assim, qualquer pessoa com acesso pode visualizar, alterar ou até apagar informações, o que deixa o ambiente vulnerável e sem segurança adequada.
+
+---
+
+### Falta de padronização nos cronogramas e relatórios
+Cada líder de projeto utiliza formatos diferentes para montar seus cronogramas e relatórios.  
+Alguns utilizam o MS Project, outros o Excel, e os relatórios são feitos em PowerPoint (mensais) ou Word (anuais).  
+Essa falta de padrão dificulta a consolidação dos dados e o acompanhamento uniforme dos resultados.
+
+---
+
+### Dependência de preenchimentos manuais
+O status dos projetos, os riscos e os avanços são atualizados manualmente nas listas do SharePoint.  
+Como não há integração direta com os cronogramas, as equipes precisam digitar as informações mensalmente, o que aumenta o risco de erro e retrabalho.
+
+---
+
+### Falta de rastreabilidade e histórico de alterações
+O sistema não registra quem alterou um arquivo, nem quando ou o que foi modificado.  
+Sem esse controle, é impossível rastrear a origem das mudanças, o que compromete a confiabilidade e a transparência dos dados.
+
+---
+
+### Integração limitada entre ferramentas
+O Power BI lê os dados das listas do SharePoint, mas a alocação de usuários e permissões ainda é feita manualmente.  
+Além disso, o Miro, utilizado para montar o mapa de benefícios, não se conecta diretamente às bases de dados estruturadas, o que dificulta converter o conteúdo visual em informações analisáveis.
+
+---
+
+### Dificuldade em medir os benefícios dos projetos
+Os benefícios de cada projeto, como economia de energia ou aumento da eficiência operacional, são definidos de forma colaborativa, mas sem um formato padronizado.  
+Muitos projetos não possuem uma data de início, um valor associado ou um método claro de medição, o que dificulta avaliar se o benefício realmente foi alcançado.
+
+---
+
+### Risco de inconsistência entre o planejado e o realizado
+Em diversos casos, os resultados esperados nos projetos não são atingidos dentro do prazo ou no nível previsto.  
+Como o acompanhamento depende de atualizações manuais, é comum haver diferenças entre o planejado e o realizado, reduzindo a confiabilidade das análises e relatórios.
+
+---
+
+## Conclusão
+
+O ambiente do PMO do Metrô-SP concentra uma grande quantidade de dados sobre projetos ativos, cronogramas, relatórios e indicadores estratégicos.  
+Essas informações são revisadas mensalmente e consolidadas em relatórios que servem como base para a tomada de decisão da diretoria.  
+
+No entanto, a falta de automação, padronização e controle de acesso torna o sistema atual vulnerável, com riscos de:
+- Inconsistência de informações  
+- Perda de dados  
+- Exposição de informações sensíveis  
+- Falta de segurança da informação  
+
+Esses fatores evidenciam a necessidade de evolução arquitetural e automatização dos processos do PMO, garantindo segurança, integridade e governança dos dados de forma estruturada e sustentável.
+
 
 ---
 

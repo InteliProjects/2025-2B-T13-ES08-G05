@@ -7,9 +7,9 @@
   </tr>
 </table>
 
-# Nome do Projeto: <nome do projeto>
+# Nome do Projeto: <architecture of Sé>
 
-## Nome do Grupo: <nome do grupo>
+## Nome do Grupo: <Grupo Sé>
 
 
 
