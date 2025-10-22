@@ -1,10 +1,11 @@
-# Inteli - Instituto de Tecnologia e Liderança 
-
-<p align="center">
-<a href= "https://www.inteli.edu.br/"><img src="" alt="Inteli - Instituto de Tecnologia e Liderança" border="0" width=40% height=40%></a>
-</p>
-
-<br>
+<Table>
+  <tr>
+    <td><a href= "https://www.metro.sp.gov.br/"><img src="documentos/img/logo-metrosp.png" alt="Metrô de São Paulo" width=50%></td>
+    <td>
+      <a href= "https://www.inteli.edu.br/"><img src="documentos/img/logo-Inteli.png" alt="Inteli - Instituto de Tecnologia e Liderança"></a>
+    </td>
+  </tr>
+</table>
 
 # Arquitetura de software flexível e sustentável
 
@@ -137,14 +138,18 @@
 
 Avaliação e evolução da arquitetura de software da plataforma de gestão de portfólio de projetos do <strong><a href="https://www.metro.sp.gov.br/pt_BR">METRÔ São Paulo</a></strong>, usando técnicas arquiteturais, simulação e controle de requisitos não funcionais relacionados a segurança e gerenciamento de, rastreabilidade, integridade e consistência de dados e interoperabilidade.
 
+## 📝 LINKS
+
+<a href="/documentos/Manual-instalacao.md">Link para o Manual de Instruções</a> que explica como montar, conectar e utilizar o protótipo.
+
+<a href="/documentos/Index.md">Link para a documentação geral</a> do projeto.
+
 ## 📁 Estrutura de pastas
-```
-docs/
-  |_assets
-  |_README.md
-src/
-README.md
-```
+|--> documentos<br>
+  &emsp;| --> img <br>
+|--> src<br>
+| README.md<br>
+
 Dentre os arquivos e pastas presentes na raiz do projeto, definem-se:
 
 - <b>docs</b>: aqui estão todos os documentos do projeto. Há também um arquivo README para o grupo registrar a localização de cada artefato.
