@@ -354,13 +354,125 @@ Esta seção deve apresentar a **modelagem comportamental** do sistema atual e o
 ---
 
 ## 3.1 Estrutura Estática do Modelo
-_(Apresente os elementos e parâmetros da simulação, evidenciando como o modelo representa o comportamento do sistema atual.)_
 
-- **Elementos do sistema envolvidos nos RNFs selecionados:**  
-  _(Liste os componentes, módulos, serviços ou processos do sistema que serão considerados na simulação, e associe-os aos RNFs analisados.)_
+A estrutura estática do modelo de simulação foi desenvolvida para avaliar o comportamento do sistema atual em relação aos três requisitos não funcionais prioritários identificados. O modelo considera os elementos críticos do sistema e suas interações, permitindo a análise de cenários de uso real e situações de estresse.
 
-- **Estrutura e conexões entre os elementos:**  
-  _(Descreva as relações entre os componentes simulados e justifique a escolha dos parâmetros de simulação. Pode incluir diagramas, fluxos de dados, filas, threads e elementos paralelos de processamento.)_
+### A. Elementos do Sistema por RNF
+
+#### 1. Segurança de Acesso
+- **Componentes Principais:**
+  - Azure Active Directory (AAD)
+  - SharePoint Security Layer
+  - Power BI Row-Level Security (RLS)
+  - Sistema de Logs e Auditoria
+
+- **Parâmetros de Simulação:**
+  - Taxa de requisições de acesso (req/min)
+  - Distribuição de tipos de usuário (admin/editor/viewer)
+  - Tempo médio de autenticação
+  - Taxa de tentativas de acesso não autorizado
+
+#### 2. Integridade de Dados
+- **Componentes Principais:**
+  - SharePoint Lists e Libraries
+  - Power Automate Flows
+  - Power BI Datasets
+  - Sistema de Validação de Dados
+
+- **Parâmetros de Simulação:**
+  - Volume de transações simultâneas
+  - Taxa de sincronização entre sistemas
+  - Tempo de processamento por validação
+  - Taxa de detecção de inconsistências
+
+#### 3. Transparência e Auditabilidade
+- **Componentes Principais:**
+  - Security & Compliance Center
+  - Sistema de Logs Imutáveis
+  - Gerador de Relatórios de Auditoria
+  - Monitor de Atividades Suspeitas
+
+- **Parâmetros de Simulação:**
+  - Volume de eventos registrados/segundo
+  - Tempo de geração de relatórios
+  - Taxa de detecção de anomalias
+  - Capacidade de armazenamento de logs
+
+### B. Estrutura e Conexões
+
+#### 1. Modelo de Simulação de Acessos Simultâneos
+
+```mermaid
+flowchart LR
+    U[Usuários] --> Q[Queue]
+    Q --> AAD[AAD Auth]
+    AAD --> TP[Thread Pool]
+    TP --> R[Recursos]
+    Q --> M[Métricas]
+    AAD --> SL[Security Logs]
+    TP --> P[Performance]
+```
+
+**Parâmetros de Processamento:**
+- Entrada: 100 requisições/minuto em pico
+- Threads: 20 processamentos paralelos
+- Capacidade da fila: 50 requisições pendentes
+- Tempo médio de processamento: 2 segundos/requisição
+
+#### 2. Modelo de Simulação de Integridade
+
+```mermaid
+flowchart LR
+    D[Dados] --> V[Validation]
+    V --> Q[Queue]
+    Q --> P[Processing]
+    P --> S[Storage]
+    V --> VL[Validation Log]
+    Q --> WT[Wait Time]
+    P --> E[Errors]
+    S --> C[Consistency Check]
+```
+
+**Parâmetros de Processamento:**
+- Taxa de entrada: 50 operações/minuto
+- Validações simultâneas: 10
+- Tempo médio de validação: 1.5 segundos
+- Capacidade do buffer: 100 itens
+
+#### 3. Modelo de Auditoria
+
+```mermaid
+flowchart LR
+    E[Events] --> C[Collector]
+    C --> B[Buffer]
+    B --> P[Processor]
+    P --> S[Storage]
+    C --> RT[Real-time Monitor]
+    B --> BA[Batch Analysis]
+    P --> A[Analysis Engine]
+    S --> R[Reports]
+```
+
+**Parâmetros de Processamento:**
+- Taxa de eventos: 200/segundo (média)
+- Tamanho do lote: 1000 eventos
+- Período de retenção: 90 dias
+- Modelo de processamento: Near real-time
+
+### Justificativa de Parametrização
+
+A escolha dos parâmetros baseia-se em:
+- Volume atual de usuários do PMO (≈500)
+- Picos de acesso em períodos de fechamento (2x normal)
+- Requisitos de tempo de resposta (<3s)
+- Políticas de segurança do Metrô-SP
+- Capacidade da infraestrutura Microsoft 365
+
+Esta estrutura permite simular cenários críticos como:
+1. Sobrecarga de acessos simultâneos
+2. Tentativas de violação de segurança
+3. Consistência em atualizações concorrentes
+4. Capacidade de auditoria em tempo real
 
 ---
 
