@@ -74,8 +74,18 @@ _(Descreva o contexto do parceiro, o problema identificado e a motivação para 
 _(Apresente o objetivo geral e os objetivos específicos do projeto.)_
 
 
+# 2. Descrição do Sistema Atual
 
-# D. Volumes – Indicação dos volumes associados ao sistema e pontos de vulnerabilidade
+## 2.1 Visão Geral e Contexto de Negócio
+_(Descreva o sistema atual sob a ótica arquitetural e de negócio, destacando seus pontos fortes e oportunidades de melhoria.)_
+
+### Business Drivers e Finalidade Baseada em Dados
+- **Setor de aplicação:** _(Informe o(s) setor(es) ou domínio(s) de atuação do sistema.)_
+- **Adição de valor:** _(Explique como o sistema agrega valor ao negócio ou aos usuários.)_
+- **Processos de negócio e fluxos críticos suportados:**  
+  _(Descreva os fluxos de negócio suportados e o papel do sistema nesses fluxos. Inclua diagramas, fluxogramas ou tabelas se necessário.)_
+
+#### D. Volumes – Indicação dos volumes associados ao sistema e pontos de vulnerabilidade
 
 O sistema de gestão de portfólio do PMO do Metrô-SP reúne informações sobre todos os programas e projetos da empresa, incluindo dados de acompanhamento, cronogramas, relatórios e mapas de benefícios.  
 Esses projetos envolvem diferentes áreas, como expansão, revitalização, segurança e eficiência energética.
@@ -96,53 +106,53 @@ Mesmo com essa estrutura, grande parte do trabalho ainda é feita manualmente, o
 
 ---
 
-## Principais pontos de vulnerabilidade
+#### Principais pontos de vulnerabilidade
 
-### Acesso e controle de permissões
+#### Acesso e controle de permissões
 Os grupos de acesso no SharePoint são criados manualmente, e o controle entre os diferentes níveis de PMO é feito por fluxos no Power Automate.  
 Não existe um sistema automático que defina quem pode ver, editar ou excluir arquivos conforme o cargo ou o portfólio.  
 Assim, qualquer pessoa com acesso pode visualizar, alterar ou até apagar informações, o que deixa o ambiente vulnerável e sem segurança adequada.
 
 ---
 
-### Falta de padronização nos cronogramas e relatórios
+#### Falta de padronização nos cronogramas e relatórios
 Cada líder de projeto utiliza formatos diferentes para montar seus cronogramas e relatórios.  
 Alguns utilizam o MS Project, outros o Excel, e os relatórios são feitos em PowerPoint (mensais) ou Word (anuais).  
 Essa falta de padrão dificulta a consolidação dos dados e o acompanhamento uniforme dos resultados.
 
 ---
 
-### Dependência de preenchimentos manuais
+#### Dependência de preenchimentos manuais
 O status dos projetos, os riscos e os avanços são atualizados manualmente nas listas do SharePoint.  
 Como não há integração direta com os cronogramas, as equipes precisam digitar as informações mensalmente, o que aumenta o risco de erro e retrabalho.
 
 ---
 
-### Falta de rastreabilidade e histórico de alterações
+#### Falta de rastreabilidade e histórico de alterações
 O sistema não registra quem alterou um arquivo, nem quando ou o que foi modificado.  
 Sem esse controle, é impossível rastrear a origem das mudanças, o que compromete a confiabilidade e a transparência dos dados.
 
 ---
 
-### Integração limitada entre ferramentas
+#### Integração limitada entre ferramentas
 O Power BI lê os dados das listas do SharePoint, mas a alocação de usuários e permissões ainda é feita manualmente.  
 Além disso, o Miro, utilizado para montar o mapa de benefícios, não se conecta diretamente às bases de dados estruturadas, o que dificulta converter o conteúdo visual em informações analisáveis.
 
 ---
 
-### Dificuldade em medir os benefícios dos projetos
+#### Dificuldade em medir os benefícios dos projetos
 Os benefícios de cada projeto, como economia de energia ou aumento da eficiência operacional, são definidos de forma colaborativa, mas sem um formato padronizado.  
 Muitos projetos não possuem uma data de início, um valor associado ou um método claro de medição, o que dificulta avaliar se o benefício realmente foi alcançado.
 
 ---
 
-### Risco de inconsistência entre o planejado e o realizado
+#### Risco de inconsistência entre o planejado e o realizado
 Em diversos casos, os resultados esperados nos projetos não são atingidos dentro do prazo ou no nível previsto.  
 Como o acompanhamento depende de atualizações manuais, é comum haver diferenças entre o planejado e o realizado, reduzindo a confiabilidade das análises e relatórios.
 
 ---
 
-## Conclusão
+#### Conclusão
 
 O ambiente do PMO do Metrô-SP concentra uma grande quantidade de dados sobre projetos ativos, cronogramas, relatórios e indicadores estratégicos.  
 Essas informações são revisadas mensalmente e consolidadas em relatórios que servem como base para a tomada de decisão da diretoria.  
@@ -158,18 +168,7 @@ Esses fatores evidenciam a necessidade de evolução arquitetural e automatizaç
 
 ---
 
-# 2. Descrição do Sistema Atual
 
-## 2.1 Visão Geral e Contexto de Negócio
-_(Descreva o sistema atual sob a ótica arquitetural e de negócio, destacando seus pontos fortes e oportunidades de melhoria.)_
-
-### Business Drivers e Finalidade Baseada em Dados
-- **Setor de aplicação:** _(Informe o(s) setor(es) ou domínio(s) de atuação do sistema.)_
-- **Adição de valor:** _(Explique como o sistema agrega valor ao negócio ou aos usuários.)_
-- **Processos de negócio e fluxos críticos suportados:**  
-  _(Descreva os fluxos de negócio suportados e o papel do sistema nesses fluxos. Inclua diagramas, fluxogramas ou tabelas se necessário.)_
-- **Volumes operacionais:**  
-  _(Informe dados quantitativos como número de usuários, transações, registros, incidentes ou falhas relevantes.)_
 - **Estratégias de crescimento:**  
   _(Explique planos ou estratégias de evolução do sistema frente aos desafios identificados.)_
 
