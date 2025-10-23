@@ -8,20 +8,19 @@
   </tr>
 </table>
 
-# Nome do Projeto: <nome do projeto>
+# Nome do Projeto: <architecture of Sé>
 
-## Nome do Grupo: <nome do grupo>
+## Nome do Grupo: <Grupo Sé>
 
 ## Integrantes:
 
-- <a href="https://www.linkedin.com/in/username/">Nome</a>
-- <a href="https://www.linkedin.com/in/username/">Nome</a>
-- <a href="https://www.linkedin.com/in/username/">Nome</a>
-- <a href="https://www.linkedin.com/in/username/">Nome</a>
-- <a href="https://www.linkedin.com/in/username/">Nome</a>
-- <a href="https://www.linkedin.com/in/username/">Nome</a>
-- <a href="https://www.linkedin.com/in/username/">Nome</a>
-- <a href="https://www.linkedin.com/in/username/">Nome</a>
+- <a href="https://www.linkedin.com/in/vinicius-ibiapina/">Vinicius Ibiapina</a>
+- <a href="https://www.linkedin.com/in/lucas-tort/">Lucas Tort</a>
+- <a href="https://www.linkedin.com/in/lucas-nunes-matheus/">Lucas Nunes</a>
+- <a href="https://www.linkedin.com/in/lucas-brasil9/">Lucas Brasil</a>
+- <a href="https://www.linkedin.com/in/joao-souza-campos/">João Campos</a>
+- <a href="https://www.linkedin.com/in/kauarodrigues/">Kauã Rodrigues</a>
+- <a href="https://www.linkedin.com/in/kauanmassuia/">Kauan Massui</a>
 
 
 # Sumário
