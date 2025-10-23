@@ -77,7 +77,7 @@ _(Apresente o objetivo geral e os objetivos específicos do projeto.)_
 # 2. Descrição do Sistema Atual
 
 ## 2.1 Visão Geral e Contexto de Negócio
-_(Descreva o sistema atual sob a ótica arquitetural e de negócio, destacando seus pontos fortes e oportunidades de melhoria.)_
+
 
 ### Business Drivers e Finalidade Baseada em Dados
 - **Setor de aplicação:** _(Informe o(s) setor(es) ou domínio(s) de atuação do sistema.)_
@@ -222,9 +222,101 @@ Esses fatores evidenciam a necessidade de evolução arquitetural e automatizaç
 ---
 
 - **Estratégias de crescimento:**  
-  _(Explique planos ou estratégias de evolução do sistema frente aos desafios identificados.)_
+
+#### E. Estratégias de Crescimento
+
+O sistema de gestão de portfólio do PMO do Metrô-SP concentra um volume expressivo de dados operacionais — incluindo cronogramas, relatórios, indicadores e mapas de benefícios de dezenas de programas e projetos ativos.  
+Essas informações são atualizadas mensalmente pelas equipes e consolidadas semestral e anualmente para compor relatórios apresentados à diretoria e à presidência.  
+
+Apesar de contar com um ecossistema tecnológico robusto (Microsoft SharePoint, Power BI, Power Automate, Miro, Excel e Word), grande parte das operações ainda depende de preenchimentos manuais e atividades não integradas, o que reduz a produtividade e eleva o risco de inconsistência nos dados.  
+
+Diante desse cenário, a estratégia de crescimento do sistema busca recompor a competitividade operacional e ampliar a confiabilidade das informações por meio de cinco frentes principais de evolução: automação, padronização, governança, consolidação e monitoramento inteligente.  
+O objetivo é reduzir tempo de execução, aumentar a precisão dos relatórios e garantir governança sobre os dados de todo o ciclo de vida dos projetos.
 
 ---
+
+##### 1. Automação e integração de processos
+
+A primeira etapa da estratégia é eliminar as tarefas repetitivas de digitação e transcrição de dados entre plataformas.  
+Com a automação da ingestão de informações (ex.: integração entre Miro, SharePoint e Power BI via Power Automate), o sistema passará a sincronizar automaticamente os dados de ideação, execução e monitoramento.  
+
+Impacto esperado:  
+- Redução de até 60% no tempo gasto com atualizações mensais de status.  
+- Diminuição de erros humanos e inconsistências entre as fontes.  
+- Liberação de horas de trabalho da equipe de PMO para análise e tomada de decisão.
+
+---
+
+##### 2. Padronização e governança da informação
+
+Será criada uma estrutura única para os cronogramas e relatórios, com formulários padronizados para atualizações mensais e modelos automatizados de relatórios semestrais e anuais.  
+Isso permitirá a consolidação de dados comparáveis entre diferentes projetos e portfólios, melhorando a análise dos indicadores.  
+
+Impacto esperado:  
+- Redução de 40% no tempo de compilação de relatórios.  
+- Aumento significativo na consistência dos dados.  
+- Criação de uma base única e auditável para todos os projetos.
+
+---
+
+##### 3. Segurança e rastreabilidade
+
+A proposta prevê a implantação de um sistema centralizado de controle de permissões (RBAC), integrado entre SharePoint e Power BI.  
+Além disso, serão adicionadas trilhas de auditoria automáticas, registrando todas as alterações feitas nos arquivos e listas.  
+
+Impacto esperado:  
+- 100% de rastreabilidade de alterações.  
+- Redução total dos incidentes de exclusão ou modificação indevida.  
+- Conformidade com políticas internas de segurança da informação.
+
+---
+
+##### 4. Consolidação e escalabilidade da base de dados
+
+Com a integração completa entre as ferramentas, o sistema passará a operar sob o conceito de "Single Source of Truth" — ou seja, uma única base de dados confiável e atualizada.  
+Isso permitirá o crescimento sustentável do volume de informações sem comprometer o desempenho.  
+
+Impacto esperado:  
+- Aumento de até 3x na capacidade de armazenamento e processamento de dados.  
+- Disponibilização de históricos completos para auditorias e relatórios analíticos.  
+- Suporte futuro à integração com módulos de inteligência artificial e análise preditiva.
+
+---
+
+##### 5. Monitoramento inteligente e melhoria contínua
+
+O uso de painéis dinâmicos no Power BI, com KPIs e alertas automáticos, permitirá acompanhar o desempenho em tempo real.  
+Os dashboards serão atualizados diariamente e permitirão identificar atrasos, gargalos e riscos com antecedência.  
+
+Impacto esperado:  
+- Redução de 50% no tempo de resposta a incidentes e desvios.  
+- Melhoria contínua da governança e previsibilidade dos projetos.  
+- Apoio direto à tomada de decisão baseada em dados.
+
+---
+
+<div align="center">
+<sup>Quadro X – Estratégias de Crescimento e Impactos Quantitativos Esperados</sup>
+
+| Estratégia de Crescimento | Ação Principal | Indicador de Resultado | Meta Quantitativa | Impacto Esperado |
+|----------------------------|----------------|------------------------|------------------|------------------|
+| Automação e Integração | Conectar Miro, SharePoint e Power BI via Power Automate | Tempo de atualização mensal | Redução de 60% | Eliminação de retrabalho e inconsistências |
+| Padronização da Informação | Criar formulários e relatórios automatizados | Tempo de compilação de relatórios | Redução de 40% | Dados comparáveis e padronizados entre projetos |
+| Segurança e Rastreabilidade | Implementar controle RBAC e auditoria de logs | Rastreabilidade de alterações | 100% de registros automáticos | Maior segurança e confiabilidade das informações |
+| Consolidação de Dados | Centralizar informações sob uma única base | Capacidade de armazenamento e processamento | Expansão de até 3x | Crescimento sustentável e integração futura com IA |
+| Monitoramento Inteligente | Dashboards automatizados e alertas de KPI | Tempo de resposta a incidentes | Redução de 50% | Agilidade na gestão e decisões mais assertivas |
+
+<sub>Fonte: Material produzido pelos autores (2025).</sub>
+</div>
+
+---
+
+Em síntese, as estratégias propostas têm como meta transformar o sistema do PMO do Metrô-SP em uma plataforma integrada, segura e orientada a dados, capaz de sustentar o crescimento da operação e aprimorar a eficiência institucional.  
+Com a implementação dessas medidas, o ambiente do PMO deixará de depender de tarefas manuais e passará a operar de forma automatizada, rastreável e escalável — reforçando a confiabilidade das informações apresentadas à diretoria e à presidência.
+
+
+
+
 
 ## 2.2 Riscos e Oportunidades
 
