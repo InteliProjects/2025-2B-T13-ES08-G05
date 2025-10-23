@@ -301,11 +301,37 @@ _(Mapeie os requisitos não funcionais priorizados para orientar o desenvolvimen
 ---
 
 ## 4.2 Justificativas e Melhorias Esperadas
-_(Apresente a argumentação técnica e de negócio para os RNFs selecionados, evidenciando os ganhos projetados para o novo sistema.)_
 
-- **Controle de riscos e mitigação:** _(Explique como o novo sistema corrige os problemas identificados no atual.)_  
-- **Melhorias em usabilidade e experiência:** _(Descreva ganhos esperados de eficiência e confiabilidade.)_  
-- **Indicadores e evidências de melhoria:** _(Liste métricas que poderão comprovar os resultados esperados.)_
+### 4.2.1. Melhoria da Usabilidade e Outros Ganhos Esperados
+
+Com base nos requisitos não funcionais identificados — **Segurança e Confidencialidade**, **Integridade e Precisão** e **Transparência e Auditabilidade** — o novo sistema busca elevar o nível de confiabilidade e eficiência operacional do ambiente PMO do Metrô-SP. O foco é aprimorar a experiência do usuário, garantir governança dos dados e reduzir riscos tecnológicos e de negócio.
+
+**Segurança e Confidencialidade:**  
+O reforço no controle de acesso via Azure Active Directory e o uso de criptografia ponta a ponta asseguram que apenas usuários autorizados interajam com informações sensíveis do portfólio. Essa implementação reduz riscos de vazamento, aumenta a rastreabilidade e mantém a conformidade com a LGPD e políticas internas. A autenticação centralizada e os logs imutáveis fortalecem a governança e permitem auditorias transparentes.
+
+**Integridade e Precisão:**  
+O novo sistema implementa mecanismos automáticos de validação de dados e sincronização entre SharePoint, Power Automate e Power BI. Isso elimina inconsistências e múltiplas versões de um mesmo dado, garantindo que todas as informações sejam confiáveis e rastreáveis. Assim, indicadores estratégicos e decisões de gestão passam a ser baseados em dados sempre atualizados e íntegros.
+
+**Transparência e Auditabilidade:**  
+Com a integração das ferramentas nativas de monitoramento da Microsoft (Security & Compliance Center), o sistema amplia a visibilidade sobre ações internas, reforçando a confiança organizacional. A centralização dos logs e a geração automática de relatórios de auditoria proporcionam uma visão completa sobre o uso do sistema e facilitam a identificação de comportamentos anômalos.
+
+Essas melhorias consolidam um ambiente mais seguro, automatizado e acessível, em conformidade com os direcionadores de negócio do Metrô-SP: **eficiência operacional, integridade das informações e transparência nos processos**.
+
+---
+
+### 4.2.2. Indicadores de Melhoria e Controle de Riscos
+
+A avaliação das melhorias será feita com base em métricas objetivas, garantindo visibilidade dos ganhos e sustentação das decisões de arquitetura.  
+
+| Indicador | Situação Atual | Meta com o Novo Sistema | Benefício Esperado |
+|------------|----------------|--------------------------|--------------------|
+| Tempo médio de autenticação e acesso ao sistema | 15s | ≤ 5s | Acesso instantâneo e seguro, via Azure AD |
+| Incidentes de segurança reportados | 3 ao ano (média) | 0 | Eliminação de falhas e reforço de autenticação |
+| Taxa de inconsistência de dados | ~8% | ≤1% | Confiabilidade total das informações no Power BI |
+| Tempo para geração de relatórios de auditoria | 2h semanais | ≤15 min | Relatórios automáticos e dashboards dinâmicos |
+| Conformidade com LGPD e políticas internas | Parcial | Total | Adequação normativa e total rastreabilidade |
+
+Esses indicadores evidenciam não só a **melhoria da usabilidade** e da **automatização dos fluxos**, mas também o **fortalecimento da segurança e da precisão dos dados**. A arquitetura do novo sistema traduz diretamente os objetivos estratégicos do Metrô-SP — fortalecer a governança digital, aprimorar a confiabilidade dos processos e criar uma base tecnológica sustentável para evolução contínua.
 
 ---
 
