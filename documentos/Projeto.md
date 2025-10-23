@@ -418,15 +418,78 @@ _(Apresente uma análise integrada dos resultados obtidos nas simulações, dest
 Esta seção descreve a **evolução do sistema** a partir da análise do estado atual, detalhando os **requisitos funcionais e não funcionais** (com base nas normas ISO/IEC 25010 e ISO/IEC 10746).  
 O objetivo é evidenciar as melhorias esperadas no sistema novo, considerando **usabilidade, desempenho, segurança, confiabilidade e tolerância a falhas**.
 
----
-
 ## 4.1 Requisitos Não Funcionais do Sistema Novo
-_(Mapeie os requisitos não funcionais priorizados para orientar o desenvolvimento do novo sistema.)_
 
-- **Requisitos vulneráveis no sistema atual:** _(Liste e descreva sucintamente os RNFs com fragilidades observadas.)_  
-- **Seleção dos RNFs críticos (2 a 4):** _(Justifique a escolha dos RNFs que terão foco no projeto, relacionando-os às estratégias do negócio e aos riscos identificados.)_
+&nbsp;&nbsp;&nbsp;&nbsp;No contexto do sistema de gestão de portfólio do PMO do Metrô-SP, a identificação e o tratamento adequado dos requisitos não funcionais são fundamentais para garantir a robustez, segurança e eficiência operacional da plataforma. Através de uma análise detalhada do sistema atual, foram identificados diversos pontos críticos que necessitam de atenção especial no desenvolvimento da nova arquitetura. A seguir, apresentamos uma lista abrangente das vulnerabilidades encontradas, seguida por um detalhamento aprofundado dos três requisitos não funcionais mais críticos para o sucesso do projeto.
 
----
+&nbsp;&nbsp;&nbsp;&nbsp;A análise do sistema atual identificou os seguintes requisitos não funcionais com vulnerabilidades significativas:
+
+### 1. Segurança de Acesso (Access Security)
+- **Vulnerabilidade**: Gerenciamento manual e descentralizado de permissões entre SharePoint e Power BI
+- **Impacto**: Risco de acessos indevidos ou negados devido à falta de sincronização automática
+- **Problema**: Ausência de sistema automático de definição de permissões baseado em cargos e portfólios
+
+### 2. Integridade de Dados (Data Integrity)
+- **Vulnerabilidade**: Transcrição manual de dados entre sistemas (Miro para SharePoint)
+- **Impacto**: Alto risco de erros de digitação e inconsistências
+- **Problema**: Falta de validação automática das informações inseridas
+
+### 3. Rastreabilidade (Traceability)
+- **Vulnerabilidade**: Ausência de registro de alterações e histórico de modificações
+- **Impacto**: Impossibilidade de identificar autores e momentos de mudanças
+- **Problema**: Falta de auditoria nas alterações de documentos e dados
+
+### 4. Padronização (Standardization)
+- **Vulnerabilidade**: Ausência de formato padrão para cronogramas e relatórios
+- **Impacto**: Múltiplos formatos de documentos (MS Project, Excel, PowerPoint, Word)
+- **Problema**: Dificuldade na consolidação e comparação de dados entre projetos
+
+### 5. Interoperabilidade (Interoperability)
+- **Vulnerabilidade**: Integração limitada entre as ferramentas do ecossistema
+- **Impacto**: Desconexão entre Miro e bases de dados estruturadas
+- **Problema**: Falta de automação na sincronização de dados entre sistemas
+
+### 6. Mensurabilidade (Measurability)
+- **Vulnerabilidade**: Ausência de métricas padronizadas para benefícios dos projetos
+- **Impacto**: Falta de metodologia clara para medição de resultados
+- **Problema**: Dificuldade na avaliação objetiva do sucesso dos projetos
+
+### 7. Disponibilidade de Dados (Data Availability)
+- **Vulnerabilidade**: Dependência de atualizações manuais mensais
+- **Impacto**: Risco de dados desatualizados ou inconsistentes
+- **Problema**: Falta de atualização em tempo real das informações críticas
+
+### 8. Recuperabilidade (Recoverability)
+- **Vulnerabilidade**: Ausência de sistema de backup automático
+- **Impacto**: Risco de perda de dados em caso de exclusões acidentais
+- **Problema**: Falta de mecanismos de recuperação de versões anteriores
+
+&nbsp;&nbsp;&nbsp;&nbsp;Estas vulnerabilidades identificadas servem como base para o desenvolvimento dos requisitos não funcionais do novo sistema, que deverão endereçar cada um destes pontos críticos com soluções específicas e mensuráveis. A partir desta análise abrangente, foram selecionados três requisitos não funcionais prioritários para um detalhamento mais aprofundado, considerando seu impacto direto na operação do PMO e na segurança das informações do Metrô-SP. Estes requisitos - Segurança de Acesso, Integridade de Dados e Transparência e Auditabilidade - formam os pilares fundamentais da nova arquitetura e serão descritos em detalhes a seguir.
+
+### 1. Segurança de Acesso
+
+&nbsp;&nbsp;&nbsp;&nbsp;O sistema proposto deverá garantir a máxima proteção dos dados e informações do portfólio de projetos do Metrô de São Paulo. Toda operação realizada, seja consulta, inserção ou atualização de dados, estará restrita a ambientes homologados, utilizando exclusivamente plataformas do ecossistema Microsoft 365, já aprovadas pelo setor de tecnologia e compliance da empresa. O controle de acesso será feito por meio da autenticação centralizada do Azure Active Directory, permitindo a identificação e segmentação de usuários segundo grupos e papéis predefinidos, como administradores, editores, visualizadores e auditores.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Nenhum dado sensível do portfólio — como indicadores de avanço de projeto, custos, marcos, relatórios e documentos internos — poderá ser transferido, exportado ou sincronizado com sistemas externos não autorizados. O tráfego de informações entre os componentes do sistema (SharePoint, Power Automate, Power BI, Teams) ocorrerá via conectores oficiais e criptografados, garantindo integridade na transmissão. As informações armazenadas, por sua vez, serão criptografadas em repouso, com gestão de chaves feita diretamente pela infraestrutura Microsoft, reforçando os mecanismos de proteção contra acessos indevidos. Todos os acessos e operações relevantes serão registrados em logs imutáveis, permitindo revisão e auditoria a qualquer momento. O cumprimento das exigências da LGPD e das políticas de privacidade internas será monitorado continuamente, incluindo auditorias periódicas para verificar a conformidade do uso do sistema.
+
+### 2. Integridade de Dados
+
+&nbsp;&nbsp;&nbsp;&nbsp;O sistema deverá assegurar que todos os dados relacionados à gestão do portfólio de projetos do Metrô permaneçam corretos, completos e consistentes ao longo do tempo. Para isso, cada nova inserção ou atualização — desde o cadastro de um novo projeto até a atualização de indicadores de desempenho ou anexação de documentos — será submetida a rotinas automáticas de validação, que buscam inconsistências, omissões ou informações fora do padrão estabelecido pela área de processos do PMO.
+
+&nbsp;&nbsp;&nbsp;&nbsp;O fluxo de informações entre SharePoint, Power Automate e Power BI será sincronizado automaticamente, evitando que atualizações feitas em um sistema não se reflitam adequadamente nos demais. Qualquer alteração relevante, seja em dados de projeto, status, indicadores ou documentos, terá sua versão registrada, incluindo autor da modificação, data/hora e histórico das mudanças. Para evitar conflitos, em operações simultâneas, o sistema alertará os usuários sobre tentativas concorrentes de edição, prevenindo sobrescritas ou perda de dados.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Adicionalmente, a interface do sistema deverá ser desenhada para facilitar o preenchimento correto, oferecendo sugestões automáticas e bloqueando ações que possam acarretar erros humanos, como dados obrigatórios ausentes, formatos inválidos ou duplicação de registros. Isso contribui para um fluxo de trabalho seguro e confiável para o PMO.
+
+
+### 3. Transparência e Auditabilidade
+
+&nbsp;&nbsp;&nbsp;&nbsp;A solução a ser desenvolvida precisa garantir total transparência na condução dos processos e facilitar a auditabilidade das operações realizadas. Cada movimentação relevante — consulta, inserção, atualização, exclusão, exportação de dados, geração de relatórios ou visualização de indicadores — deverá ser registrada detalhadamente em logs imutáveis, contendo identificação do usuário, timestamp, operação realizada e contexto do evento.
+
+&nbsp;&nbsp;&nbsp;&nbsp;O sistema permitirá a geração automatizada de relatórios de auditoria que documentam o uso, as ações dos usuários e eventuais tentativas de acesso indevido. Perfis específicos de auditoria poderão acessar esses registros para análise detalhada, mas sem permissão de alterar os dados originais. O sistema emitirá alertas automáticos para gestores e administradores no caso de ações suspeitas — como acessos fora do padrão, alterações em informações sensíveis, exportações massivas ou tentativas repetidas de acesso sem autorização.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Ferramentas nativas de monitoramento da Microsoft, como o Security & Compliance Center, serão integradas ao sistema para proporcionar análise contínua dos logs, facilitando ações rápidas em resposta a incidentes e fortalecendo a governança sobre as informações do portfólio. Dessa forma, o sistema oferecerá robustez no controle e rastreabilidade, indispensáveis para o cenário crítico de gestão de grandes projetos metroviários.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Estes três requisitos não funcionais detalhados acima são críticos da nova arquitetura proposta, estabelecendo as bases para um sistema mais seguro, confiável e auditável. As soluções técnicas apresentadas, fundamentadas nas capacidades do ecossistema Microsoft 365, garantirão não apenas a resolução das vulnerabilidades identificadas, mas também proporcionarão uma plataforma escalável e preparada para as demandas futuras do PMO do Metrô-SP.
 
 ## 4.2 Justificativas e Melhorias Esperadas
 
