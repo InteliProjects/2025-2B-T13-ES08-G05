@@ -227,13 +227,28 @@ Esses fatores evidenciam a necessidade de evolução arquitetural e automatizaç
 ---
 
 ## 2.2 Riscos e Oportunidades
-_(Identifique riscos e oportunidades associados ao sistema atual, considerando aspectos técnicos, de negócio e legais.)_
+
+&nbsp;&nbsp;&nbsp;&nbsp;Esta seção apresenta os riscos e oportunidades identificados no projeto, com foco nos impactos sobre disponibilidade, segurança da informação, governança de dados, desempenho e conformidade. Para cada risco, descrevemos probabilidade e impacto. Em paralelo, destacamos as oportunidades decorrentes da própria solução, como padronização de KPIs, fortalecimento do RBAC, melhoria da qualidade dos dados, automação de relatórios e aumento da observabilidade, que elevam a confiabilidade e a eficiência operacional do PMO do Metrô.
 
 ### Matriz de Riscos
-_(Insira aqui uma tabela com probabilidade × impacto dos riscos identificados.)_
+
+&nbsp;&nbsp;&nbsp;&nbsp;Durante o planejamento inicial do projeto, foi realizada uma análise dos principais riscos que poderiam comprometer a entrega da solução, considerando tanto a probabilidade de ocorrência quanto o impacto de cada situação sobre o andamento e a efetividade do sistema de monitoramento automatizado.
+
+<div align="center">
+  <sub>Figura 2.2.1 - Matriz de Risco</sub><br>
+  <img src="img/Matriz de Risco.jpg" width="65%"><br>
+  <sup>Fonte: Material produzido pelos autores (2025) </sup>
+  </div>
 
 ### Riscos ligados ao sistema
-_(Liste vulnerabilidades técnicas, de negócio ou de conformidade legal observadas no sistema.)_
+
+&nbsp;&nbsp;&nbsp;&nbsp;Entre os riscos de maior criticidade estão a divergência de KPIs entre os relatórios gerados e o Power BI (R1) e as inconsistências de dados entre as fontes oficiais e o índice usado pela IA (R3), que afetam diretamente a confiabilidade da informação e a tomada de decisão. Para mitigá-los, a solução adota “fonte única de verdade” com contratos de KPI, testes de contrato antes da publicação e pipelines event-driven com reconciliação automática e alertas de divergência.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Como risco crítico de continuidade, backup/restore comprometidos (R8) pode violar RPO/RTO em incidentes. O plano prevê backups versionados e testados, runbook de DR e testes periódicos de restauração.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Em nível moderado, permissões por funcionário configuradas inadequadamente (R2) e taxonomia/metadados inconsistentes (R7) impactam governança, compliance e a eficácia do RAG. Serão tratados com RBAC/ABAC no Entra ID, testes end-to-end por persona, trilhas de auditoria, além de catálogo de dados e taxonomia oficial, campos obrigatórios e data owners claros.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Por fim, riscos de baixo P incluem exposição ou integridade indevida via IA (R4) e tempo de processamento em picos (R5). O primeiro é mitigado com filtro de permissão no retrieval, DLP, citação de fontes, validações automáticas e HITL; o segundo, com autoscaling, priorização por SLA e cache de consultas frequentes. Observabilidade insuficiente (R6) é tratada com SLOs, métricas, traces e correlação de logs, reduzindo o MTTR e prevenindo degradações silenciosas.
 
 ### Oportunidades de melhoria dos SLAs
 _(Descreva possibilidades de aprimorar níveis de serviço, incluindo segurança, disponibilidade, desempenho e tolerância a falhas.)_
