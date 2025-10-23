@@ -82,8 +82,62 @@ _(Descreva o sistema atual sob a ótica arquitetural e de negócio, destacando s
 ### Business Drivers e Finalidade Baseada em Dados
 - **Setor de aplicação:** _(Informe o(s) setor(es) ou domínio(s) de atuação do sistema.)_
 - **Adição de valor:** _(Explique como o sistema agrega valor ao negócio ou aos usuários.)_
-- **Processos de negócio e fluxos críticos suportados:**  
-  _(Descreva os fluxos de negócio suportados e o papel do sistema nesses fluxos. Inclua diagramas, fluxogramas ou tabelas se necessário.)_
+
+#### C. Processos de negócio e fluxos críticos suportados
+
+O fluxograma do processo de negócio atual pode ser consultado a seguir:
+
+<sup></sup>
+<img src="./img/diagrama-bpmn-fluxo-as-is.png" alt="Diagrama de fluxo de negócio na arquitetura atual" width=100%>
+
+Além disso, a análise das tecnologias que suportam o fluxo atual pode ser visto a seguir:
+
+<div align="center">
+<sup>Quadro X - Arquitetura atual que suporta fluxo de negócio.</sup>
+
+|Etapa do Fluxo de Negócio|Suporte Digital (Ferramenta)|Tipo de Suporte|
+|---|---|---|
+|Planejamento e Detalhamento (Inicial)|Miro (Quadro Colaborativo)|Ferramenta de ideação e mapeamento inicial. Dados não integrados.|
+|Formalização Digital e Início|Microsoft SharePoint (Listas)|Repositório central de dados estruturados (Mapa de Benefícios| TAP). Entrada manual.|
+|Execução e Monitoramento Contínuo|Microsoft SharePoint (Listas e Documentos)|Armazenamento de atualizações mensais (documentos variados| planilhas). Atualização manual e não padronizada.|
+|Geração de Insights e Governança|Power BI via Microsoft Fabric|Visualização de dados de desenvolvimento e conformidade. Consumo de dados.|
+|Controle de Acesso (Crítico)|Microsoft Fabric e SharePoint|Gerenciamento de segurança a nível de linha (RLS) para os dashboards. Atualização dual manual.|
+|Reporte e Encerramento|N/A (Processos Manuais)|A geração dos relatórios e termos é manual| baseada na consulta do SharePoint.|
+
+<sub>Fonte: Material produzido pelos autores(2025).</sub>
+</div>
+
+Ademais, podemos observar os pontos críticos do sistema atual no seguinte quadro: 
+
+<div align="center">
+<sup>Quadro X - Pontos críticos da arquitetura atual.</sup>
+
+|Ponto Crítico|Justificativa de Importância|
+|---|---|
+Dupla Entrada e Transcrição Manual de Dados|A transcrição do Mapa de Benefícios do Miro para o SharePoint é manual. Isso introduz alto risco de erros de digitação| inconsistência e perda de dados. Além disso| demanda tempo desnecessário do PMO| que deveria focar em análise e governança.|
+|Falta de Padronização das Atualizações Mensais|As atualizações podem ser em upload de planilha| documento| apresentação| texto corrido| etc.. A falta de um formato pré-definido dificulta a estruturação| a busca e a mineração automática de dados. Compromete a qualidade e a comparabilidade das informações entre projetos.|
+|Geração Manual de Relatórios e Termos Finais|A necessidade de compilar manualmente relatórios semestrais e Termos de Encerramento é ineficiente e dispendiosa em tempo. A dependência da revisão manual introduz atrasos e limita a frequência do reporting.|
+|Gerenciamento de Acesso Dual Manual (Fabric/SharePoint)|O RLS exige atualização em ambas as plataformas. Esse processo manual e duplicado eleva o risco de falhas na segurança de dados (acesso indevido ou negado) e aumenta a sobrecarga de manutenção para o time técnico.|
+|Dispersão e Desconexão Inicial dos Dados|O fluxo começa no Miro (ferramenta externa) e só depois migra para o sistema central (SharePoint). Essa desconexão inicial cria um ponto de ruptura no fluxo de dados| dificultando a rastreabilidade completa e a governança desde a concepção.|
+
+<sub>Fonte: Material produzido pelos autores(2025).</sub>
+</div>
+
+Por fim, uma tabela explicativa para as oportunidades de melhoria com base nos pontos críticos mapeados. Vide a seguir:
+
+<div align="center">
+<sup>Quadro X - Oportunidades de Melhoria e Impactos.</sup>
+
+|Oportunidade de Melhoria|Justificativa|Impacto Esperado|
+|---|---|---|
+|Automatizar a Ingestão de Dados Iniciais| Eliminar a transcrição manual do Miro para o SharePoint.| Redução drástica de erros de digitação e inconsistência; Liberação de tempo do PMO para atividades de maior valor (análise); Aceleração do início formal dos projetos.
+|Implementar Padronização e Estrutura nas Atualizações| Forçar (ou incentivar fortemente) um formato estruturado (ex: formulário/lista de itens) para as atualizações mensais de 'Avanços', 'Riscos' e 'Marcos', substituindo o upload livre de documentos.| Melhoria exponencial na qualidade e integridade dos dados; Possibilidade de análises automáticas e benchmarking entre projetos; Facilidade na alimentação dos dashboards do Power BI.
+|Automatizar a Geração de Relatórios e Termos Finais| Desenvolver modelos automatizados de relatórios (semestrais) e Termos de Encerramento, preenchendo-os diretamente com os dados estruturados do SharePoint (via Power Automate ou similar).| Redução significativa do tempo de reporte (ganho de eficiência); Aumento da frequência e da padronização dos relatórios; Maior foco da equipe no conteúdo e nas análises, não na compilação.
+|Centralizar/Automatizar o Gerenciamento de Segurança (RLS)| Criar um mecanismo único de gestão de permissões que propague automaticamente as regras de acesso (RLS) do SharePoint para o Microsoft Fabric/Power BI.| Maior segurança e conformidade dos dados| eliminando o risco de erro manual; Redução da sobrecarga de manutenção do sistema.
+|Consolidar o Sistema de Gerenciamento de Projetos| Mover o fluxo de ideação (Miro) ou partes dele para uma plataforma mais integrada ao ambiente Microsoft 365 (ex: Planner Azure DevOps ou uma solução mais robusta dentro do próprio Fabric/SharePoint).| Criação de um "Single Source of Truth" (Fonte Única da Verdade) para o projeto, desde a sua concepção; Maior rastreabilidade e governança de ponta a ponta.|
+
+<sub>Fonte: Material produzido pelos autores(2025).</sub>
+</div>
 
 #### D. Volumes – Indicação dos volumes associados ao sistema e pontos de vulnerabilidade
 
@@ -165,9 +219,7 @@ No entanto, a falta de automação, padronização e controle de acesso torna o 
 
 Esses fatores evidenciam a necessidade de evolução arquitetural e automatização dos processos do PMO, garantindo segurança, integridade e governança dos dados de forma estruturada e sustentável.
 
-
 ---
-
 
 - **Estratégias de crescimento:**  
   _(Explique planos ou estratégias de evolução do sistema frente aos desafios identificados.)_
