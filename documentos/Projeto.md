@@ -80,8 +80,102 @@ _(Apresente o objetivo geral e os objetivos específicos do projeto.)_
 
 
 ### Business Drivers e Finalidade Baseada em Dados
-- **Setor de aplicação:** _(Informe o(s) setor(es) ou domínio(s) de atuação do sistema.)_
-- **Adição de valor:** _(Explique como o sistema agrega valor ao negócio ou aos usuários.)_
+## **Setor Primário: Transporte Público Metroviário**
+
+A plataforma atende fundamentalmente ao setor de transporte público sobre trilhos, especificamente aplicada ao contexto de **infraestrutura metroviária crítica**.  
+O **Metrô-SP** opera uma rede de **71,4 km com 63 estações**, transportando aproximadamente **3 milhões de passageiros diariamente**.  
+
+### **Características do Setor**
+- **Alta complexidade operacional:** Projetos envolvem expansão de linhas, modernização de infraestrutura, sistemas de sinalização, renovação de frota e integração multimodal.  
+- **Criticidade para mobilidade urbana:** Impacto direto em **1,1 bilhão de passageiros/ano** na Região Metropolitana de São Paulo.  
+- **Projetos de grande porte:** Megaprojetos com prazos plurianuais, orçamentos volumosos e múltiplas interfaces técnicas.  
+
+## **Setor Secundário: Gestão de PMO Corporativo em Organizações Públicas**
+
+O sistema suporta o **PMO Corporativo** responsável por governança estratégica de portfólio em **entidades governamentais**.  
+
+### **Desafios Específicos**
+- **Alinhamento com Planejamento Plurianual Governamental:** Necessidade de sincronizar projetos com ciclos orçamentários do Estado de São Paulo e estratégia organizacional de longo prazo.  
+- **Compliance rigoroso:** Conformidade com requisitos de auditoria, transparência pública, rastreabilidade completa e não-repúdio de ações.  
+- **Stakeholders múltiplos:** Gestão simultânea de expectativas de diretoria executiva, equipes técnicas, órgãos de controle e cidadãos.  
+- **Restrições orçamentárias:** Operação sob limitações fiscais típicas do setor público, exigindo máxima eficiência na alocação de recursos.  
+
+
+# B. Adição de Valor
+
+A arquitetura proposta agrega valor estratégico ao negócio através de **sete dimensões críticas** que transformam a gestão de portfólio do Metrô-SP:
+
+## **1. Eficiência Operacional e Redução de Overhead Administrativo**
+
+**Problema atual:**  
+O portfólio demanda ações manuais intensivas para preenchimento de dados, verificação de qualidade de informações e acompanhamento do uso adequado das plataformas.  
+
+**Valor agregado:**  
+Automatização de tarefas repetitivas (entrada de dados de TAP, atualização de mapas de benefícios, consolidação de cronogramas, verificação de riscos/problemas) libera a equipe do PMO de atividades operacionais para focar em tarefas estratégicas como análise de cenários, apoio à tomada de decisão e melhoria de processos.  
+Estudos indicam que **automação via IA pode reduzir o tempo gasto em tarefas administrativas em 30-40%**.
+
+
+## **2. Segurança da Informação e Confidencialidade**
+
+**Problema atual:**  
+Dados sensíveis de projetos estratégicos do Metrô-SP não podem ser compartilhados por serviços externos não homologados.  
+
+**Valor agregado:**  
+A arquitetura com controles rigorosos de confidencialidade garante que informações críticas (orçamentos, cronogramas, riscos estratégicos) permaneçam dentro do **ecossistema Microsoft homologado pela TI corporativa**, impedindo vazamento de dados para serviços de IA em nuvem pública.  
+Essa segurança é vital para organizações públicas sujeitas a **espionagem corporativa** ou **exposição indevida de projetos** antes de aprovação governamental.  
+
+## **3. Rastreabilidade e Governança de Compliance**
+
+**Problema atual:**  
+Organizações públicas enfrentam auditorias rigorosas e necessidade de não-repúdio de ações.  
+
+**Valor agregado:**  
+Todas as ações realizadas no sistema (incluindo consultas a agentes de IA) são registradas, aferidas e rastreáveis, criando **trilha de auditoria completa**.  
+Essencial para demonstrar conformidade com **Tribunais de Contas**, órgãos de controle interno e requisitos de **transparência pública**.  
+Elimina riscos de questionamentos sobre integridade das decisões de priorização de portfólio.  
+
+## **4. Precisão e Redução de Erros Humanos**
+
+**Problema atual:**  
+Entrada manual de dados resulta em inconsistências, erros de transcrição e qualidade variável de planejamento.  
+
+**Valor agregado:**  
+Agentes de IA realizam **verificação automática de qualidade** de elementos de planejamento (densidade de marcos, distribuição temporal de atividades, completude de descrições) e atribuem **notas de avaliação com sugestões de melhoria**.  
+Minimização de erros humanos aumenta **confiabilidade dos dados** para tomada de decisão executiva.  
+
+## **5. Transparência e Acesso a Informações em Tempo Real**
+
+**Problema atual:**  
+Consolidação manual de informações para relatórios de status consome tempo significativo e gera defasagem informacional.  
+
+**Valor agregado:**  
+O sistema fornece **relatórios de status de projetos** de forma rápida e precisa, com capacidade de gerar automaticamente **prévia de apresentações** (partida de portfólio, balanços mensais, relatórios anuais).  
+Reduz o tempo de resposta a consultas de diretoria de **dias para minutos**, melhorando **agilidade na gestão estratégica**.  
+
+## **6. Proatividade e Gestão Preditiva**
+
+**Problema atual:**  
+Identificação de pendências e problemas ocorre de forma reativa.  
+
+**Valor agregado:**  
+O sistema identifica e oferece apoio **proativo** para pendências de preenchimento, lembrando responsáveis e oferecendo ajuda contextualizada.  
+Com **análise preditiva**, antecipa riscos, atrasos e necessidades de recursos antes que se materializem em problemas.  
+Transforma a gestão de **reativa para preventiva**, reduzindo impactos negativos no portfólio estratégico.  
+
+## **7. Inteligência na Tomada de Decisão Estratégica**
+
+**Problema atual:**  
+Falta de capacidade analítica para avaliar cenários complexos de portfólio em ambiente com múltiplas restrições.  
+
+**Valor agregado:**  
+A integração de IA permite **análise de múltiplos cenários**, recomendação de **cursos de ação otimizados** e apoio à priorização baseada em dados.  
+O sistema esclarece dúvidas sobre normativos de gestão de portfólio, programas e projetos, funcionando como uma **base de conhecimento inteligente**.  
+Melhora a qualidade das decisões de **alocação de recursos** alinhadas ao Planejamento Plurianual do Governo do Estado, **maximizando a geração de valor público**.  
+
+## **Impacto Estratégico Global**
+
+A plataforma posiciona o **PMO do Metrô-SP** (3º lugar no *PMO Brazil Awards 2024*) para um **salto qualitativo rumo a um PMO de classe mundial**, habilitando a evolução de um escritório de projetos para um **centro de inteligência estratégica** capaz de **impulsionar a transformação digital** em infraestrutura pública de transporte.  
+
 
 #### C. Processos de negócio e fluxos críticos suportados
 
