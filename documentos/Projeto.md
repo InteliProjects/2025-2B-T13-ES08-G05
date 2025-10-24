@@ -343,8 +343,69 @@ Com a implementação dessas medidas, o ambiente do PMO deixará de depender de 
 &nbsp;&nbsp;&nbsp;&nbsp;Por fim, riscos de baixo P incluem exposição ou integridade indevida via IA (R4) e tempo de processamento em picos (R5). O primeiro é mitigado com filtro de permissão no retrieval, DLP, citação de fontes, validações automáticas e HITL; o segundo, com autoscaling, priorização por SLA e cache de consultas frequentes. Observabilidade insuficiente (R6) é tratada com SLOs, métricas, traces e correlação de logs, reduzindo o MTTR e prevenindo degradações silenciosas.
 
 ### Oportunidades de melhoria dos SLAs
-_(Descreva possibilidades de aprimorar níveis de serviço, incluindo segurança, disponibilidade, desempenho e tolerância a falhas.)_
 
+&nbsp;&nbsp;&nbsp;&nbsp;A análise dos riscos atuais e das dores operacionais revela oportunidades claras para estabelecer Níveis de Serviço (SLAs) robustos para a nova arquitetura, focando no controle dos níveis de serviço que hoje são vulneráveis. As principais oportunidades são:
+
+&nbsp;&nbsp;&nbsp;&nbsp;**1. SLA de Integridade e Precisão de Dados**
+Esta é a oportunidade de maior criticidade, mitigando diretamente os riscos R1 e R3 ("Inconsistência de dados" e "Relatório com KPI diferente do oficial").
+
+**Métrica (KPI):** Taxa de Divergência de Dados.
+
+**Meta (SLA):** < 1% (Idealmente 0%) de divergência entre os dados nas Listas do SharePoint e os valores exibidos nos dashboards do Power BI e nas respostas da IA.
+
+**Oportunidade / Mecanismo Técnico:**
+
+**Fonte Única da Verdade (SSoT):** A nova arquitetura irá impor, por design, que o SharePoint seja a "fonte única da verdade" para todos os dados do portfólio.
+
+**Testes de Contrato e Reconciliação:** Implementar "testes de contrato" que validem o schema dos dados antes de serem consumidos. Adicionalmente, "pipelines event-driven com reconciliação automática" irão verificar ativamente por divergências e disparar alertas, garantindo a meta de precisão do TAPI.
+
+
+&nbsp;&nbsp;&nbsp;&nbsp;**2. SLA de Segurança e Confidencialidade**
+Mitiga os riscos R2 ("Permissões... configuradas de forma errada") e R4 ("Exposição... indevida via IA"), atendendo à demanda de "confidencialidade" do TAPI.
+
+**Métrica (KPI):** Tempo de Aplicação de Permissão (TAP) e Taxa de Conformidade de Acesso (TCA).
+
+**Meta (SLA):** TAP < 4 horas (Permissões de acesso ou revogação aplicadas em todo o ecossistema) e TCA de 100% (Zero acessos indevidos detectados em auditorias).
+
+**Oportunidade / Mecanismo Técnico:**
+
+**Gestão Centralizada de Identidade:** Utilizar o "Microsoft Entra ID" como o único ponto de gestão de identidade.
+
+**Governança Automatizada (RBAC/ABAC):** Implementar um modelo de Controle de Acesso Baseado em Papéis (RBAC) e Atributos (ABAC) que propague as permissões automaticamente para o SharePoint, Power BI e, crucialmente, para o "filtro de permissão no retrieval" da IA. Isso elimina o erro humano do gerenciamento dual.
+
+&nbsp;&nbsp;&nbsp;&nbsp;**3. SLA de Rastreabilidade e Auditoria**
+Atende diretamente à exigência do TAPI por "rastreabilidade adequada" e "suporte ao não repúdio".
+
+
+**Métrica (KPI):** Cobertura de Log de Ações Críticas.
+
+**Meta (SLA):** 100% de cobertura para todas as operações de escrita (Criação, Modificação, Exclusão) e leitura de dados sensíveis.
+
+**Oportunidade / Mecanismo Técnico:**
+
+**Trilhas de Auditoria Completas:** A arquitetura irá garantir que "trilhas de auditoria completas" sejam geradas para todas as ações relevantes.
+
+
+**Centralização de Logs:** Esses logs não ficarão apenas nas ferramentas de origem; eles serão centralizados (ex: em um Log Analytics Workspace no Azure) para permitir auditorias de conformidade e investigações de segurança de forma rápida e eficiente, garantindo o "não repúdio".
+
+&nbsp;&nbsp;&nbsp;&nbsp;**4. SLA de Desempenho e Eficiência**
+Aborda o risco R5 ("Tempo de processamento... em picos") e o objetivo principal de "Eficiência" do TAPI.
+
+**Métrica (KPI) - Desempenho:** Tempo de Resposta de Consultas (p95).
+
+**Meta (SLA) - Desempenho:** 95% das consultas de relatórios e dashboards em < 3 segundos, mesmo em janelas de pico.
+
+**Oportunidade (KPI) - Eficiência:** % de Tarefas Manuais Automatizadas.
+
+
+**Meta (SLA) - Eficiência:** Automatizar > 80% das tarefas manuais de compilação e geração de "Relatórios Automatizados"  e termos.
+
+**Oportunidade / Mecanismo Técnico:**
+
+**Escalabilidade e Cache:** A arquitetura será projetada para "autoscaling, priorização por SLA e cache de consultas frequentes", garantindo o desempenho dos relatórios.
+
+
+**Automação de Processos:** Usar os dados agora estruturados e confiáveis (SLA de Integridade) para alimentar fluxos de Power Automate que geram os "Relatórios Automatizados" , eliminando o trabalho manual e liberando a equipe do PMO para atividades estratégicas.
 ---
 
 # 3. Visão de Modelo Comportamental (Simulação do Sistema Atual)
