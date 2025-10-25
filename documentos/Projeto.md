@@ -1,8 +1,8 @@
 <Table>
   <tr>
-    <td><a href= "https://www.metro.sp.gov.br/"><img src="img/logo-metrosp.png" alt="Centro Paula Souza" border="0" width=350></td>
+    <td><a href= "https://www.metro.sp.gov.br/"><img src="../documentos/img/logo-metrosp.png" alt="metro" border="0" width=350></td>
     <td>
-      <a href= "https://www.inteli.edu.br/"><img src="img/logo-Inteli.png" alt="Inteli - Instituto de Tecnologia e Liderança" border="0"></a>
+      <a href= "https://www.inteli.edu.br/"><img src="../documentos/img/logo-Inteli.png" alt="Inteli - Instituto de Tecnologia e Liderança" border="0"></a>
     </td>
   </tr>
 </table>
@@ -182,7 +182,7 @@ A plataforma posiciona o **PMO do Metrô-SP** (3º lugar no *PMO Brazil Awards 2
 O fluxograma do processo de negócio atual pode ser consultado a seguir:
 
 <sup></sup>
-<img src="./img/diagrama-bpmn-fluxo-as-is.png" alt="Diagrama de fluxo de negócio na arquitetura atual" width=100%>
+<img src="../documentos/img/diagrama-bpmn-fluxo-as-is.png" alt="Diagrama de fluxo de negócio na arquitetura atual" width=100%>
 
 Além disso, a análise das tecnologias que suportam o fluxo atual pode ser visto a seguir:
 
@@ -422,7 +422,7 @@ Com a implementação dessas medidas, o ambiente do PMO deixará de depender de 
 
 <div align="center">
   <sub>Figura 2.2.1 - Matriz de Risco</sub><br>
-  <img src="img/Matriz de Risco.jpg" width="65%"><br>
+  <img src="../documentos/img/Matriz de Risco.jpg" width="65%"><br>
   <sup>Fonte: Material produzido pelos autores (2025) </sup>
   </div>
 
