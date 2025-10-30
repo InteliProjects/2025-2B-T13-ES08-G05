@@ -832,9 +832,48 @@ _(Consolide os RNFs aprimorados, detalhando entradas, saídas e controles planej
 ---
 
 ## 6.2 Táticas Arquiteturais e Componentes Adotados
-_(Apresente as táticas e os componentes técnicos que garantem o atendimento dos RNFs.)_
 
----
+&nbsp;&nbsp;&nbsp;&nbsp;O texto a seguir apresenta como será monitorado, previnido e respondido os problemas e recuperado o serviço nos três pilares do novo sistema: Segurança de Acesso, Integridade de Dados e Transparência e Auditabilidade.
+
+### Arquitetura de Observabilidade e Resposta:
+- **Fontes de telemetria:** Entra ID (sign-in/audit), Pureview Unified Audit Log (M365), SharePoint (versionamento/webhooks), Power Automate, Power BI (activity/refresh/capacity).
+- **Ingestão e retenção:** conectores nativos Log Analytics / Microsoft Sentinel, com retenção e imutabilidade via Purview.
+- **Orquestração e resposta:** Sentinel (detecção + SOAR), Power Automate, Teams, Planner/Azure DevOps.
+- **Padrões de governança:** RBAC por grupos + PIM, Conditional Access + MFA, DLP + Sensitivity Labels, Deployment Pipelines no Power BI, Content Types e validações no SharePoint.
+
+### Segurança de acesso:
+- **Monitoração (SLIs):** taxa de falhas de login; cobertura de MFA, eventos de Conditional Access, ativações PIM, compartilhamento externo e acessos a áreas sensíveis.
+- **Preventivo:** RBAC por grupos dinâmicos + PIM, MFA + CA em camadas (block legacy auth, device compliant, named locations), DLP/Labels e bloqueio de links anônimos e serviço-principal com cert-based auth.
+- **Reativo:** SOAR do Sentinel para revogar tokens, disable sign-in, MFA re-prompt, remover links, investigação (KQL/workbooks), correção de políticas/ACLs.
+- **Recuperação:** restauração de configuração de acesso “as code” (templates de grupos/políticas), isolamento temporário de workspaces, evidências sob legal hold.
+- **Alvos/Sucesso:** MFA 100% (contas humanas), 0 links anônimos em áreas críticas, TtC menor ou igual a 15 min.
+
+### Integridade de Dados:
+- **Monitoração (SLIs):** taxa de reprovação de validação, conflitos de versão, freshness SharePoint para Power BI, falhas de fluxos e duplicidades por chave.
+- **Preventivo:** Content Types com campos obrigatórios/únicos/regex, formulários com dicas e bloqueios, sincronização idempotente e eTag, regras de Data Quality e deduplicação em dataflows, refresh previsível e gatilhos on-change.
+- **Reativo:** quarentena de registros inválidos + correção assistida, rollback por Version History, reprocessamento (runs) combackoff e fila (DLQ lógica).
+- **Recuperação:** bloquear publicação do dataset, restaurar versão íntegra, backfill do período afetado e refresh, desbloquear após checagem de SLOs.
+- **Alvos/Sucesso:** duplicidade publicada = 0, freshness menor ou igual a 60 min, mais de 99% de reprocessamentos bem-sucedidos.
+
+### Transparência e Auditabilidade:
+- **Monitoração (SLIs):** cobertura de eventos críticos, atraso de ingestão de logs, políticas de retenção/imutabilidade, SLA de relatórios de auditoria e sinais de tamper/exfiltração.
+- **Preventivo:** Unified Audit Log habilitado para todas as workloads, Retention/Records imutáveis, lineage publicado (Power BI + Purview), restrições de export/download por rótulo e tenant settings.
+- **Reativo:** legal hold imediato, restauração de ingestão/retention, ingestão retroativa, relatórios de auditoria sob demanda e forense guiada com KQL/workbooks.
+- **Recuperação:** reconstrução de timeline (quem/quando/o quê), pacote de evidências (PDF/CSV) para DPO/Compliance.
+- **Alvos/Sucesso:** Cobertura igual a 100% dos eventos críticos, tempo para evidências menor ou igual a 15 min e relatório preliminar em menos de 48h.
+
+### Operação, Teste e Comunicação:
+- **Dashboards:** Executivo (Power BI) com KPIs/SLOs/incident log, Operacional (Sentinel Workbooks) por fonte (Entra, SharePoint, Automate, BI).
+- **Runbooks padrão:** PB-SEC-01 (pico de falhas e origem anômala), PB-DATA-02 (duplicidade/conflito), PB-AUD-03 (exportações massivas/ingestão).
+- **DR & melhoria contínua:** testes trimestrais de DR (tabletop), “chaos day” semestral (medir MTTR), revisão mensal de SLIs/SLOs e limiares.
+- **RTO/RPO de referência:** RTO em menos de 60 min (serviço crítico), RPO em menos de 15 min (dados/logs críticos).
+
+### Tabela Executiva Única (SLIs, Preventivo, Reativo, Recuperação, Responsáveis)
+| RNF                                | Sinais/SLIs (Monitorar)                                                                                          | Táticas **Preventivas** (componentes)                                                                                                                                        | Resposta **Reativa** (ações)                                                                                                  | **Recuperação/Continuidade**                                                               | Alvos de Sucesso (SLO)                                                       | RACI (R/A/C/I)                                                                                   |
+| ---------------------------------- | ---------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| **Segurança de Acesso**            | Falhas de login; cobertura MFA; eventos CA; ativações PIM; compartilhamento externo; acessos sensíveis           | RBAC por **grupos dinâmicos** + **PIM**; **MFA + CA** (block legacy, device compliant, named locations); **DLP/Labels**; bloquear links anônimos; SP com **cert-based auth** | **SOAR**: revogar tokens, **disable sign-in**, **MFA re-prompt**; remover links; investigação KQL; correção de políticas/ACLs | Restaurar templates de grupos/políticas; isolar workspaces; **legal hold** de logs         | MFA 100%; 0 links anônimos críticos; **TtC ≤ 15 min**                        | **R:** SecOps/IAM — **A:** CISO — **C:** PMO TI — **I:** Auditoria/Compliance                    |
+| **Integridade de Dados**           | Validações reprovadas; conflitos de versão; **freshness** (lag); falhas de flows; duplicidades                   | **Content Types** (required/unique/regex); formulário com bloqueios; **idempotency keys** + **eTag**; DQ e dedupe em dataflows; **refresh** agendado + on-change             | Quarentena + correção assistida; rollback por **Version History**; retries/backoff; reprocessar runs (DLQ lógica)             | Bloquear publicação; restaurar versão íntegra; **backfill** + refresh; liberar após SLO ok | Duplicidade publicada = 0; **freshness ≤ 60 min**; **>99%** reprocessamentos | **R:** Data Steward — **A:** Arq. de Dados/PO — **C:** Eng. Integração/SecOps — **I:** Auditoria |
+| **Transparência & Auditabilidade** | Cobertura de eventos críticos; atraso de ingestão; retenção/imutabilidade; SLA de relatórios; tamper/exfiltração | **Unified Audit Log** (todas as workloads); **Retention/Records** imutáveis; **lineage** publicado; restrições de export/download                                            | **Legal hold** imediato; restaurar UAL/retention; ingestão retroativa; relatórios sob demanda; forense KQL/workbooks          | Reconstruir timeline; pacote de evidências (PDF/CSV); RCA e endurecimento de políticas     | Cobertura = **100%**; evidências **≤ 15 min**; relatório **≤ 48h**           | **R:** Auditoria — **A:** DPO/Compliance — **C:** SecOps/Arq. — **I:** PMO Executivo             |
 
 ## 6.3 Justificativas Arquiteturais e Racional das Decisões
 _(Relacione decisões arquiteturais às vulnerabilidades anteriores e às metas de negócio.)_
