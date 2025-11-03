@@ -867,14 +867,14 @@ A seguir, estão os principais requisitos não funcionais avaliados, com exemplo
 
 ## 1. Acesso e Controle de Permissões  
 ### A. Entrada  
-O acesso aos dados dos projetos é liberado manualmente pelo time de Tecnologia quando um gestor ou membro do projeto solicita via Teams.  
-Não existe autorização automática por papel (“role”), ou seja, por função organizacional do usuário, ou por portfólio (“attribute”), ou seja, pelos projetos em que o usuário está atribuído.  
-Sendo assim, o membro de um projeto específico pode abrir listas e documentos que não fazem parte de seu projeto, ou materiais que o seu cargo não teria permissão.  
-Quando novos projetos entram no portfólio, cada membro precisa enviar um formulário de aceite no Forms e depois esperar a liberação manual do acesso no SharePoint.  
+
+Durante o ciclo de operação, um usuário solicitou acesso via Teams e recebeu liberação manual da equipe de Tecnologia.  
+Como o controle não é automatizado por função ou portfólio, esse usuário obteve acesso a 10 arquivos que não faziam parte de seu projeto.  
+Esses acessos ocorreram sem restrições de papel (“role”) ou atributo (“attribute”), permitindo inclusive a edição de documentos de outros portfólios.  
 
 ### B. Saída  
-Os registros de quem acessou, baixou ou alterou informações não são centralizados.  
-A equipe precisa verificar o histórico de versões no SharePoint (quando disponível) ou consultar a TI, que muitas vezes não tem visibilidade detalhada.  
+Foram 10 arquivos visualizados e editados sem permissão, sem que houvesse logs centralizados indicando quem realizou a alteração, quando ocorreu ou qual foi o conteúdo modificado.  
+A falta de rastreabilidade impossibilitou a identificação do responsável e exigiu a recuperação manual de versões antigas no SharePoint.
 
 ### C. Controle do RNF  
 O controle é manual e reativo: se um arquivo for excluído ou alterado indevidamente, não há trilha clara de quem realizou a ação.  
@@ -882,17 +882,17 @@ O Power Automate apenas envia notificações de aprovação, mas não garante ra
 Isso já gerou casos práticos em que um cronograma foi sobrescrito por engano e precisou ser reconstruído a partir de versões antigas salvas localmente.  
 
 
-
 ## 2. Integridade e Qualidade dos Dados  
 
 ### A. Entrada  
-Cada líder de projeto atualiza o status mensal em planilhas Excel, enviadas por e-mail ou Teams ao PMO.  
-O PMO, por sua vez, transfere manualmente esses dados para as listas do SharePoint, copiando célula por célula.  
-Quando há inconsistências, o PMO precisa entrar em contato com o gestor por e-mail para confirmar qual é a informação correta.  
+Durante o ciclo mensal, cada líder de projeto enviou planilhas Excel por e-mail contendo informações de status, cronogramas e indicadores.  
+O PMO precisou copiar manualmente cerca de 25 planilhas diferentes para o SharePoint, transferindo dados célula por célula.  
+Durante o processo, foram identificadas inconsistências entre os valores informados, como divergências em prazos e percentuais de avanço, exigindo contato individual com os gestores para confirmação.  
 
 ### B. Saída  
-O Power BI é alimentado a partir das listas, mas como a atualização é manual, os dados ficam defasados.  
-Há casos em que a diretoria recebe relatórios com indicadores desatualizados, pois os números no Power BI não coincidem com as últimas planilhas enviadas.  
+Após o carregamento manual, o Power BI apresentou discrepâncias em 8 projetos: os indicadores exibidos nos dashboards não coincidiam com os dados mais recentes das planilhas originais**.  
+Os relatórios consolidados enviados à Diretoria continham valores desatualizados e inconsistentes, gerando retrabalho e necessidade de correção manual posterior.  
+ 
 
 ### C. Controle do RNF  
 Não há validação automática: campos obrigatórios podem ficar em branco, relatórios podem ser enviados em diferentes formatos e indicadores podem ser inconsistentes, devido à falta de confiabilidade dos dados.  
@@ -901,12 +901,13 @@ O PMO usa filtros no Excel e revisões manuais para detectar erros, o que consom
 ## 3. Transparência e Auditabilidade  
 
 ### A. Entrada  
-As atualizações mensais (status dos projetos, riscos, avanços e benefícios) são inseridas diretamente nas listas do SharePoint ou anexadas em arquivos Word/Excel.  
-Nenhum desses registros gera automaticamente uma trilha de auditoria.  
+Durante a atualização mensal, os líderes de projeto enviaram 15 arquivos Word e Excel com status e indicadores, anexados diretamente ao SharePoint.  
+Essas atualizações foram realizadas sem geração automática de logs ou trilha de auditoria, impossibilitando o registro de quem realizou cada modificação e em qual data.  
 
 ### B. Saída  
-Quando há divergência em dados ou questionamentos da Diretoria, não é possível identificar facilmente quem alterou determinada informação.  
-O histórico de versões do SharePoint guarda algumas alterações, mas não mostra com clareza e simplicidade qual campo foi modificado, quando e por quem.  
+Foram identificadas alterações em 5 registros críticos sem que houvesse informações sobre quem editou, quando a edição ocorreu ou qual campo foi alterado.  
+O histórico de versões do SharePoint apresentou apenas a data da última modificação, sem detalhamento do conteúdo alterado, dificultando a validação dos dados durante revisões semestrais de portfólio.  
+
 
 ### C. Controle do RNF  
 Não existe auditoria centralizada.  
