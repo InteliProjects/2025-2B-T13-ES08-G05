@@ -811,13 +811,61 @@ _(Apresente a consolidação dos RNFs analisados no sistema atual, destacando vu
 ---
 
 ## 5.2 Táticas Arquiteturais e Componentes Adotados
-_(Descreva os componentes e táticas arquiteturais implementadas para monitorar, atender e recuperar os RNFs.)_
+&emsp;Esta seção descreve como cada requisito é monitorado e resolvido, segundo as abordagens preventivo ou reativo, na arquitetura atual.
+
+### **RNF 1 - Segurança de Acesso**
+
+| Critério | Análise da Arquitetura "AS IS" |
+| :--- | :--- |
+| **Monitoramento do RNF** | **Monitoramento Manual e Periódico:** Não há componente sistêmico centralizado para monitorar a conformidade das permissões. A observabilidade é feita por **consultas manuais** dos logs de acesso ou configuração de listas de acesso dentro de cada sistema (**SharePoint** e **Power BI** separadamente), executadas por administradores de TI ou Lideranças PMO. |
+| **Resolução do RNF (Preventivo e Reativo)** | **Preventivo:** Configuração inicial de permissões via **SharePoint Security** e **Active Directory (AD)**. A eficácia preventiva é baixa devido à necessidade de replicação manual das regras. **Reativo:** A revogação ou alteração de acesso ocorre via **abertura de chamados** (ex: via Teams). Este processo é lento e dependente de intervenção humana. |
+
+---
+
+### **RNF 2 - Integridade de Dados**
+
+| Critério | Análise da Arquitetura "AS IS" |
+| :--- | :--- |
+| **Monitoramento do RNF** | **Monitoramento Reativo e Indireto:** Não existe componente ativo para validar a integridade *entre* sistemas. A detecção de falhas é **subjetiva e reativa**, ocorrendo quando usuários identificam divergências entre o dado de origem (ex: **Miro**) e o dado de registro (**SharePoint**) ou o resultado no relatório (**Power BI**). |
+| **Resolução do RNF (Preventivo e Reativo)** | **Preventivo:** Controles de validação básicos (*required fields*, tipo de dados) nos formulários de entrada do **SharePoint**. **Reativo:** A correção de inconsistências é um processo **manual e laborioso**. Envolve rastrear a origem do erro (transcrição de **Miro** para **SharePoint**), corrigi-lo e reprocessar manualmente fluxos no **Power Automate** ou atualizar *datasets* no **Power BI**. |
+
+---
+
+### **RNF 3 - Transparência e Auditabilidade**
+
+| Critério | Análise da Arquitetura "AS IS" |
+| :--- | :--- |
+| **Monitoramento do RNF** | **Monitoramento Fragmentado (Passivo):** O monitoramento é realizado pelas funcionalidades de *logging* e **Histórico de Versões** nativas de cada ferramenta (**SharePoint, Power BI Logs**). **Não há ferramenta de monitoramento centralizada** que consolide as alterações entre os diferentes repositórios de dados do projeto. |
+| **Resolução do RNF (Preventivo e Reativo)** | **Preventivo:** Nenhuma tática ativa é utilizada. O sistema depende exclusivamente das funcionalidades passivas de *log* de cada plataforma. **Reativo:** A auditoria exige a **coleta manual e a correlação** de dados de *log* de diferentes sistemas. A rastreabilidade de dados fora do SharePoint é complexa. |
 
 ---
 
 ## 5.3 Análise de Causas e Impactos
-_(Apresente uma análise integrada das causas das vulnerabilidades encontradas e seus impactos sobre o negócio e o desempenho do sistema.)_
+&emsp;Esta seção apresenta uma análise integrada das causas das vulnerabilidades encontradas e seus impactos sobre o negócio e o desempenho do sistema.
 
+### **RNF 1 - Segurança de Acesso**
+
+Em caso de quebra do requisito (acesso indevido ou não autorizado), o tratamento dos impactos é limitado:
+
+* **Subsídio/Recuperação:** A recuperação é subsidiada pela verificação de **logs de acesso/atividade** internos a cada plataforma (**SharePoint**).
+* **Procedimento:** O procedimento é primariamente reativo: **(i)** Identificação da falha (usualmente via notificação externa); **(ii)** Revogação manual imediata do acesso.
+* **Limitação:** A descentralização e a falta de *logs* consolidados dificultam uma análise forense completa e a identificação precisa da extensão do dano (ex: quais dados foram acessados ou alterados indevidamente).
+
+### **RNF 2 - Integridade de Dados**
+
+A quebra da integridade de dados (dados incorretos) impacta diretamente a confiabilidade dos indicadores estratégicos.
+
+* **Subsídio/Recuperação:** O **SharePoint** oferece **Histórico de Versões** para documentos, o que permite a reversão do estado de um arquivo. No entanto, não há mecanismos que garantam a integridade dos dados transcritos entre sistemas.
+* **Procedimento:** A recuperação exige **revisão e validação manual** de múltiplos pontos de dados para garantir que a correção foi replicada por todo o ecossistema (SharePoint, Excel, Power BI).
+* **Impacto:** A falta de integridade automática pode levar a decisões gerenciais baseadas em informações incorretas.
+
+### **RNF 3 - Transparência e Auditabilidade**
+
+A quebra da rastreabilidade pode comprometer a governança e a capacidade de *compliance* do PMO de forma crônica.
+
+* **Subsídio/Recuperação:** O subsídio principal é o **Histórico de Versões do SharePoint** e os metadados de modificação. Estes permitem reconstruir a cronologia de alterações **de um único item**, mas não de um fluxo de trabalho completo.
+* **Procedimento:** Em caso de quebra de serviço que exija auditoria, o procedimento envolve a **revisão manual de logs individuais** para reconstruir a linha do tempo e identificar o autor. Este é um processo demorado e propenso a falhas de correlação de dados.
+* **Impacto:** A falta de auditabilidade clara impede a identificação rápida e precisa de fraudes ou erros críticos, impactando a confiança organizacional.
 ---
 
 # 6. Especificação da Solução Técnica do Sistema Novo
