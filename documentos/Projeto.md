@@ -60,18 +60,78 @@
 
 # Projeto · Módulo 08 – Arquitetura Digital Segura e Tolerante a Falhas
 
----
 
 # 1. Introdução
 
+O projeto tem como objetivo propor a modernização do sistema de gestão de portfólio de projetos do PMO do Metrô de São Paulo, alinhando seus processos às melhores práticas de governança, automação e análise de dados dentro do ecossistema Microsoft 365.  
+
+O Metrô-SP é uma das maiores empresas públicas de transporte do país e, como tal, gerencia um portfólio extenso e estratégico de projetos nas áreas de expansão, modernização, sustentabilidade, eficiência energética e infraestrutura.  
+Esses projetos envolvem múltiplas áreas e níveis hierárquicos, exigindo controle rigoroso de informações, prazos, riscos e resultados.
+
+Atualmente, o gerenciamento desse portfólio é realizado por meio de diversas ferramentas da Microsoft (SharePoint, Power BI, Excel, Word, Power Automate, Forms, entre outras). No entanto, o uso dessas plataformas ocorre de forma fragmentada, com grande dependência de atividades manuais, envio de planilhas por e-mail e consolidação manual de dados.  
+Essa realidade gera retrabalho, inconsistências, falta de padronização e limita a capacidade de o PMO atuar de forma estratégica e orientada a dados.
+
+Diante desse cenário, o projeto busca criar uma solução unificada, automatizada e segura, que permita integrar as informações do portfólio, padronizar relatórios e indicadores, e fortalecer a governança dos dados corporativos.  
+A iniciativa está inserida no contexto de transformação digital do Metrô-SP, em linha com a missão de aumentar a eficiência operacional, a transparência e a confiabilidade das decisões gerenciais.
+
+A solução proposta utiliza a arquitetura C4 como base conceitual, detalhando desde o contexto institucional (C1) até os componentes técnicos (C3). O projeto prioriza o uso de ferramentas já homologadas pela TI corporativa, garantindo aderência às normas de segurança, confidencialidade e compliance do Metrô-SP.  
+Além disso, a arquitetura é pensada para ser escalável e adaptável, permitindo futuras integrações com sistemas de análise preditiva, automação de relatórios e inteligência artificial aplicada à gestão de portfólios.
+
+Em suma, este projeto não se limita a propor uma melhoria tecnológica, mas sim uma reorganização completa da forma como o PMO do Metrô-SP coleta, trata e utiliza informações para gerir seus programas e projetos estratégicos.  
+Com isso, pretende-se consolidar um ambiente digital integrado, eficiente e confiável, capaz de sustentar a evolução do Metrô-SP rumo a uma gestão pública mais moderna, transparente e orientada por evidências.
+
+
 ## 1.1 Termos e Abreviações
-_(Liste e defina siglas, termos técnicos e nomenclaturas utilizadas no projeto.)_
+
+| Sigla / Termo | Definição |
+|----------------|------------|
+| PMO | Project Management Office – Escritório de Gerenciamento de Projetos do Metrô de São Paulo. |
+| TAP | Termo de Abertura de Projeto – documento que formaliza o início de um projeto e define escopo, responsáveis e prazos. |
+| KPI | Key Performance Indicator – Indicador-chave de desempenho utilizado para medir o progresso e os resultados dos projetos. |
+| RLS | Row-Level Security – controle de segurança por linha utilizado no Power BI para restringir o acesso a dados conforme o perfil do usuário. |
+| SSoT | Single Source of Truth – conceito que define uma única fonte confiável e centralizada de informações. |
+| RBAC | Role-Based Access Control – modelo de controle de acesso baseado em papéis e funções organizacionais. |
+| ABAC | Attribute-Based Access Control – modelo de controle de acesso baseado em atributos, como portfólio ou tipo de projeto. |
+| Power BI | Ferramenta da Microsoft para criação de dashboards e relatórios interativos. |
+| SharePoint | Plataforma da Microsoft usada para armazenamento, controle e versionamento de documentos e listas de dados. |
+| Power Automate | Ferramenta de automação de processos da Microsoft 365 que permite a criação de fluxos automatizados. |
+| Microsoft Fabric | Plataforma de dados e análises integrada que consolida dados corporativos para relatórios e governança. |
+| Miro | Ferramenta colaborativa de mapeamento visual usada nas etapas iniciais de planejamento dos projetos. |
+
+
 
 ## 1.2 Contexto e Motivação
-_(Descreva o contexto do parceiro, o problema identificado e a motivação para o desenvolvimento da solução.)_
+
+O Escritório de Projetos (PMO) do Metrô de São Paulo é responsável pela gestão estratégica e operacional de um portfólio composto por dezenas de projetos de expansão, modernização, infraestrutura, sustentabilidade e eficiência energética.  
+Atualmente, a gestão desse portfólio é feita por meio de diversas ferramentas do ecossistema Microsoft 365 — como SharePoint, Power BI, Power Automate, Excel, Word, PowerPoint e Forms —, porém de forma pouco integrada.
+
+Grande parte das informações é alimentada manualmente, e os processos de atualização, controle e consolidação dos dados ainda dependem de planilhas e e-mails. Isso gera retrabalho, falta de padronização e inconsistências entre relatórios e dashboards.  
+A ausência de um sistema unificado também dificulta o controle de acesso, a rastreabilidade das alterações e a automação dos fluxos de aprovação, o que reduz a eficiência operacional e aumenta o risco de falhas.
+
+Diante desse cenário, o Metrô-SP e o time de desenvolvimento do projeto identificaram a necessidade de modernizar a gestão do portfólio, criando uma arquitetura integrada, segura e automatizada dentro do ambiente Microsoft 365.  
+A motivação principal é fortalecer a governança de dados e tornar o processo de acompanhamento de projetos mais ágil, transparente e confiável — alinhado às práticas de PMOs de classe mundial.
+
+---
 
 ## 1.3 Objetivo
-_(Apresente o objetivo geral e os objetivos específicos do projeto.)_
+
+### Objetivo Geral  
+
+Desenvolver uma solução integrada de gestão de portfólio para o PMO do Metrô-SP, baseada na plataforma Microsoft 365, que garanta automação dos fluxos, governança dos dados, rastreabilidade das informações e segurança de acesso.
+
+### Objetivos Específicos
+
+- Unificar as fontes de dados e centralizar o gerenciamento de informações dos projetos no SharePoint (Single Source of Truth).  
+- Automatizar os processos de atualização de status, aprovação de TAPs e geração de relatórios com Power Automate.  
+- Padronizar modelos de documentos, cronogramas e indicadores de desempenho para facilitar a consolidação de resultados.  
+- Garantir controle de acesso seguro e auditável utilizando modelos RBAC e RLS integrados ao Azure AD e Power BI.  
+- Melhorar a integridade e a qualidade dos dados por meio de validações automáticas e registros de versão.  
+- Aumentar a transparência e a confiabilidade dos relatórios apresentados à diretoria, com dashboards dinâmicos e atualizados em tempo real.  
+- Reduzir o tempo gasto em tarefas operacionais, permitindo que o PMO concentre esforços em análise e tomada de decisão estratégica.  
+
+Em conjunto, esses objetivos visam transformar o PMO do Metrô-SP em uma estrutura digital mais eficiente, auditável e orientada a dados, contribuindo para a evolução da gestão pública de projetos e investimentos
+
+
 
 
 # 2. Descrição do Sistema Atual
@@ -629,7 +689,7 @@ Esta estrutura permite simular cenários críticos como:
 3. Consistência em atualizações concorrentes
 4. Capacidade de auditoria em tempo real
 
----
+
 
 ## 3.2 Modelagem Comportamental e Simulação dos RNFs
 
@@ -800,10 +860,93 @@ _(Sintetize os requisitos funcionais e não funcionais que nortearão o projeto 
 
 # 5. Avaliação dos Mecanismos Utilizados no Sistema Atual (Diagnóstico ATAM)
 
-Esta seção detalha os **mecanismos e componentes arquiteturais** do sistema atual que justificam as **limitações e vulnerabilidades** observadas nos RNFs.  
-O objetivo é compreender **as causas dos defeitos** e construir a base para propor **táticas e soluções evolutivas**.
+O sistema atual de gestão de portfólio do PMO do Metrô-SP é formado por várias ferramentas do ecossistema Microsoft 365 (SharePoint, Power BI, Excel, Project, Word, PowerPoint, Forms e Power Automate).  
+Apesar disso, a integração entre elas é limitada, e boa parte do processo ainda depende de envios de arquivos locais, digitação manual e controle por formulários.  
 
----
+A seguir, estão os principais requisitos não funcionais avaliados, com exemplos práticos do dia a dia do PMO, e a forma como cada um se comporta hoje em termos de **entrada**, **saída** e **controle**.
+
+## 1. Acesso e Controle de Permissões  
+### A. Entrada  
+
+Durante o ciclo de operação, um usuário solicitou acesso via Teams e recebeu liberação manual da equipe de Tecnologia.  
+Como o controle não é automatizado por função ou portfólio, esse usuário obteve acesso a 10 arquivos que não faziam parte de seu projeto.  
+Esses acessos ocorreram sem restrições de papel (“role”) ou atributo (“attribute”), permitindo inclusive a edição de documentos de outros portfólios.  
+
+### B. Saída  
+Foram 10 arquivos visualizados e editados sem permissão, sem que houvesse logs centralizados indicando quem realizou a alteração, quando ocorreu ou qual foi o conteúdo modificado.  
+A falta de rastreabilidade impossibilitou a identificação do responsável e exigiu a recuperação manual de versões antigas no SharePoint.
+
+### C. Controle do RNF  
+O controle é manual e reativo: se um arquivo for excluído ou alterado indevidamente, não há trilha clara de quem realizou a ação.  
+O Power Automate apenas envia notificações de aprovação, mas não garante rastreabilidade.  
+Isso já gerou casos práticos em que um cronograma foi sobrescrito por engano e precisou ser reconstruído a partir de versões antigas salvas localmente.  
+
+
+## 2. Integridade e Qualidade dos Dados  
+
+### A. Entrada  
+Durante o ciclo mensal, cada líder de projeto enviou planilhas Excel por e-mail contendo informações de status, cronogramas e indicadores.  
+O PMO precisou copiar manualmente cerca de 25 planilhas diferentes para o SharePoint, transferindo dados célula por célula.  
+Durante o processo, foram identificadas inconsistências entre os valores informados, como divergências em prazos e percentuais de avanço, exigindo contato individual com os gestores para confirmação.  
+
+### B. Saída  
+Após o carregamento manual, o Power BI apresentou discrepâncias em 8 projetos: os indicadores exibidos nos dashboards não coincidiam com os dados mais recentes das planilhas originais**.  
+Os relatórios consolidados enviados à Diretoria continham valores desatualizados e inconsistentes, gerando retrabalho e necessidade de correção manual posterior.  
+ 
+
+### C. Controle do RNF  
+Não há validação automática: campos obrigatórios podem ficar em branco, relatórios podem ser enviados em diferentes formatos e indicadores podem ser inconsistentes, devido à falta de confiabilidade dos dados.  
+O PMO usa filtros no Excel e revisões manuais para detectar erros, o que consome muito tempo e gera retrabalho.  
+
+## 3. Transparência e Auditabilidade  
+
+### A. Entrada  
+Durante a atualização mensal, os líderes de projeto enviaram 15 arquivos Word e Excel com status e indicadores, anexados diretamente ao SharePoint.  
+Essas atualizações foram realizadas sem geração automática de logs ou trilha de auditoria, impossibilitando o registro de quem realizou cada modificação e em qual data.  
+
+### B. Saída  
+Foram identificadas alterações em 5 registros críticos sem que houvesse informações sobre quem editou, quando a edição ocorreu ou qual campo foi alterado.  
+O histórico de versões do SharePoint apresentou apenas a data da última modificação, sem detalhamento do conteúdo alterado, dificultando a validação dos dados durante revisões semestrais de portfólio.  
+
+
+### C. Controle do RNF  
+Não existe auditoria centralizada.  
+Isso causa confusão e aumenta o risco de apresentar informações divergentes à diretoria, especialmente durante as revisões semestrais de portfólio, quando decisões estratégicas dependem de dados consolidados e precisos.  
+Em casos de inconsistência por alterações indevidas, não é possível construir uma trilha de auditoria clara e rápida para encontrar informações sobre a origem da divergência.
+
+<div align="center">
+  <sub>Figura 5.2.1 - Diagrama ATAM</sub><br>
+  <img src="../documentos/img/M08S03_diagrama.png" width="65%"><br>
+  <sup>Fonte: Material produzido pelos autores (2025) </sup>
+  </div>
+
+
+## Conclusão da Análise ATAM (Situação Atual)
+
+A análise mostra que o sistema atual do PMO do Metrô-SP opera de forma fragmentada e manual, com forte dependência de retrabalho humano e pouco suporte automatizado aos processos de governança de portfólio.
+
+### Principais problemas observados
+
+## Conclusão da Análise ATAM (Situação Atual)
+
+A análise mostra que o sistema atual do PMO do Metrô-SP opera de forma fragmentada e manual, com forte dependência de retrabalho humano e pouco suporte automatizado aos processos de governança de portfólio.
+
+### Principais problemas observados
+
+- Acesso sem controle real: permissões são concedidas manualmente, sem logs ou auditoria.  
+- Inconsistência de dados: cada gestor envia informações em formatos diferentes, causando divergências nos dashboards e relatórios.  
+- Falta de rastreabilidade: alterações não possuem histórico confiável; não é possível identificar com clareza quem alterou o quê.  
+- Ausência de padronização: TAPs, cronogramas e relatórios seguem modelos distintos em cada área, dificultando a consolidação.  
+- Baixa eficiência operacional: boa parte do tempo do PMO é gasto revisando, consolidando e corrigindo dados, em vez de atuar em análise e governança.
+
+Essas vulnerabilidades comprometem diretamente a confiabilidade das informações apresentadas à Diretoria e limitam a capacidade do PMO de atuar de forma mais estratégica e preditiva.
+
+A próxima etapa da análise ATAM apresentará como a nova arquitetura pretende corrigir essas lacunas, incorporando automação, governança e rastreabilidade integradas no ecossistema Mic
+
+
+
+
+
 
 ## 5.1 Revisão do Mapa de RNFs e Vulnerabilidades
 _(Apresente a consolidação dos RNFs analisados no sistema atual, destacando vulnerabilidades e controles existentes.)_
