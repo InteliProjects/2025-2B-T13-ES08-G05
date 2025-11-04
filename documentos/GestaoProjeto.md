@@ -78,8 +78,36 @@ Com essas ações, o grupo pretende aprimorar sua dinâmica de trabalho nas pró
 
 
 ## 2.2 Sprint 2
-_conteúdo_
- **Nota:** Insira informações sobre mudanças realizadas.
+
+A Sprint 2 foi bem diferente da primeira. Se na S1 a gente estava mais "tateando" para entender o projeto, nesta S2 o foco foi totalmente técnico. Nós mergulhamos fundo para fazer o diagnóstico da arquitetura atual (o ATAM) e desenhar a solução nova (o TO-BE).
+
+**O que melhoramos (Respondendo ao Feedback da S1)**
+
+O feedback da Sprint 1 apontou que nosso planejamento estava "genérico", com poucas horas (62h), e que faltava a análise de riscos e a definição dos rituais. Nesta sprint, nós atacamos esses pontos:
+
+**Planejamento Detalhado:** Em vez de um plano vago, nós quebramos todos os artefatos (ATAM, TO-BE e Simulação) em tarefas pequenas (P, M, G). O time de Gestão subiu tudo para o [Trello/GitHub Projects], o que deu muito mais transparência. Planejamos a sprint para 112 horas (7 membros x 16h), usando toda a capacidade do time.
+
+**Análise de Riscos:** O ponto principal do feedback da S1 era a falta da análise de riscos. Nesta Sprint 2, isso foi o centro do nosso trabalho. A análise dos Riscos R1 a R8 foi o que guiou a criação dos artefatos ATAM (que buscou a causa de cada risco) e TO-BE (que desenhou a solução para cada risco).
+
+**Melhor Colaboração:** Para resolver a "baixa integração" da S1, nós nos dividimos em times (squads) menores, com 2 pessoas focadas em cada artefato principal (ATAM, Design TO-BE, Simulação) e 1 pessoa na Gestão. Isso deu mais foco e senso de "dono" para cada entrega.
+
+**Desafios que Encontramos na S2**
+
+Mesmo com a organização melhor, a S2 teve seus desafios:
+
+- Os artefatos ATAM e TO-BE são bem teóricos. Foi difícil no começo traduzir "táticas de arquitetura" em tarefas de 2 horas (G) sem que parecessem genéricas.
+
+- O time de Design (TO-BE) dependia bastante do time de ATAM (AS-IS) terminar as análises. Isso criou um pequeno gargalo no início da sprint, mas a gente resolveu com mais comunicação.
+
+- O novo sistema de registrar 16 horas por pessoa é ótimo, mas deu um trabalho extra garantir que todo mundo estava lembrando de logar as horas certinho, tanto de desenvolvimento quanto de revisão.
+
+**O que Aprendemos (Para a Sprint 3)**
+
+A divisão em times (2-2-2-1) funcionou bem e vamos manter.
+
+O foco agora muda 100%. A S2 foi muito focada em "Documentação" (ATAM/TO-BE). A S3 vai ser focada em "Código" e "Testes", já que vamos construir a Prova de Conceito (PoC).
+
+Agora que já pegamos o jeito, vai ser mais fácil estimar as tarefas P, M e G na S3 para bater as 16 horas de forma mais tranquila.
 
 ## 2.3 Sprint 3
 _conteúdo_
