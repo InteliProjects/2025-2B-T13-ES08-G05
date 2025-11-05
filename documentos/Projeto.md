@@ -895,9 +895,348 @@ _(Sintetize as decisões e seus impactos sobre a qualidade do sistema.)_
 ---
 
 # 7. Simulação do Sistema Novo
-_(Apresente a simulação comparativa entre o sistema atual e o sistema novo, evidenciando as melhorias obtidas nos RNFs selecionados.)_
+
+Este capítulo apresenta a simulação do sistema atual (AS-IS) por meio de uma cadeia de Markov.  
+O objetivo é criar uma linha de base que permita comparar o cenário atual com a futura versão do sistema (TO-BE), validando principalmente requisitos não-funcionais relacionados a:
+
+- Integridade e confiança das operações
+- Auditabilidade e rastreabilidade do fluxo
+- Capacidade de detectar e reagir a falhas
+
+A simulação foi estruturada para avaliar o comportamento do processo de acesso e tratamento de inconsistências, reproduzindo situações reais de operação: fluxo normal, cenário de pico e situação mitigada manualmente.
+
+Os resultados obtidos representam o desempenho atual do sistema e serão utilizados como referência comparativa na simulação do novo modelo.
 
 ---
+
+## 7.1 Estados, matriz e cenários (AS-IS)
+
+Nesta etapa definimos os estados do sistema e a matriz de transição utilizada na simulação. Esses estados representam o fluxo atual quando o usuário solicita acesso e há necessidade de validação e possíveis correções manuais.
+
+**Estados:**
+0) SolicitacaoAcesso  
+1) AcessoManual  
+2) IncidenteAcessoSemIntegridade
+
+A matriz abaixo representa a probabilidade de transição entre estados no cenário real observado hoje:
+
+| De / Para | SolicitacaoAcesso | AcessoManual | IncidenteAcessoSemIntegridade |
+|---|---|---|---|
+| SolicitacaoAcesso | 0.01 | 0.99 | 0.00 |
+| AcessoManual | 0.01 | 0.05 | 0.94 |
+| IncidenteAcessoSemIntegridade | 1.00 | 0.00 | 0.00 |
+
+**Validação:** soma das linhas = 1.0 ✅  
+**Cenários simulados:**
+
+- **Base:** operação normal
+- **Pico:** aumento de erros/incidentes
+- **Mitigação:** aplicação de correções manuais mais eficientes
+
+---
+
+## 7.2 Resultados por cenário (AS-IS)
+
+A seguir são apresentados os resultados da simulação nos três cenários definidos. Para cada cenário comparamos o valor analítico (teórico) com a simulação Monte Carlo.
+
+### 7.2.1 Base — Operação normal
+
+Este cenário representa o fluxo padrão de operação do sistema.
+
+**Distribuição estacionária (analítica):**
+- SolicitacaoAcesso: 33.0941%
+- AcessoManual: 34.4876%
+- IncidenteAcessoSemIntegridade: 32.4183%
+
+**Distribuição estacionária (Monte Carlo):**
+- SolicitacaoAcesso: 33.0868%
+- AcessoManual: 34.4939%
+- IncidenteAcessoSemIntegridade: 32.4193%
+
+**Integridade (longo prazo):** 67.58%  
+**Incidente (longo prazo):** 32.42%  
+**Tempo médio até incidente:** 2.08 passos
+
+<div align="center">
+  <sub>Figura — AS-IS — Distribuição estacionária (Base)</sub><br>
+  <img src="../documentos/img/distribuicaoestacionaria.png" width="65%"><br>
+  <sup>Fonte: Material produzido pelos autores (2025)</sup>
+</div>
+
+---
+
+### 7.2.2 Pico — Mais incidentes
+
+Simulação com carga maior e mais probabilidade de falha.
+
+**Distribuição estacionária:**
+- SolicitacaoAcesso: 33.2122%
+- AcessoManual: 34.2501%
+- IncidenteAcessoSemIntegridade: 32.5376%
+
+**Integridade:** 67.46%  
+**Incidente:** 32.54%  
+**Tempo médio até incidente:** 2.07
+
+<div align="center">
+  <sub>Figura — AS-IS — Pico (mais incidentes)</sub><br>
+  <img src="../documentos/img/picomaisincidentes.png" width="65%"><br>
+  <sup>Fonte: Material produzido pelos autores (2025)</sup>
+</div>
+
+---
+
+### 7.2.3 Mitigação manual — Mais correções
+
+Cenário que representa esforço manual para reduzir incidentes.
+
+**Distribuição estacionária:**
+- SolicitacaoAcesso: 32.8454%
+- AcessoManual: 35.3445%
+- IncidenteAcessoSemIntegridade: 31.8101%
+
+**Integridade:** 68.19%  
+**Incidente:** 31.81%  
+**Tempo médio até incidente:** 2.14
+
+<div align="center">
+  <sub>Figura — AS-IS — Mitigação Manual</sub><br>
+  <img src="../documentos/img/mitigacaomanual.png" width="65%"><br>
+  <sup>Fonte: Material produzido pelos autores (2025)</sup>
+</div>
+
+---
+
+## 7.3 Tabela-resumo (AS-IS)
+
+Resumo consolidado dos resultados:
+
+| Cenário | Integridade (↑ melhor) | Incidente (↓ melhor) | TMI — Tempo até incidente (↑ melhor) |
+|---|---|---|---|
+| Base | 67.58% | 32.42% | 2.08 |
+| Pico | 67.46% | 32.54% | 2.07 |
+| Mitigação | 68.19% | 31.81% | 2.14 |
+
+---
+
+## 7.5 Discussão e avaliação (AS-IS)
+
+Os resultados mostram que o modelo atual apresenta risco significativo de incidente e forte dependência de ações manuais para correção e confiabilidade.
+
+- Cenário de pico aumenta incidentes
+- Mitigação melhora integridade, porém com custo operacional e esforço humano
+- Valores estabelecem o baseline para comparação com o sistema novo
+
+Essas análises reforçam a necessidade de automação, maior controle de integridade e detecção preventiva de inconsistências.
+
+---
+
+## 7.6 Plano para Simulação do Sistema Novo
+
+Quando o modelo novo estiver pronto, esta tabela será preenchida:
+
+| Cenário | Métrica | AS-IS | Novo |
+|---|---|---|---|
+| Base | Integridade | 67.58% | INSERIR |
+| Base | Incidente | 32.42% | INSERIR |
+| Base | TMI | 2.08 | INSERIR |
+| Pico | Integridade | 67.46% | INSERIR |
+| Pico | Incidente | 32.54% | INSERIR |
+| Pico | TMI | 2.07 | INSERIR |
+| Mitigação | Integridade | 68.19% | INSERIR |
+| Mitigação | Incidente | 31.81% | INSERIR |
+| Mitigação | TMI | 2.14 | INSERIR |
+
+---
+
+## 7.7 Código completo da simulação (AS-IS)
+
+Abaixo está o espaço para o código utilizado na simulação. Ele será colado aqui para garantir transparência, rastreabilidade e possibilidade de reprodução dos resultados.
+
+```python
+# Simulação de Cadeia de Markov — Sistema Atual (AS-IS) com foco em Integridade
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+# Utilidades genéricas
+def check_row_stochastic(P, tol=1e-12):
+    """Confere se cada linha soma 1 (dentro de tolerância)."""
+    sums = P.sum(axis=1)
+    ok = np.allclose(sums, 1.0, atol=tol)
+    return ok, sums
+
+def stationary_distribution(P, atol=1e-12, max_power_iter=20000):
+    """
+    Calcula a distribuição estacionária de uma DTMC.
+    1) Tenta via autovetor de P^T associado a λ=1 com isclose.
+    2) Se der problema (soma zero / nan), cai no método da potência.
+    """
+    evals, evecs = np.linalg.eig(P.T)
+    mask = np.isclose(evals, 1.0, atol=atol)
+    if np.any(mask):
+        v = np.real(evecs[:, mask][:, 0])
+        v = np.maximum(v, 0)           # remove resíduos negativos numéricos
+        s = v.sum()
+        if s > 0 and np.isfinite(s):
+            pi = v / s
+            if np.all(np.isfinite(pi)):
+                return pi
+
+    # Fallback: método da potência (converge para estacionária se cadeia é irreducível e aperiódica)
+    x = np.ones(P.shape[0]) / P.shape[0]
+    for _ in range(max_power_iter):
+        x_next = x @ P
+        if np.linalg.norm(x_next - x, 1) < 1e-14:
+            break
+        x = x_next
+    x = np.maximum(x, 0)
+    x = x / x.sum()
+    return x
+
+def simulate_traj(P, start, steps, rng):
+    s = start
+    traj = [s]
+    for _ in range(steps):
+        s = rng.choice(P.shape[1], p=P[s])
+        traj.append(s)
+    return np.array(traj)
+
+def mc_stationary(P, start=0, steps=4000, runs=400, seed=7):
+    rng = np.random.default_rng(seed)
+    counts = np.zeros(P.shape[0], dtype=np.int64)
+    tot = 0
+    for _ in range(runs):
+        tr = simulate_traj(P, start, steps, rng)
+        tail = tr[steps//2:]  # burn-in
+        vals, cts = np.unique(tail, return_counts=True)
+        counts[vals] += cts
+        tot += len(tail)
+    return counts / tot
+
+def mean_hitting_time(P, start, target):
+    """
+    Tempo médio para atingir 'target' a partir de 'start'.
+    Resolve sistema linear: h_i = 0 se i=target; h_i = 1 + sum_j P_ij h_j se i!=target
+    """
+    n = P.shape[0]
+    A = np.eye(n)
+    b = np.ones(n)
+    A[target, :] = 0
+    A[target, target] = 1.0
+    b[target] = 0.0
+    for i in range(n):
+        if i == target: 
+            continue
+        A[i, :] -= P[i, :]
+    h = np.linalg.solve(A, b)
+    return float(h[start])
+
+def bar_plot_dist(labels, probs, title):
+    plt.figure(figsize=(6,4))
+    plt.bar(labels, probs, color=["#444","#1f77b4","#d62728","#2ca02c","#9467bd"][:len(labels)])
+    plt.ylim(0,1)
+    plt.grid(axis="y", alpha=0.3)
+    plt.title(title)
+    for i, p in enumerate(probs):
+        plt.text(i, p+0.02, f"{p:.2%}", ha="center", va="bottom", fontsize=9)
+    plt.tight_layout()
+    plt.show()
+
+# Modelo AS-IS 
+states_as_is = ["SolicitacaoAcesso","AcessoManual","IncidenteAcessoSemIntegridade"]  # 0,1,2
+P_as_is = np.array([
+    [0.01, 0.99, 0.00],
+    [0.01, 0.05, 0.94],
+    [1.00, 0.00, 0.00],
+], dtype=float)
+
+ok, sums = check_row_stochastic(P_as_is)
+print("AS-IS row-stochastic? ", ok, "| somas:", sums)
+if not ok:
+    raise ValueError("Matriz AS-IS inválida (linhas não somam 1).")
+
+pi_as_is = stationary_distribution(P_as_is)
+assert np.all(np.isfinite(pi_as_is)), "Estacionária AS-IS contém não finitos."
+
+mc_as_is = mc_stationary(P_as_is, start=0)
+
+print("\nAS-IS — Distribuição estacionária (analítica):")
+for s, p in zip(states_as_is, pi_as_is):
+    print(f"  {s}: {p:.4%}")
+
+print("\nAS-IS — Distribuição estacionária (Monte Carlo):")
+for s, p in zip(states_as_is, mc_as_is):
+    print(f"  {s}: {p:.4%}")
+
+# Métricas RNF (integridade): considerar “íntegros” os estados que não são incidente
+integridade_long_run_as_is = float(pi_as_is[0] + pi_as_is[1])
+incidente_long_run_as_is   = float(pi_as_is[2])
+mtth_incidente_as_is = mean_hitting_time(P_as_is, start=0, target=2)
+
+print(f"\nAS-IS — Prob. longo prazo em estados íntegros: {integridade_long_run_as_is:.2%}")
+print(f"AS-IS — Prob. longo prazo de incidente: {incidente_long_run_as_is:.2%}")
+print(f"AS-IS — Tempo médio (passos) até incidente a partir de SolicitacaoAcesso: {mtth_incidente_as_is:.2f}")
+
+bar_plot_dist(states_as_is, pi_as_is, "AS-IS — Distribuição estacionária")
+
+# Ganchos para CENÁRIOS do AS-IS 
+def run_scenario_as_is(P_mod, name):
+    ok, sums = check_row_stochastic(P_mod)
+    if not ok: raise ValueError(f"Matriz '{name}' inválida: {sums}")
+    pi = stationary_distribution(P_mod)
+    mc = mc_stationary(P_mod, start=0)
+    integ = float(pi[0] + pi[1]); inci = float(pi[2])
+    mtth = mean_hitting_time(P_mod, start=0, target=2)
+    print(f"\n=== Cenário AS-IS: {name} ===")
+    for s, p in zip(states_as_is, pi):
+        print(f"  {s}: {p:.4%}")
+    print(f"  Integridade (longo prazo): {integ:.2%}")
+    print(f"  Incidente (longo prazo):   {inci:.2%}")
+    print(f"  Tempo médio até incidente: {mtth:.2f} passos")
+    bar_plot_dist(states_as_is, pi, f"AS-IS — {name}")
+
+# Exemplo de variação:
+P_as_is_pico = P_as_is.copy()
+P_as_is_pico[1] = np.array([0.01, 0.04, 0.95])  # AM -> Incidente +1%
+run_scenario_as_is(P_as_is_pico, "Pico (mais incidentes)")
+
+P_as_is_mitig = P_as_is.copy()
+P_as_is_mitig[1] = np.array([0.02, 0.08, 0.90])  # mais volta/revisão, menos incidente
+run_scenario_as_is(P_as_is_mitig, "Mitigação manual")
+
+
+# Estrutura para o NOVO 
+
+states_new = ["SolicitacaoAcesso","ControleIntegridade","AcessoComIntegridade","DeteccaoIncidenteIntegridade"]  # 0..3
+P_new = np.array([
+    [0.01, 0.99, 0.00, 0.00],
+    [0.01, 0.04, 0.94, 0.01],
+    [0.00, 0.01, 0.99, 0.00],
+    [0.00, 0.01, 0.00, 0.99],
+], dtype=float)
+
+def analyze_new(P, title):
+    ok, sums = check_row_stochastic(P)
+    if not ok: raise ValueError(f"Matriz NOVO inválida: {sums}")
+    pi = stationary_distribution(P)
+    mc = mc_stationary(P, start=0)
+    integ_states = [0,1,2]  # tudo que não é 'DeteccaoIncidenteIntegridade'
+    integ = float(pi[integ_states].sum())
+    inci  = float(pi[3])
+    mtth  = mean_hitting_time(P, start=0, target=3)
+    print(f"\nNOVO — {title}")
+    for s, p in zip(states_new, pi):
+        print(f"  {s}: {p:.4%}")
+    print(f"  Integridade (longo prazo): {integ:.2%}")
+    print(f"  Incidente (longo prazo):   {inci:.2%}")
+    print(f"  Tempo médio até incidente: {mtth:.2f} passos")
+    bar_plot_dist(states_new, pi, f"NOVO — {title}")
+```
+
+
+git checkout -b docs/simulacao-modelo-atual
+
 
 # 8. Implementação dos Mecanismos Arquiteturais
 _(Descreva brevemente a implementação prática das táticas e componentes arquiteturais definidos.)_
