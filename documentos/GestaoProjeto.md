@@ -81,7 +81,7 @@ Com essas ações, o grupo pretende aprimorar sua dinâmica de trabalho nas pró
 
 A Sprint 2 foi bem diferente da primeira. Se na S1 a gente estava mais "tateando" para entender o projeto, nesta S2 o foco foi totalmente técnico. Nós mergulhamos fundo para fazer o diagnóstico da arquitetura atual (o ATAM) e desenhar a solução nova (o TO-BE).
 
-**O que melhoramos (Respondendo ao Feedback da S1)**
+**O que melhoramos**
 
 O feedback da Sprint 1 apontou que nosso planejamento estava "genérico", com poucas horas (62h), e que faltava a análise de riscos e a definição dos rituais. Nesta sprint, nós atacamos esses pontos:
 
@@ -108,6 +108,62 @@ A divisão em times (2-2-2-1) funcionou bem e vamos manter.
 O foco agora muda 100%. A S2 foi muito focada em "Documentação" (ATAM/TO-BE). A S3 vai ser focada em "Código" e "Testes", já que vamos construir a Prova de Conceito (PoC).
 
 Agora que já pegamos o jeito, vai ser mais fácil estimar as tarefas P, M e G na S3 para bater as 16 horas de forma mais tranquila.
+
+### 2.2.1 Planejamento da Sprint 3
+
+Para a Sprint 3, o grupo manteve a estrutura de times (squads) focados e detalhou o backlog para cumprir a meta de 112 horas (7 membros x 16h). O foco desta sprint muda da *documentação* (S2) para a *implementação* (S3), com foco na construção de uma Prova de Conceito (PoC) e na prática de TDD (Test-Driven Development).
+
+A divisão de tarefas e artefatos ficou da seguinte forma:
+
+#### Time 1: Implementação (PoC)
+* **Missão:** Codificar os mecanismos arquiteturais (PoC) para os riscos R1/R3 (Integridade), R2/R4 (Segurança), R8 (Continuidade) e R6 (Observabilidade).
+* **Backlog (Resumo):**
+    * `POC-01` (G): Configurar Ambiente da PoC (Azure Function/App Service)
+    * `POC-02` (G): Codificar Mecanismo (R1/R3 - Integridade)
+    * `POC-03` (G): Codificar Mecanismo (R2/R4 - Segurança)
+    * `POC-04` (G): Codificar Mecanismo (R8 - Continuidade)
+    * `POC-05` (G): Codificar Mecanismo (R6 - Observabilidade)
+    * `POC-06` (M): Documentar PoC no README (Setup e Uso)
+    * *(+ Tarefas de Revisão)*
+
+#### Time 2: Testes (TDD)
+* **Missão:** Implementar a abordagem TDD, escrevendo os testes automatizados *antes* da implementação. Ao final, analisar os resultados e reavaliar os riscos.
+* **Backlog (Resumo):**
+    * `TEST-01` (G): Configurar Framework de Testes (ex: Pytest, xUnit)
+    * `TEST-02` (G): TDD: Escrever Testes para R1/R3 (Integridade)
+    * `TEST-03` (G): TDD: Escrever Testes para R2/R4 (Segurança)
+    * `TEST-04` (G): TDD: Escrever Testes para R8 (Continuidade)
+    * `TEST-05` (G): TDD: Escrever Testes para R6 (Observabilidade)
+    * `TEST-06` (G): TEST-Análise: Executar Testes & Coletar Registros
+    * `TEST-07` (M): TEST-Docs: Documentar Mapa de Testes (Seção 11)
+    * `TEST-08` (G): TEST-Docs: Avaliação de Resultados e Riscos (Seção 11)
+    * *(+ Tarefas de Revisão)*
+
+#### Time 3: Simulação (Revisão e Estresse)
+* **Missão:** Aprimorar o simulador da S2 para incluir "Cenários de Exceção" (ex: queda de serviço) e "Cenários Limite" (stress test de carga), validando a robustez do design TO-BE.
+* **Backlog (Resumo):**
+    * `SIM3-01` (G): Refatorar Simulação (Revisão vs. Implementação)
+    * `SIM3-02` (G): Definir Cenários de Exceção (R8/R6)
+    * `SIM3-03` (G): Implementar Simulação (Cenários de Exceção)
+    * `SIM3-04` (G): Definir Cenários Limite (R5)
+    * `SIM3-05` (G): Implementar Simulação (Cenários Limite)
+    * `SIM3-06` (G): Executar todas as simulações (Normal, Exceção, Limite)
+    * `SIM3-07` (G): SIM-Docs: Análise e Gráficos Comparativos (Seção 9)
+    * *(+ Tarefas de Revisão)*
+
+#### Time 4: Gestão e Processos
+* **Missão:** Executar os rituais ágeis (Retrospectiva S3, Planning S4), manter o board e atualizar os documentos de gestão (`GestaoProjeto.md`, `GestaoConfiguracao.md`).
+* **Backlog (Resumo):**
+    * `GEST-01` (G): GESTÃO-Infra: Criar e Configurar Board S3 (Trello/GitHub)
+    * `GEST-02` (P): GESTÃO: Agendar e Preparar Pauta da Retrospectiva S3
+    * `GEST-03` (M): GESTÃO: Conduzir Retrospectiva S3
+    * `GEST-04` (M): GESTÃO: Consolidar Atas e Ações de Melhoria S3
+    * `GEST-05` (M): GESTÃO: Atualizar `GestaoProjeto.md` (Retrospectiva S3)
+    * `GEST-06` (G): GESTÃO: Esboçar Backlog da Sprint 4
+    * `GEST-07` (G): GESTÃO: Detalhar e Estimar Backlog S4 (com time)
+    * `GEST-08` (M): GESTÃO: Atualizar `GestaoProjeto.md` (Planejamento S4)
+    * `GEST-09` (P): GESTÃO: Atualizar `GestaoConfiguracao.md` (se houver)
+    * *(+ Tarefas de Revisão)*
 
 ## 2.3 Sprint 3
 _conteúdo_
