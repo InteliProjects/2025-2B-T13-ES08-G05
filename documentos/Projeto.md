@@ -1286,18 +1286,14 @@ Matriz de transição (TO-BE):
 Abaixo encontra-se o bloco de código Python responsável pela simulação da cadeia de Markov para o sistema novo e pela geração automática dos gráficos.
 
 ```
-#====================================================================
 # BLOCO 1: CONTEXTO DO PROJETO - SISTEMA NOVO (TO-BE)
-#====================================================================
 
 print("="*80)
 print("Simulação de Cadeia de Markov - Sistema Novo (TO-BE)")
 print("Projeto: PMO Metrô-SP | RNF: Segurança, Integridade, Auditabilidade")
 print("="*80)
 
-#====================================================================
 # BLOCO 2: IMPORTAÇÕES E FUNÇÕES GENÉRICAS
-#====================================================================
 
 import numpy as np
 import matplotlib.pyplot as plt
@@ -1407,9 +1403,7 @@ def plot_mttr(mttr_old, mttr_new):
     plt.tight_layout()
     plt.show()
 
-# ===================================================================
 # BLOCO 3: MODELO DE SIMULAÇÃO DO SISTEMA NOVO
-#====================================================================
 
 states_new = ["SolicitacaoAcesso", "ControleIntegridade", "AcessoComIntegridade", "DeteccaoIncidenteIntegridade"]
 P_new = np.array([
@@ -1443,16 +1437,13 @@ print(f"\nTO-BE — Prob. longo prazo em estados íntegros: {integridade_long_ru
 print(f"TO-BE — Prob. longo prazo de incidente: {incidente_long_run_new:.2%}")
 print(f"TO-BE — Tempo médio (passos) até incidente a partir de SolicitacaoAcesso: {mtth_incidente_new:.2f}")
 
-#====================================================================
 # BLOCO 4: GRÁFICOS PARA DOCUMENTAÇÃO
-#====================================================================
 
 # Gráfico 1: Horizontal — Distribuição Estacionária
 barh_plot_dist(states_new, pi_new, "TO-BE — Distribuição Estacionária")
 
-#====================================================================
 # BLOCO 5: ANÁLISE FINAL
-#====================================================================
+
 print("="*80)
 print(f"Integridade do sistema novo: {integridade_long_run_new:.2%}")
 print(f"Incidente no sistema novo: {incidente_long_run_new:.2%}")
@@ -1478,7 +1469,42 @@ O gráfico acima ilustra a distribuição de probabilidades dos estados do siste
 * O estado de incidente ("DeteccaoIncidenteIntegridade") aparece com probabilidade próxima de zero, mostrando redução praticamente total dos riscos críticos.
 Isso comprova que as melhorias do sistema novo cumprem os requisitos de segurança e integridade, automatizando controles e eliminando praticamente toda vulnerabilidade operacional do fluxo.
 
-# 7.8.7 Considerações finais
+# 7.8.7 Justificativa das Melhorias
+**A. Evidenciar as diferenças nos resultados**
+Os resultados obtidos pela simulação de Markov mostram de maneira clara e quantitativa o impacto da nova arquitetura do sistema:
+
+* **No sistema atual (AS-IS):**
+
+  * A integridade, no longo prazo, fica em torno de 67-68%.
+  * A probabilidade de ocorrência de incidentes é elevada (32-33% de todas as operações, mesmo após mitigação manual).
+  * O tempo médio até um incidente é curto (cerca de 2 passos), ou seja, falhas acontecem com frequência.
+
+* **No sistema novo (TO-BE):**
+
+  * A integridade no longo prazo atinge 99,79% das operações.
+  * A chance de incidente despenca para 0,21%.
+  * O tempo médio até incidente sobe drasticamente para mais de 99 passos (ou seja, é excepcionalmente raro ocorrer uma falha).
+
+Esses dados comprovam matematicamente e visualmente (através do gráfico) que a arquitetura nova praticamente elimina riscos operacionais e garante robustez para os requisitos de segurança, integridade e auditabilidade.
+
+**B. Evidenciar as diferenças na estrutura simulada, destacando as melhorias obtidas**
+A estrutura simulada do sistema novo traz avanços bem claros em relação ao antigo:
+
+* **Mais estados de controle e prevenção:** O antigo simulava apenas checagens manuais e incidentes corretivos, já o novo insere estados para controle automatizado de integridade e resposta proativa, intermediando e "filtrando" potenciais problemas antes que virem incidentes.
+
+* **Probabilidades otimizadas:** O modelo novo foi ajustado para privilegiar (na matriz de transição) fluxos que conduzem à integridade e mantêm a operação em estados seguros e auditáveis durante quase todo o tempo de uso.
+
+* **Mecânica automatizada:** A presença dos estados "ControleIntegridade" e "AcessoComIntegridade" na cadeia prioriza validação automática e bloqueio de possíveis falhas, o que impede o acúmulo e a permanência em incidentes.
+
+* **Resposta rápida:** Mesmo em casos de detecção de incidente, o sistema retorna rapidamente para um estado de controle, limitando os danos e acelerando a recuperação.
+
+**Resumo da melhoria simulada:**
+
+* O sistema deixa de depender de ações manuais para se manter íntegro, agora é guiado por controles automáticos e proativos.
+
+* Esse novo desenho estrutural reflete melhor os requisitos não funcionais do Metrô-SP, trazendo resultados que são comprovadamente superiores tanto em robustez quanto em eficiência operacional.
+
+# 7.8.8 Considerações finais
 Com a aplicação do modelo de Markov e a automação dos mecanismos de controle e integridade do sistema novo, evidenciamos matematicamente a melhoria na segurança e rastreabilidade do processo. O aumento percentual dos estados íntegros e a drástica redução nos incidentes comprovam que os requisitos não funcionais críticos foram atendidos de forma mensurável e reproduzível.
 
 A integração a partir deste ponto deve manter tudo feito pelo colega, inserindo nossos resultados, códigos e gráficos conforme os tópicos acima.
