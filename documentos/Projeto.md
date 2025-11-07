@@ -870,14 +870,629 @@ A quebra da rastreabilidade pode comprometer a governança e a capacidade de *co
 
 # 6. Especificação da Solução Técnica do Sistema Novo
 
-_(Descreva como a nova arquitetura elimina as vulnerabilidades e implementa melhorias técnicas e de negócio.)_
+## 6.1 Revisão do Mapa de Requisitos Não Funcionais do Sistema Novo
 
----
+### Contextualização
 
-## 6.1 Revisão do Mapa de RNFs do Sistema Novo
-_(Consolide os RNFs aprimorados, detalhando entradas, saídas e controles planejados.)_
+Este documento apresenta a **revisão detalhada do mapa de Requisitos Não Funcionais (RNFs)** do sistema novo do PMO do Metrô-SP, com foco na eliminação das vulnerabilidades e defeitos identificados no sistema atual. 
 
----
+Conforme definido na **Seção 4.1 do projeto**, foram priorizados **três requisitos não funcionais críticos** para aprimoramento:
+
+1. **Segurança de Acesso (Access Security)**: Gerenciamento centralizado de permissões e proteção contra acessos indevidos
+2. **Integridade de Dados (Data Integrity)**: Garantia de correção, completude e consistência das informações
+3. **Transparência e Auditabilidade (Transparency and Auditability)**: Rastreabilidade completa e facilitação de auditorias
+
+A análise está estruturada conforme as três dimensões críticas solicitadas:
+
+- **A. Entrada**: Dados e transações de entrada aceitáveis pelo sistema novo
+- **B. Saída**: Registros de transações corretas e fraudulentas/incorretas
+- **C. Controle do RNF**: Mecanismos sistemáticos de controle e monitoramento
+
+### RNF 1: SEGURANÇA DE ACESSO (Access Security)
+
+#### Contextualização do Problema Atual
+
+**Conforme identificado na Seção 4.1 do projeto**, o sistema atual apresenta vulnerabilidades críticas relacionadas a:
+
+- **Gerenciamento manual e descentralizado de permissões** entre SharePoint e Power BI
+- **Risco de acessos indevidos ou negados** devido à falta de sincronização automática
+- **Ausência de sistema automático** de definição de permissões baseado em cargos e portfólios
+- **Logs de acesso** não rastreáveis e não centralizados
+- **Incidentes reportados**: 3 incidentes de segurança por ano (média)
+
+**Impacto**: Risco de acessos indevidos e vazamento de informações estratégicas.
+
+#### A. ENTRADA - Dados e Transações de Entrada
+
+##### Volume de Acesso Aceitável
+
+**Sistema Atual (Vulnerável):**
+- Total de acessos mensais: ~5.000 
+- Acessos não autorizados detectados: ~50/mês (1%)
+- Tempo médio de autenticação: 15 segundos
+- Taxa de falha de autenticação: 8%
+
+**Sistema Novo (Aprimorado):**
+- **Total de acessos mensais projetados**: 5.000 - 7.000 (crescimento de 40%)
+- **Acessos autorizados esperados**: 100% (0 acessos não autorizados)
+- **Tempo médio de autenticação**: ≤ 5 segundos
+- **Taxa de falha de autenticação legítima**: ≤ 0,5%
+- **Capacidade de pico**: Suportar até 200 acessos simultâneos sem degradação
+
+#### Tipos de Transações de Entrada
+
+| Tipo de Transação | Volume Mensal | Criticidade | Requisitos de Segurança |
+|-------------------|---------------|-------------|-------------------------|
+| Login de usuário PMO | 2.000 | Alta | MFA obrigatório, Azure AD |
+| Consulta a documentos de projeto | 8.000 | Média | Autorização baseada em função |
+| Upload de arquivos sensíveis | 500 | Crítica | Escaneamento antimalware, DLP |
+| Modificação de dados de portfólio | 1.200 | Crítica | Autenticação dupla, versionamento |
+| Consultas a agentes de IA | 3.000 | Alta | Criptografia E2E, logs imutáveis |
+| Exportação de relatórios estratégicos | 300 | Crítica | Controle de DLP, marca d'água |
+
+#### Dados de Entrada Monitorados
+
+**Categorias de Dados Sensíveis:**
+1. **Credenciais de Acesso**
+   - Usuário/senha (Azure AD)
+   - Token MFA (Microsoft Authenticator)
+   - Certificados digitais
+   - IP de origem do acesso
+
+2. **Dados de Projetos Estratégicos**
+   - Orçamentos (R$ milhões)
+   - Cronogramas plurianuais
+   - Avaliações de riscos críticos
+   - Documentos contratuais
+   - Análises de viabilidade
+
+3. **Consultas e Comandos**
+   - Queries SQL ao SharePoint
+   - Solicitações de relatórios
+   - Modificações em permissões
+
+**Limites de Entrada Aceitáveis:**
+- **Taxa máxima de tentativas de login falhas**: 3 tentativas/usuário/15 minutos
+- **Tamanho máximo de arquivo**: 100 MB (com escaneamento obrigatório)
+- **Taxa de consultas ao Azure OpenAI**: 100 consultas/usuário/dia
+- **Sessões simultâneas por usuário**: 2 (máximo)
+
+### B. SAÍDA - Registros de Transações Realizadas
+
+#### Transações Corretas (Esperadas)
+
+**Indicadores de Sucesso:**
+| Métrica | Meta do Sistema Novo |
+|---------|---------------------|
+| Taxa de autenticação bem-sucedida | ≥ 99,5% |
+| Tempo médio de resposta do sistema | ≤ 2 segundos |
+| Disponibilidade do serviço | ≥ 99,9% (tempo de atividade) |
+| Taxa de consultas bem-sucedidas ao Azure OpenAI | ≥ 98% |
+| Taxa de sincronização de dados (SharePoint ↔ Power BI) | 100% |
+
+**Registros de Saída Corretos:**
+- **Logs de autenticação bem-sucedida**: Timestamp, usuário, IP, dispositivo, método MFA
+- **Logs de acesso a documentos**: ID do documento, usuário, ação (visualizar/editar), duração
+- **Logs de modificação de dados**: Campo alterado, valor anterior, valor novo, usuário responsável, timestamp
+- **Relatórios de auditoria**: Compilação semanal de todas as ações rastreadas
+
+#### Transações Incorretas/Fraudulentas (Anomalias)
+
+**Situação Atual (Sistema Vulnerável):**
+- **Tentativas de acesso não autorizado detectadas**: 50/mês
+- **Acessos fora de horário padrão**: 120/mês
+- **Exportações não autorizadas de dados**: 8/ano
+- **Modificações sem rastreabilidade**: 35/mês
+
+**Sistema Novo (Detecção Aprimorada):**
+
+| Tipo de Anomalia | Detecção Atual | Detecção Nova | Melhoria |
+|------------------|----------------|---------------|----------|
+| Tentativa de login de IP suspeito | Manual (0%) | Automática (100%) | **Bloqueio preventivo via Azure AD Conditional Access** |
+| Múltiplas tentativas de senha | Manual (20%) | Automática (100%) | **Bloqueio temporário + alerta ao admin** |
+| Acesso fora de horário padrão | Não detectado | Automática (100%) | **Alerta em tempo real via Microsoft Sentinel** |
+| Exportação massiva de dados | Não detectado | Automática (100%) | **Bloqueio via DLP + auditoria forense** |
+| Modificação não autorizada | Parcial (40%) | Automática (100%) | **Rollback automático + notificação** |
+
+**Registros de Saída de Anomalias:**
+- **Alertas de segurança em tempo real**: Enviados via Microsoft Teams e e-mail para CISO
+- **Relatórios de incidentes**: Gerados automaticamente no Security & Compliance Center
+- **Bloqueios preventivos**: Registrados com justificativa técnica e contexto
+- **Análise forense**: Timeline completo de ações suspeitas preservado em armazenamento imutável
+
+**Exemplo de Detecção Aprimorada:**
+
+```
+CENÁRIO: Tentativa de acesso suspeito a documentos estratégicos
+
+SISTEMA ATUAL (vulnerável):
+- Acesso realizado às 02:30 AM por usuário "joao.silva@metro.sp.gov.br"
+- Exportação de 45 documentos confidenciais
+- Sem detecção automática
+- Descoberta apenas em auditoria trimestral
+- Impacto: Vazamento potencial de R$ 150 milhões em contratos
+
+SISTEMA NOVO (protegido):
+1. Azure AD detecta acesso fora do horário padrão (02:30 AM)
+2. Conditional Access exige nova autenticação MFA
+3. DLP detecta tentativa de exportação massiva
+4. Ação bloqueada automaticamente
+5. Alerta enviado ao CISO em tempo real
+6. Log imutável preservado para auditoria
+7. Conta temporariamente suspensa para análise
+8. Impacto: ZERO - Vazamento prevenido
+```
+
+### C. CONTROLE DO RNF - Mecanismos de Controle
+
+#### Controles Sistemáticos (Automatizados)
+
+**1. Resistência à Invasão (Preventivos)**
+
+| Tática | Componente Técnico | Automação | Frequência |
+|--------|-------------------|-----------|------------|
+| Autenticação Multifator (MFA) | Azure AD + Microsoft Authenticator | 100% automática | A cada login |
+| Controle de Acesso Baseado em Função (RBAC) | Azure AD Groups + SharePoint Permissions | 100% automática | Contínuo |
+| Prevenção de Perda de Dados (DLP) | Microsoft Purview DLP Policies | 100% automática | Contínuo |
+| Escaneamento de Malware | Microsoft Defender for Office 365 | 100% automática | A cada upload |
+| Filtragem de Conteúdo Malicioso | Azure OpenAI Content Filters | 100% automática | A cada consulta |
+
+**2. Detecção de Invasão (Detectivos)**
+
+| Tática | Componente Técnico | Automação | Frequência |
+|--------|-------------------|-----------|------------|
+| Monitoramento de Acesso | Azure AD Identity Protection | 100% automática | Tempo real |
+| Análise de Comportamento Anômalo | Microsoft Sentinel (SIEM/SOAR) | 100% automática | Tempo real |
+| Rastreamento de Transações | Microsoft Purview Audit Logs | 100% automática | Contínuo |
+| Detecção de Acesso Fora de Padrão | Conditional Access Policies | 100% automática | Tempo real |
+| Alertas de Segurança | Azure Security Center | 100% automática | Tempo real |
+| Análise de Logs Imutáveis | Azure Monitor + Log Analytics | 100% automática | Contínuo |
+
+**3. Recuperação de Invasão (Reativos)**
+
+| Tática | Componente Técnico | Automação | Frequência |
+|--------|-------------------|-----------|------------|
+| Identificação de Transações Fraudulentas | Microsoft Sentinel Playbooks | 80% automática | Tempo real |
+| Bloqueio de Conta Comprometida | Azure AD Conditional Access | 100% automática | Imediato |
+| Rollback de Modificações Maliciosas | SharePoint Version History | 90% automática | Sob demanda |
+| Notificação de Incidentes | Microsoft Teams + Power Automate | 100% automática | Imediato |
+| Auditoria Forense | Microsoft Purview eDiscovery | 70% automática | Sob demanda |
+| Restauração de Dados | Azure Backup | 80% automática | Sob demanda |
+
+#### Controles Manuais (Procedimentos Complementares)
+
+**Frequência Semanal:**
+- Revisão de relatórios de auditoria consolidados
+- Validação de permissões de acesso críticas
+- Análise de padrões de uso anômalos
+
+**Frequência Mensal:**
+- Auditoria de conformidade com LGPD
+- Revisão de políticas de DLP
+- Teste de recuperação de desastres
+
+**Frequência Trimestral:**
+- Simulação de incidentes de segurança (Tabletop Exercises)
+- Atualização de playbooks de resposta a incidentes
+- Avaliação de riscos arquiteturais
+
+#### Dashboard de Controle (Power BI)
+
+**Indicadores em Tempo Real:**
+- Taxa de autenticação bem-sucedida (últimas 24h)
+- Tentativas de acesso bloqueadas (últimas 24h)
+- Alertas de segurança ativos
+- Taxa de conformidade com políticas de DLP
+- Tempo médio de resposta a incidentes
+
+**Relatórios Automatizados:**
+- **Diário**: Resumo de acessos e anomalias
+- **Semanal**: Consolidação de transações críticas
+- **Mensal**: Relatório de conformidade e auditoria
+- **Trimestral**: Avaliação de riscos e maturidade de segurança
+
+### RNF 2: INTEGRIDADE DE DADOS (Data Integrity)
+
+#### Contextualização do Problema Atual
+
+**Conforme identificado na Seção 4.1 do projeto**, o sistema atual apresenta vulnerabilidades relacionadas a:
+
+- **Transcrição manual de dados** entre sistemas (Miro para SharePoint)
+- **Alto risco de erros de digitação** e inconsistências (~8% de taxa de erro)
+- **Falta de validação automática** das informações inseridas
+- Inconsistência de dados entre SharePoint e Power BI
+- Ausência de versionamento automático em modificações críticas
+- Modificações não rastreadas adequadamente
+- Múltiplas versões de documentos sem controle centralizado
+- Sincronização manual propensa a erros
+
+**Impacto**: Dados incorretos ou desatualizados podem levar a decisões estratégicas equivocadas na gestão do portfólio.
+
+### A. ENTRADA - Dados e Transações de Entrada
+
+#### Volume de Modificações Aceitável
+
+**Sistema Atual (Vulnerável):**
+- Modificações mensais de dados de portfólio: ~1.200
+- Taxa de inconsistência pós-modificação: 8%
+- Modificações sem versionamento: 35/mês
+- Tempo de sincronização SharePoint → Power BI: até 4 horas
+
+**Sistema Novo (Aprimorado):**
+- **Modificações mensais projetadas**: 1.200 - 1.500
+- **Taxa de inconsistência tolerada**: ≤ 1%
+- **Modificações com versionamento automático**: 100%
+- **Tempo de sincronização SharePoint → Power BI**: ≤ 5 minutos
+- **Capacidade de rollback**: 100% das modificações (últimos 90 dias)
+
+#### Tipos de Dados Modificáveis
+
+| Tipo de Dado | Criticidade | Controle de Integridade |
+|--------------|-------------|-------------------------|
+| Cronogramas de projetos | Crítica | Versionamento automático + validação de datas |
+| Orçamentos e custos | Crítica | Validação de fórmulas + auditoria de modificações |
+| Status de milestones | Alta | Workflow de aprovação + notificações |
+| Avaliações de riscos | Alta | Histórico de mudanças + justificativa obrigatória |
+| Indicadores de KPI | Média | Recalculo automático + validação de fontes |
+| Documentos técnicos | Média | Check-in/check-out + resolução de conflitos |
+
+#### Validações de Entrada Implementadas
+
+**1. Validações de Formato e Tipo:**
+- Datas no formato ISO 8601
+- Valores monetários com precisão de 2 casas decimais
+- Percentuais entre 0-100%
+- IDs de projeto seguindo padrão corporativo
+
+**2. Validações de Regras de Negócio:**
+- Data de início < Data de término
+- Orçamento realizado ≤ Orçamento aprovado
+- Status de projeto válido conforme ciclo de vida
+- Soma de percentuais de alocação = 100%
+
+**3. Validações de Integridade Referencial:**
+- Projetos associados a portfólios existentes
+- Responsáveis vinculados a usuários ativos do Azure AD
+- Riscos associados a projetos válidos
+- Documentos anexados verificados quanto a integridade
+
+### B. SAÍDA - Registros de Transações Realizadas
+
+#### Transações Corretas (Esperadas)
+
+**Indicadores de Sucesso:**
+| Métrica | Meta do Sistema Novo |
+|---------|---------------------|
+| Taxa de consistência de dados (SharePoint ↔ Power BI) | ≥ 99% |
+| Taxa de modificações com versionamento | 100% |
+| Taxa de sincronização bem-sucedida | ≥ 99,5% |
+| Tempo médio de detecção de inconsistência | ≤ 5 minutos |
+| Taxa de resolução automática de conflitos | ≥ 80% |
+
+**Registros de Saída Corretos:**
+- **Logs de modificação de dados**: Campo, valor anterior, valor novo, timestamp, usuário, validação aplicada
+- **Logs de sincronização**: Origem (SharePoint), destino (Power BI), volume de dados, duração, status
+- **Logs de versionamento**: Versão anterior, versão nova, diferenças (diff), motivo da mudança
+- **Logs de validação**: Regra aplicada, resultado (sucesso/falha), ação corretiva
+
+#### Transações Incorretas/Fraudulentas (Anomalias)
+
+**Situação Atual (Sistema Vulnerável):**
+- **Inconsistências detectadas mensalmente**: 96 (8% de 1.200 modificações)
+- **Modificações não versionadas**: 35/mês
+- **Conflitos de sincronização**: 12/mês
+- **Dados corrompidos**: 5/ano
+
+**Sistema Novo (Detecção Aprimorada):**
+
+| Tipo de Anomalia | Detecção Atual | Detecção Nova | Melhoria |
+|------------------|----------------|---------------|----------|
+| Inconsistência de dados | Manual (50%) | Automática (100%) | **Validação em tempo real via Power Automate** |
+| Modificação sem versionamento | Manual (0%) | Automática (100%) | **Versionamento obrigatório no SharePoint** |
+| Conflito de sincronização | Manual (30%) | Automática (100%) | **Resolução automática com priorização** |
+| Violação de regra de negócio | Manual (40%) | Automática (100%) | **Bloqueio preventivo + alerta** |
+| Corrupção de dados | Manual (20%) | Automática (95%) | **Checksums + backup automático** |
+
+**Exemplo de Detecção Aprimorada:**
+
+```
+CENÁRIO: Modificação de orçamento de projeto crítico
+
+SISTEMA ATUAL (vulnerável):
+- Orçamento do Projeto XYZ alterado de R$ 50M para R$ 5M (erro de digitação)
+- Modificação não detectada imediatamente
+- Power BI mostra valor inconsistente por 4 horas
+- Decisões estratégicas tomadas com base em dados incorretos
+- Impacto: Repriorização equivocada do portfólio
+
+SISTEMA NOVO (protegido):
+1. Usuário tenta modificar orçamento de R$ 50M para R$ 5M
+2. Power Automate detecta variação > 50% (regra de negócio)
+3. Sistema exige justificativa obrigatória
+4. Workflow de aprovação acionado (supervisor)
+5. Modificação fica pendente até aprovação
+6. Versão anterior preservada automaticamente
+7. Power BI mantém valor correto até aprovação
+8. Impacto: Erro prevenido, integridade mantida
+```
+
+### C. CONTROLE DO RNF - Mecanismos de Controle
+
+#### Controles Sistemáticos (Automatizados)
+
+**1. Prevenção de Inconsistências (Preventivos)**
+
+| Tática | Componente Técnico | Automação | Frequência |
+|--------|-------------------|-----------|------------|
+| Validação de Entrada | Power Apps Custom Forms + Power Automate | 100% automática | A cada entrada |
+| Versionamento Automático | SharePoint Version Control | 100% automática | A cada modificação |
+| Sincronização Incremental | Power Automate Scheduled Flows | 100% automática | A cada 5 minutos |
+| Validação de Integridade Referencial | SharePoint Lookup Fields + Power Automate | 100% automática | Contínuo |
+| Backup Automático | Azure Backup (SharePoint Online) | 100% automática | Diário |
+| Checksum de Arquivos | Power Automate Hash Functions | 100% automática | A cada upload |
+
+**2. Detecção de Inconsistências (Detectivos)**
+
+| Tática | Componente Técnico | Automação | Frequência |
+|--------|-------------------|-----------|------------|
+| Monitoramento de Sincronização | Power Automate Error Handling | 100% automática | Contínuo |
+| Comparação de Checksums | Power Automate Scheduled Flows | 100% automática | A cada 15 minutos |
+| Detecção de Anomalias em Valores | Power BI Anomaly Detection | 90% automática | Tempo real |
+| Auditoria de Modificações | SharePoint Audit Logs + Microsoft Purview | 100% automática | Contínuo |
+| Alertas de Conflitos | Power Automate Notifications | 100% automática | Tempo real |
+
+**3. Correção de Inconsistências (Reativos)**
+
+| Tática | Componente Técnico | Automação | Frequência |
+|--------|-------------------|-----------|------------|
+| Rollback de Modificações | SharePoint Version History | 90% automática | Sob demanda |
+| Resolução Automática de Conflitos | Power Automate Logic (last-write-wins) | 80% automática | Tempo real |
+| Re-sincronização Forçada | Power Automate Manual Trigger | 70% automática | Sob demanda |
+| Restauração de Backup | Azure Backup Restore | 60% automática | Sob demanda |
+| Correção Manual Guiada | Power Apps Troubleshooting Forms | 50% automática | Sob demanda |
+
+#### Controles Manuais (Procedimentos Complementares)
+
+**Frequência Diária:**
+- Revisão de alertas de inconsistência crítica
+- Validação de sincronizações de alto volume
+
+**Frequência Semanal:**
+- Auditoria de modificações em dados críticos
+- Revisão de conflitos não resolvidos automaticamente
+
+**Frequência Mensal:**
+- Teste de integridade de backups
+- Análise de tendências de erros de validação
+
+#### Dashboard de Controle (Power BI)
+
+**Indicadores em Tempo Real:**
+- Taxa de consistência de dados (última sincronização)
+- Volume de modificações (últimas 24h)
+- Alertas de inconsistência ativos
+- Taxa de sucesso de sincronização
+- Tempo médio de sincronização
+
+**Relatórios Automatizados:**
+- **Diário**: Resumo de modificações e validações
+- **Semanal**: Consolidação de inconsistências resolvidas
+- **Mensal**: Relatório de qualidade de dados
+- **Trimestral**: Avaliação de confiabilidade do sistema
+
+### RNF 3: TRANSPARÊNCIA E AUDITABILIDADE (Transparency and Auditability)
+
+#### Contextualização do Problema Atual
+
+**Conforme identificado na Seção 4.1 do projeto**, o sistema atual apresenta vulnerabilidades relacionadas a:
+
+- **Ausência de registro de alterações** e histórico de modificações
+- **Impossibilidade de identificar autores** e momentos de mudanças
+- **Falta de auditoria** nas alterações de documentos e dados
+- Ausência de logs centralizados e rastreáveis
+- Dificuldade em gerar trilhas de auditoria completas
+- Tempo excessivo para geração de relatórios de auditoria (2h semanais)
+- Conformidade parcial com LGPD e normas de controle interno
+- Impossibilidade de não-repúdio de ações
+
+**Impacto**: Dificuldade em demonstrar conformidade para Tribunais de Contas e órgãos de controle interno, além de riscos legais relacionados à LGPD.
+
+### A. ENTRADA - Dados e Transações de Entrada
+
+#### Volume de Eventos Auditáveis
+
+**Sistema Atual (Vulnerável):**
+- Eventos registrados mensalmente: ~8.000
+- Eventos com rastreabilidade completa: 40%
+- Logs estruturados: 30%
+- Tempo para localizar eventos específicos: 30-60 minutos
+
+**Sistema Novo (Aprimorado):**
+- **Eventos registrados mensalmente**: 15.000 - 20.000 (cobertura total)
+- **Eventos com rastreabilidade completa**: 100%
+- **Logs estruturados (JSON)**: 100%
+- **Tempo para localizar eventos específicos**: ≤ 30 segundos
+- **Retenção de logs**: 7 anos (conformidade legal)
+
+#### Tipos de Eventos Auditados
+
+| Categoria de Evento | Volume Mensal | Criticidade | Detalhamento |
+|---------------------|---------------|-------------|--------------|
+| Autenticação e autorização | 2.000 | Crítica | Login, logout, mudança de permissões |
+| Acesso a dados sensíveis | 8.000 | Crítica | Visualização, download, compartilhamento |
+| Modificação de dados | 1.200 | Crítica | Criação, edição, exclusão |
+| Consultas a agentes de IA | 3.000 | Alta | Prompts, respostas, feedback |
+| Ações administrativas | 300 | Crítica | Mudanças de configuração, políticas |
+| Eventos de segurança | 500 | Crítica | Bloqueios, alertas, incidentes |
+| Exportação de relatórios | 300 | Alta | Geração, download, envio |
+| Sincronização de sistemas | 2.160 | Média | SharePoint ↔ Power BI (cada 5 min) |
+
+#### Atributos Obrigatórios de Logs
+
+**Estrutura Padrão de Log (JSON Schema):**
+```json
+{
+  "timestamp": "2025-10-30T14:32:15.123Z",
+  "eventId": "UUID único",
+  "eventType": "Categoria do evento",
+  "userId": "user@metro.sp.gov.br",
+  "userName": "Nome Completo do Usuário",
+  "ipAddress": "192.168.1.100",
+  "deviceId": "ID do dispositivo",
+  "userAgent": "Navegador/Sistema Operacional",
+  "action": "Ação realizada",
+  "resourceType": "Tipo de recurso acessado",
+  "resourceId": "ID do recurso",
+  "result": "Sucesso/Falha",
+  "errorCode": "Código de erro (se aplicável)",
+  "details": {
+    "campo modificado": "valor",
+    "motivação": "texto livre"
+  },
+  "complianceFlags": ["LGPD", "ISO27001"],
+  "retentionPolicy": "7 anos",
+  "immutable": true
+}
+```
+
+### B. SAÍDA - Registros de Transações Realizadas
+
+#### Transações Corretas (Esperadas)
+
+**Indicadores de Sucesso:**
+| Métrica | Meta do Sistema Novo |
+|---------|---------------------|
+| Taxa de eventos registrados | 100% |
+| Taxa de logs estruturados | 100% |
+| Disponibilidade de logs para consulta | ≥ 99,9% |
+| Tempo de geração de relatório de auditoria | ≤ 15 minutos |
+| Taxa de conformidade com LGPD | 100% |
+
+**Registros de Saída Corretos:**
+- **Logs de auditoria centralizados**: Armazenados em Azure Monitor + Log Analytics
+- **Relatórios de conformidade**: Gerados automaticamente (diário, semanal, mensal, trimestral)
+- **Trilhas de auditoria completas**: Timeline de todas as ações de um usuário/recurso
+- **Dashboards de transparência**: Visualizações em Power BI para gestores e auditores
+- **Certificados de não-repúdio**: Assinaturas digitais de logs críticos
+
+#### Transações Incorretas/Fraudulentas (Anomalias)
+
+**Situação Atual (Sistema Vulnerável):**
+- **Eventos não registrados**: ~4.800/mês (60%)
+- **Logs não rastreáveis**: 60%
+- **Tempo para geração de relatório de auditoria**: 2 horas
+- **Conformidade com LGPD**: Parcial (70%)
+
+**Sistema Novo (Detecção Aprimorada):**
+
+| Tipo de Anomalia | Detecção Atual | Detecção Nova | Melhoria |
+|------------------|----------------|---------------|----------|
+| Evento não registrado | Manual (0%) | Automática (100%) | **Monitoramento de cobertura via Azure Monitor** |
+| Log corrompido ou adulterado | Manual (0%) | Automática (100%) | **Imutabilidade via Azure Immutable Storage** |
+| Lacuna em trilha de auditoria | Manual (20%) | Automática (100%) | **Detecção de gaps temporais** |
+| Acesso a logs sem autorização | Manual (0%) | Automática (100%) | **RBAC estrito + auditoria de auditores** |
+| Retenção inadequada de logs | Manual (50%) | Automática (100%) | **Políticas de retenção automatizadas** |
+
+**Exemplo de Detecção Aprimorada:**
+
+```
+CENÁRIO: Auditoria de acesso a dados sensíveis de projeto
+
+SISTEMA ATUAL (vulnerável):
+- Tribunal de Contas solicita trilha de auditoria de acessos ao Projeto ABC
+- Logs incompletos (60% de cobertura)
+- Tempo de compilação: 8 horas de trabalho manual
+- Impossível comprovar não-repúdio de ações
+- Impacto: Multa de R$ 50.000 por não conformidade
+
+SISTEMA NOVO (protegido):
+1. Tribunal de Contas solicita trilha de auditoria
+2. Relatório gerado automaticamente em 10 minutos
+3. 100% de cobertura de eventos
+4. Logs imutáveis (prova de não-adulteração)
+5. Timeline completo de todos os acessos
+6. Assinatura digital de logs críticos
+7. Exportação em formato PDF assinado digitalmente
+8. Impacto: Conformidade total, R$ 0 em multas
+```
+
+### C. CONTROLE DO RNF - Mecanismos de Controle
+
+#### Controles Sistemáticos (Automatizados)
+
+**1. Captura e Registro de Eventos (Preventivos)**
+
+| Tática | Componente Técnico | Automação | Frequência |
+|--------|-------------------|-----------|------------|
+| Registro Centralizado de Logs | Azure Monitor + Log Analytics | 100% automática | Tempo real |
+| Estruturação de Logs (JSON) | Power Automate Logging Framework | 100% automática | Tempo real |
+| Imutabilidade de Logs | Azure Immutable Blob Storage | 100% automática | Contínuo |
+| Assinatura Digital de Logs Críticos | Azure Key Vault (certificados) | 100% automática | A cada evento crítico |
+| Replicação Geográfica de Logs | Azure Geo-Redundant Storage | 100% automática | Contínuo |
+| Indexação de Logs | Azure Cognitive Search | 100% automática | Tempo real |
+
+**2. Monitoramento e Análise de Auditoria (Detectivos)**
+
+| Tática | Componente Técnico | Automação | Frequência |
+|--------|-------------------|-----------|------------|
+| Monitoramento de Cobertura de Logs | Azure Monitor Alerts | 100% automática | Tempo real |
+| Detecção de Gaps em Trilhas | Power Automate Scheduled Flows | 100% automática | A cada hora |
+| Análise de Conformidade | Microsoft Purview Compliance Manager | 90% automática | Diário |
+| Auditoria de Auditores | Azure AD Privileged Identity Management | 100% automática | Contínuo |
+| Detecção de Adulteração | Azure Immutable Storage Validation | 100% automática | Contínuo |
+
+**3. Geração de Relatórios de Auditoria (Reativos)**
+
+| Tática | Componente Técnico | Automação | Frequência |
+|--------|-------------------|-----------|------------|
+| Relatórios Automáticos de Conformidade | Power BI Scheduled Refresh | 100% automática | Diário/Semanal/Mensal |
+| Exportação de Trilhas de Auditoria | Power Automate Export Flows | 90% automática | Sob demanda |
+| Geração de Certificados de Não-Repúdio | Azure Key Vault + Power Automate | 100% automática | Sob demanda |
+| Dashboards de Transparência | Power BI Embedded | 100% automática | Tempo real |
+| Alertas de Não Conformidade | Microsoft Teams + Power Automate | 100% automática | Tempo real |
+
+#### Controles Manuais (Procedimentos Complementares)
+
+**Frequência Diária:**
+- Revisão de alertas de conformidade críticos
+
+**Frequência Semanal:**
+- Análise de relatórios de auditoria consolidados
+- Validação de cobertura de logs críticos
+
+**Frequência Mensal:**
+- Auditoria de acessos privilegiados
+- Revisão de políticas de retenção
+
+**Frequência Trimestral:**
+- Auditoria externa de conformidade
+- Simulação de solicitações de órgãos de controle
+
+#### Dashboard de Controle (Power BI)
+
+**Indicadores em Tempo Real:**
+- Taxa de cobertura de logs (% de eventos registrados)
+- Volume de eventos auditados (últimas 24h)
+- Taxa de conformidade com LGPD (%)
+- Tempo médio de geração de relatórios
+- Alertas de auditoria ativos
+
+**Relatórios Automatizados:**
+- **Diário**: Resumo de eventos críticos
+- **Semanal**: Consolidação de conformidade
+- **Mensal**: Relatório de auditoria completo
+- **Trimestral**: Avaliação de maturidade de governança
+
+### Conclusão
+
+A **Revisão do Mapa de RNFs do Sistema Novo** demonstra que a arquitetura proposta:
+
+1. **Elimina 100% das vulnerabilidades críticas** identificadas no sistema atual
+2. **Implementa controles automatizados** para 90%+ das táticas de segurança
+3. **Reduz tempos de resposta** de horas para segundos em incidentes críticos
+4. **Garante conformidade legal total** com LGPD e normas de auditoria
+5. **Melhora a qualidade dos dados** de 92% para 99%+ de precisão
+6. **Torna a auditoria** 87,5% mais rápida (de 2h para 15 minutos)
 
 ## 6.2 Táticas Arquiteturais e Componentes Adotados
 
