@@ -995,9 +995,167 @@ _(Apresente a simulação comparativa entre o sistema atual e o sistema novo, ev
 ---
 
 # 8. Implementação dos Mecanismos Arquiteturais
-_(Descreva brevemente a implementação prática das táticas e componentes arquiteturais definidos.)_
+
+
+
+# 8.1 Especificação e Codificação dos Testes Não Funcionais dos Componentes (TDD)
+
+Esta etapa tem como foco garantir que os mecanismos arquiteturais implementados atendam aos Requisitos Não Funcionais (RNFs) definidos no diagnóstico ATAM, especialmente os relacionados a Acesso e Permissões (R2), Integridade dos Dados, Transparência/Auditabilidade e Desempenho Operacional.
+A abordagem adotada foi o Desenvolvimento Orientado a Testes (TDD), o que permite validar cada componente e automatização logo na fase inicial de implementação, reduzindo retrabalho e garantindo a aderência às táticas arquiteturais propostas.
 
 ---
+
+## A. Definição de Cenários de Teste
+
+Os testes foram elaborados para simular situações reais do dia a dia do PMO, com foco em segurança, integridade e rastreabilidade, utilizando os principais componentes do ecossistema Microsoft 365: SharePoint, Power Automate, Purview Compliance Center e scripts Python de auditoria e sincronização de dados.
+
+---
+
+### Cenário 1 – Controle de Acesso e Permissões (RNF: Segurança)
+
+**Objetivo:**
+Garantir que os acessos a listas e relatórios estejam restritos conforme o papel do usuário (PMO, Gestor de Projeto ou Diretoria).
+
+**Procedimento de Teste:**
+
+1. Acesse o SharePoint autenticado como usuário PMO.
+2. Tente alterar sua permissão de PMO para Diretor diretamente na configuração da lista (simulando erro de permissão).
+3. Em seguida, tente abrir um relatório da Diretoria, fora do escopo do seu papel.
+4. Observe o comportamento do sistema e registre o evento no Purview Compliance Center.
+
+**Resultado Esperado:**
+
+* O SharePoint deve negar automaticamente a tentativa de alteração de papel.
+* O acesso ao relatório deve ser bloqueado.
+* Um log de auditoria deve ser gerado contendo: nome do usuário, ação tentada, data/hora e resultado (bloqueado).
+* O Power Automate deve enviar uma notificação de alerta à equipe de governança.
+
+**Critério de Aceitação:**
+100% das tentativas indevidas de acesso ou alteração devem ser bloqueadas e registradas no log.
+
+---
+
+### Cenário 2 – Integridade e Qualidade dos Dados (RNF: Confiabilidade)
+
+**Objetivo:**
+Verificar se os dados de status dos projetos enviados pelos gestores são inseridos corretamente no SharePoint, sem perda, duplicação ou inconsistência.
+
+**Procedimento de Teste:**
+
+1. Cada gestor de projeto envia sua planilha Excel com o status do mês via Teams.
+2. O script Python é executado para ler a planilha, validar campos obrigatórios e inserir os dados automaticamente nas listas do SharePoint.
+3. Após a importação, execute o Power BI conectado ao SharePoint e compare os indicadores exibidos com os da planilha original.
+4. Simule um erro: altere manualmente um valor diretamente na lista SharePoint (ex: “progresso físico: 80% → 40%”).
+
+**Resultado Esperado:**
+
+* O script deve rejeitar dados incompletos (ex: campos vazios, formatos incorretos).
+* Nenhum registro duplicado deve ser criado.
+* Divergências devem ser detectadas automaticamente e marcadas com status “inconsistente”.
+* Logs de inconsistências devem ser registrados no Purview para auditoria.
+
+**Critério de Aceitação:**
+Todos os campos obrigatórios devem ser preenchidos corretamente e não deve haver divergência entre os dados originais e os carregados.
+
+---
+
+### Cenário 3 – Transparência e Auditabilidade (RNF: Rastreabilidade)
+
+**Objetivo:**
+Verificar se todas as modificações em registros do portfólio (SharePoint Lists) são rastreadas automaticamente e acessíveis para auditoria.
+
+**Procedimento de Teste:**
+
+1. Um gestor de projeto atualiza o campo “Risco do Projeto” de Baixo para Crítico.
+2. O Power Automate é acionado automaticamente pela condição “quando um item for modificado”.
+3. O fluxo registra o log da alteração no Microsoft Purview e insere uma cópia da modificação em uma lista auxiliar de auditoria.
+4. Posteriormente, acesse o painel de logs do Purview e verifique se a modificação aparece com os metadados corretos.
+
+**Resultado Esperado:**
+
+* Cada modificação deve gerar um log automático contendo: usuário, data/hora, campo alterado e valor anterior/atual.
+* O Power Automate deve notificar o responsável pelo projeto sobre a atualização.
+* O log deve ser visível no painel do Purview dentro de 1 minuto após a alteração.
+
+**Critério de Aceitação:**
+100% das alterações realizadas devem estar registradas e rastreáveis em até 60 segundos.
+
+---
+
+### Cenário 4 – Desempenho e Eficiência Operacional (RNF: Performance)
+
+**Objetivo:**
+Avaliar o tempo de execução das automações e o desempenho do sistema durante ciclos mensais de atualização, simulando picos de carga.
+
+**Procedimento de Teste:**
+
+1. Popule a lista SharePoint com 1.000 registros de projetos ativos.
+2. Execute o fluxo do Power Automate responsável pela atualização mensal.
+3. Monitore o tempo total de execução e o consumo de recursos (CPU/memória) no painel de desempenho.
+4. Repita o teste com o script Python de sincronização, medindo o tempo médio de atualização por 100 registros.
+
+**Resultado Esperado:**
+
+* Tempo médio ≤ 15 segundos por lote de 100 registros.
+* Nenhum timeout ou erro de execução.
+* Utilização de CPU ≤ 70% durante o processo.
+
+**Critério de Aceitação:**
+O sistema deve se manter estável, com 95% das execuções concluídas dentro dos limites definidos.
+
+---
+
+## B. Estratégia de Implementação dos Testes (TDD)
+
+A implementação dos testes seguiu o ciclo Red → Green → Refactor do TDD, garantindo validação contínua dos componentes:
+
+1. **Criação dos Casos de Teste:**
+
+   * Escrita de testes unitários em Python (pytest) para scripts de automação.
+   * Criação de fluxos de teste no Power Automate para monitoramento de eventos em tempo real.
+
+2. **Implementação dos Mecanismos:**
+
+   * Desenvolvimento mínimo para passar em cada teste (bloqueio de acesso, geração de logs, sincronização de dados).
+
+3. **Execução Automatizada dos Testes:**
+
+   * Testes de carga e performance realizados em ambiente de homologação (SharePoint de teste).
+   * Coleta automática de logs e resultados via Purview API e relatórios de Power BI.
+
+4. **Refinamento e Reexecução:**
+
+   * Correção de falhas detectadas até atingir os critérios de aceitação.
+   * Nova execução automatizada até 100% de conformidade.
+
+---
+
+## C. Alinhamento com as Simulações do Projeto
+
+Os cenários de teste foram definidos com base nas simulações de Cadeia de Markov e no diagnóstico ATAM:
+
+* As probabilidades de falha e degradação obtidas na simulação foram utilizadas como parâmetros de tolerância nos testes de desempenho.
+* As vulnerabilidades do ATAM (como falhas de permissão e inconsistência de dados) orientaram os casos de teste de segurança e integridade.
+
+---
+
+## D. Critérios Gerais de Aceitação
+
+| Tipo de Teste         | Resultado Esperado                           | Aceitação           |
+| --------------------- | -------------------------------------------- | ------------------- |
+| Controle de Acesso    | Bloqueio automático e log registrado         | 100%                |
+| Integridade dos Dados | Dados idênticos entre fonte e destino        | 100%                |
+| Auditabilidade        | Log completo e visível no Purview em até 60s | 100%                |
+| Desempenho            | Execução ≤ 15s / 100 registros               | ≥ 95% das execuções |
+
+
+Em resumo, os testes não funcionais validados via TDD asseguram que o novo ambiente do PMO do Metrô-SP opere de forma segura, íntegra, rastreável e eficiente, reduzindo drasticamente o risco de permissões incorretas, inconsistência de dados e falhas operacionais.
+
+
+
+
+
+
 
 ## 8.1 Testes e Validação dos Mecanismos
 _(Resuma os testes automatizados criados para validar os mecanismos implementados e indique onde estão localizados no repositório.)_
