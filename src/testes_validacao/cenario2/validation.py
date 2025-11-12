@@ -13,7 +13,7 @@ class Severity(str, Enum):
     WARNING = "warning"
 
 
-@dataclass(slots=True, frozen=True)
+@dataclass(frozen=True)
 class ValidationIssue:
     code: str
     message: str
@@ -22,7 +22,7 @@ class ValidationIssue:
     record_key: str | None = None
 
 
-@dataclass(slots=True)
+@dataclass
 class ValidationReport:
     valid_records: list[ProjectStatusRecord]
     issues: list[ValidationIssue]

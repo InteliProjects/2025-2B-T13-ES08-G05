@@ -2397,9 +2397,30 @@ Em resumo, os testes não funcionais validados via TDD asseguram que o novo ambi
 
 
 ## 8.1 Testes e Validação dos Mecanismos
-
+Esta seção consolida os testes automatizados (testes como código) que dão suporte às táticas arquiteturais definidas. Cada cenário possui um pacote dedicado em `src/testes_validacao/`, com mocks das integrações Microsoft (Entra ID, SharePoint, Graph, Purview e Power Automate), scripts de provisionamento/limpeza do ambiente de teste e suítes TDD que primeiro reproduzem a falha da arquitetura AS IS para, em seguida, validar a solução proposta na arquitetura TO BE.
 
 ## 8.1.2 Cenário 1
+
+Para o Cenário 1 – Controle de Acesso e Permissões (RNF: Segurança), os artefatos estão em `src/testes_validacao/cenario1/`. O objetivo é demonstrar que a implantação de RBAC + ABAC com Microsoft Entra ID elimina o Broken Access Control das listas do SharePoint, assegurando o Princípio do Privilégio Mínimo e emitindo alertas sempre que um usuário tenta escalar privilégios ou acessar relatórios fora do seu papel.
+
+### Componentes implementados
+- `mocks.py`: simula SharePoint, Microsoft Entra ID, Purview e Power Automate, permitindo criar e destruir o ambiente controlado de testes sem depender de APIs reais.
+- `rbac.py`: define `AsIsAccessEvaluator` (que mostra a vulnerabilidade) e `EntraAccessEvaluator`, que aplica RBAC (papéis PMO, Diretoria, AdminGovernanca) e ABAC (clearance/classificação) em todas as requisições.
+- `environment.py`: monta o ambiente de teste (`MockSecurityEnvironment`), popula usuários/papéis e expõe `teardown()` para limpar logs e notificações após cada caso de teste.
+- `tests.py`: suíte TDD (`Scenario1SecurityTests`) que replica o procedimento do cenário, valida o bloqueio automático e as evidências de auditoria.
+
+### Abordagem TDD e cobertura
+1. **Teste vermelho (AS IS):** `test_as_is_allows_privilege_escalation` confirma que o SharePoint atual permite ao usuário PMO alterar o próprio papel para Diretoria (prova da vulnerabilidade).
+2. **Testes verdes (TO BE):** `test_entra_blocks_privilege_escalation`, `test_entra_blocks_director_report` e `test_director_can_view_report` validam o comportamento esperado após a implantação no Entra ID, garantindo bloqueio e manutenção do privilégio mínimo.
+3. **Auditoria e alertas:** `test_notification_sent_on_denial` verifica geração automática de logs no Purview (nome do usuário, ação, data/hora, resultado “blocked”) e envio de e-mail à equipe de Governança, cumprindo o critério de aceitação.
+
+### Execução do cenário de teste
+1. (Criação do ambiente) Execute `python -m src.testes_validacao.cenario1.tests`. O script instância o `MockSecurityEnvironment`, popula os mocks do Entra/SharePoint e roda asserções automatizadas.
+2. (Asserção e resultado esperado) A suíte reporta quais etapas ainda falham no AS IS e confirma que o mecanismo com RBAC + ABAC bloqueia todas as tentativas indevidas.
+3. (Limpeza do ambiente) Ao final de cada teste o método `teardown()` limpa Purview/Power Automate simulados, garantindo isolamento entre execuções.
+
+### Critério de aceitação atendido
+100% das tentativas de alteração de papel ou acesso a relatórios sem permissão são negadas e registradas, com notificação automática para `governanca@pmo.gov.br` (ou o e-mail configurado), atendendo ao requisito de rastreabilidade em até 60 segundos.
 
 ## 8.1.2 Cenário 2
 

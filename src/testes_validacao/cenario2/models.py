@@ -40,7 +40,7 @@ def _to_percentage(value: Any) -> float:
     return float(text)
 
 
-@dataclass(slots=True, frozen=True)
+@dataclass(frozen=True)
 class ProjectStatusRecord:
     project_id: str
     project_name: str

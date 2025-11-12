@@ -20,7 +20,7 @@ def _parse_datetime(value: str | None) -> datetime:
         return datetime.now(timezone.utc)
 
 
-@dataclass(slots=True, frozen=True)
+@dataclass(frozen=True)
 class SharePointChange:
     item_id: str
     project_id: str
@@ -63,7 +63,7 @@ class SharePointChange:
         return _normalize(self.after.get("ManagerEmail") or self.changed_by_email)
 
 
-@dataclass(slots=True, frozen=True)
+@dataclass(frozen=True)
 class AuditLogEntry:
     reference_id: str
     project_id: str
