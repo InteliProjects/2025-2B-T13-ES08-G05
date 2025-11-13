@@ -2315,13 +2315,12 @@ A integração a partir deste ponto deve manter tudo feito pelo colega, inserind
 Esta etapa tem como foco garantir que os mecanismos arquiteturais implementados atendam aos Requisitos Não Funcionais (RNFs) definidos no diagnóstico ATAM, especialmente os relacionados a Acesso e Permissões (R2), Integridade dos Dados, Transparência/Auditabilidade e Desempenho Operacional.
 A abordagem adotada foi o Desenvolvimento Orientado a Testes (TDD), o que permite validar cada componente e automatização logo na fase inicial de implementação, reduzindo retrabalho e garantindo a aderência às táticas arquiteturais propostas.
 
----
 
 ## A. Definição de Cenários de Teste
 
 Os testes foram elaborados para simular situações reais do dia a dia do PMO, com foco em segurança, integridade e rastreabilidade, utilizando os principais componentes do ecossistema Microsoft 365: SharePoint, Power Automate, Purview Compliance Center e scripts Python de auditoria e sincronização de dados.
 
----
+
 
 ### Cenário 1 – Controle de Acesso e Permissões (RNF: Segurança)
 
@@ -2345,7 +2344,7 @@ Garantir que os acessos a listas e relatórios estejam restritos conforme o pape
 **Critério de Aceitação:**
 100% das tentativas indevidas de acesso ou alteração devem ser bloqueadas e registradas no log.
 
----
+
 
 ### Cenário 2 – Integridade e Qualidade dos Dados (RNF: Confiabilidade)
 
@@ -2392,87 +2391,96 @@ Verificar se todas as modificações em registros do portfólio (SharePoint List
 **Critério de Aceitação:**
 100% das alterações realizadas devem estar registradas e rastreáveis em até 60 segundos.
 
----
-
-### Cenário 4 – Desempenho e Eficiência Operacional (RNF: Performance)
-
-**Objetivo:**
-Avaliar o tempo de execução das automações e o desempenho do sistema durante ciclos mensais de atualização, simulando picos de carga.
-
-**Procedimento de Teste:**
-
-1. Popule a lista SharePoint com 1.000 registros de projetos ativos.
-2. Execute o fluxo do Power Automate responsável pela atualização mensal.
-3. Monitore o tempo total de execução e o consumo de recursos (CPU/memória) no painel de desempenho.
-4. Repita o teste com o script Python de sincronização, medindo o tempo médio de atualização por 100 registros.
-
-**Resultado Esperado:**
-
-* Tempo médio ≤ 15 segundos por lote de 100 registros.
-* Nenhum timeout ou erro de execução.
-* Utilização de CPU ≤ 70% durante o processo.
-
-**Critério de Aceitação:**
-O sistema deve se manter estável, com 95% das execuções concluídas dentro dos limites definidos.
-
----
-
-## B. Estratégia de Implementação dos Testes (TDD)
-
-A implementação dos testes seguiu o ciclo Red → Green → Refactor do TDD, garantindo validação contínua dos componentes:
-
-1. **Criação dos Casos de Teste:**
-
-   * Escrita de testes unitários em Python (pytest) para scripts de automação.
-   * Criação de fluxos de teste no Power Automate para monitoramento de eventos em tempo real.
-
-2. **Implementação dos Mecanismos:**
-
-   * Desenvolvimento mínimo para passar em cada teste (bloqueio de acesso, geração de logs, sincronização de dados).
-
-3. **Execução Automatizada dos Testes:**
-
-   * Testes de carga e performance realizados em ambiente de homologação (SharePoint de teste).
-   * Coleta automática de logs e resultados via Purview API e relatórios de Power BI.
-
-4. **Refinamento e Reexecução:**
-
-   * Correção de falhas detectadas até atingir os critérios de aceitação.
-   * Nova execução automatizada até 100% de conformidade.
-
----
-
-## C. Alinhamento com as Simulações do Projeto
-
-Os cenários de teste foram definidos com base nas simulações de Cadeia de Markov e no diagnóstico ATAM:
-
-* As probabilidades de falha e degradação obtidas na simulação foram utilizadas como parâmetros de tolerância nos testes de desempenho.
-* As vulnerabilidades do ATAM (como falhas de permissão e inconsistência de dados) orientaram os casos de teste de segurança e integridade.
-
----
-
-## D. Critérios Gerais de Aceitação
-
-| Tipo de Teste         | Resultado Esperado                           | Aceitação           |
-| --------------------- | -------------------------------------------- | ------------------- |
-| Controle de Acesso    | Bloqueio automático e log registrado         | 100%                |
-| Integridade dos Dados | Dados idênticos entre fonte e destino        | 100%                |
-| Auditabilidade        | Log completo e visível no Purview em até 60s | 100%                |
-| Desempenho            | Execução ≤ 15s / 100 registros               | ≥ 95% das execuções |
-
-
 Em resumo, os testes não funcionais validados via TDD asseguram que o novo ambiente do PMO do Metrô-SP opere de forma segura, íntegra, rastreável e eficiente, reduzindo drasticamente o risco de permissões incorretas, inconsistência de dados e falhas operacionais.
 
 
 
 
-
-
-
 ## 8.1 Testes e Validação dos Mecanismos
-_(Resuma os testes automatizados criados para validar os mecanismos implementados e indique onde estão localizados no repositório.)_
+Esta seção consolida os testes automatizados (testes como código) que dão suporte às táticas arquiteturais definidas. Cada cenário possui um pacote dedicado em `src/testes_validacao/`, com mocks das integrações Microsoft (Entra ID, SharePoint, Graph, Purview e Power Automate), scripts de provisionamento/limpeza do ambiente de teste e suítes TDD que primeiro reproduzem a falha da arquitetura AS IS para, em seguida, validar a solução proposta na arquitetura TO BE.
 
----
+## 8.1.2 Cenário 1
+
+Para o Cenário 1 – Controle de Acesso e Permissões (RNF: Segurança), os artefatos estão em `src/testes_validacao/cenario1/`. O objetivo é demonstrar que a implantação de RBAC + ABAC com Microsoft Entra ID elimina o Broken Access Control das listas do SharePoint, assegurando o Princípio do Privilégio Mínimo e emitindo alertas sempre que um usuário tenta escalar privilégios ou acessar relatórios fora do seu papel.
+
+### Componentes implementados
+- `mocks.py`: simula SharePoint, Microsoft Entra ID, Purview e Power Automate, permitindo criar e destruir o ambiente controlado de testes sem depender de APIs reais.
+- `rbac.py`: define `AsIsAccessEvaluator` (que mostra a vulnerabilidade) e `EntraAccessEvaluator`, que aplica RBAC (papéis PMO, Diretoria, AdminGovernanca) e ABAC (clearance/classificação) em todas as requisições.
+- `environment.py`: monta o ambiente de teste (`MockSecurityEnvironment`), popula usuários/papéis e expõe `teardown()` para limpar logs e notificações após cada caso de teste.
+- `tests.py`: suíte TDD (`Scenario1SecurityTests`) que replica o procedimento do cenário, valida o bloqueio automático e as evidências de auditoria.
+
+### Abordagem TDD e cobertura
+1. **Teste vermelho (AS IS):** `test_as_is_allows_privilege_escalation` confirma que o SharePoint atual permite ao usuário PMO alterar o próprio papel para Diretoria (prova da vulnerabilidade).
+2. **Testes verdes (TO BE):** `test_entra_blocks_privilege_escalation`, `test_entra_blocks_director_report` e `test_director_can_view_report` validam o comportamento esperado após a implantação no Entra ID, garantindo bloqueio e manutenção do privilégio mínimo.
+3. **Auditoria e alertas:** `test_notification_sent_on_denial` verifica geração automática de logs no Purview (nome do usuário, ação, data/hora, resultado “blocked”) e envio de e-mail à equipe de Governança, cumprindo o critério de aceitação.
+
+### Execução do cenário de teste
+1. (Criação do ambiente) Execute `python -m src.testes_validacao.cenario1.tests`. O script instância o `MockSecurityEnvironment`, popula os mocks do Entra/SharePoint e roda asserções automatizadas.
+2. (Asserção e resultado esperado) A suíte reporta quais etapas ainda falham no AS IS e confirma que o mecanismo com RBAC + ABAC bloqueia todas as tentativas indevidas.
+3. (Limpeza do ambiente) Ao final de cada teste o método `teardown()` limpa Purview/Power Automate simulados, garantindo isolamento entre execuções.
+
+### Critério de aceitação atendido
+100% das tentativas de alteração de papel ou acesso a relatórios sem permissão são negadas e registradas, com notificação automática para `governanca@pmo.gov.br` (ou o e-mail configurado), atendendo ao requisito de rastreabilidade em até 60 segundos.
+
+## 8.1.2 Cenário 2
+
+Para atender ao Cenário 2 – Integridade e Qualidade dos Dados (RNF: Confiabilidade), foram especificados e codificados os componentes que automatizam a importação das planilhas dos gestores, a validação sintática/semântica e a sincronização com o SharePoint. Todo o código está agrupado em `src/testes_validacao/cenario2/`, destacando que pertencem ao Cenário 2.
+
+### Componentes implementados
+- `src/testes_validacao/cenario2/status_pipeline.py`: orquestra o fluxo de execução do teste (ingestão → validação → inserção no SharePoint → verificação no Power BI → auditoria Purview) e expõe o comando `python -m src.testes_validacao.cenario2.status_pipeline planilha.xlsx`.
+- `src/testes_validacao/cenario2/excel_ingestor.py` + `src/testes_validacao/cenario2/models.py`: convertem a planilha Excel em objetos `ProjectStatusRecord`, normalizando datas, percentuais e calculando o checksum esperado que será persistido na lista do SharePoint.
+- `src/testes_validacao/cenario2/validation.py`: aplica as regras de negócio do cenário (campos obrigatórios, faixa 0‑100%, e-mail válido, deduplicação de `project_id + mês`). Em caso de falha é lançada `ValidationError`, impedindo a carga de dados incompletos.
+- `src/testes_validacao/cenario2/sharepoint_gateway.py`: encapsula o Microsoft Graph para criação/atualização na lista e garante que nenhum item duplicado seja criado. Inclui atualização do campo `StatusFlag` para “inconsistente” quando divergências são detectadas.
+- `src/testes_validacao/cenario2/indicator_comparator.py`: compara os indicadores calculados a partir da planilha com o snapshot retornado do SharePoint/Power BI (total de projetos, médias de progresso e distribuição de risco) e bloqueia o pipeline caso haja drift acima da tolerância configurável.
+- `src/testes_validacao/cenario2/integrity_monitor.py` + `src/testes_validacao/common/purview_logger.py`: recalculam o checksum de cada item da lista para identificar edições manuais (passo 4 do cenário) e registram o evento no Purview via `PurviewAuditLogger`, cumprindo a necessidade de trilha de auditoria.
+
+### Fluxo de validação automatizado
+1. **Recebimento da planilha (Passo 1):** o ingestor lê o arquivo enviado via Teams. As colunas são configuráveis por variáveis de ambiente, mantendo aderência à arquitetura definida.
+2. **Validação de campos obrigatórios (Passo 2):** `StatusDatasetValidator` bloqueia registros com campos vazios, percentuais fora da faixa ou e-mails inválidos. Registros duplicados no mesmo mês são rejeitados antes da inserção.
+3. **Carga automática no SharePoint (Passo 2):** `SharePointStatusRepository` insere/atualiza itens usando o Graph API, armazenando o checksum de origem. Isso garante ausência de duplicidade e aderência ao mecanismo arquitetural de sincronização centralizada.
+4. **Comparação com o Power BI (Passo 3):** após a importação, `PowerBIIndicatorComparator` recalcula os indicadores e exige que os valores exibidos no dashboard coincidam com os da planilha (diferença máxima padrão de 0,5%). Divergências resultam em `IndicatorDriftError`.
+5. **Simulação de erro/manual (Passo 4):** ao alterar um valor diretamente no SharePoint, o `SharePointIntegrityMonitor` recalcula o checksum, marca o item como `StatusFlag = inconsistente`, aciona o log no Purview e retorna a lista de registros sinalizados para correção.
+
+### Critérios de aceitação atendidos
+- **Completude dos dados:** registros com campos obrigatórios vazios ou formatos incorretos não ultrapassam a camada de validação (`ValidationError`).  
+- **Ausência de duplicidade:** a chave composta `project_id::mês` é validada antes e durante a persistência, impedindo a criação de itens repetidos.  
+- **Detecção de divergências:** alterações não autorizadas são identificadas pelo checksum e marcadas automaticamente como “inconsistente”, com detalhamento registrado no Purview (`logs/purview-integrity.log`).  
+- **Rastreabilidade:** cada inconsistência gera um evento JSON contendo motivo, dados divergentes e timestamp UTC, mantendo a rastreabilidade exigida pelo RNF de Confiabilidade.
+
+### Execução do cenário de teste
+1. Atualize as variáveis (`GRAPH_ACCESS_TOKEN`, `SHAREPOINT_SITE_ID`, `SHAREPOINT_LIST_ID`) e rode `python -m src.testes_validacao.cenario2.status_pipeline planilha.xlsx`.  
+2. Verifique o retorno do comando, que inclui número de registros importados, issues de validação, drift de indicadores e itens sinalizados.  
+3. Introduza manualmente um erro no SharePoint (ex.: 80% → 40%) e reexecute apenas o monitor (`SharePointIntegrityMonitor.execute()`), observando o status marcado como “inconsistente” e o log correspondente em `logs/purview-integrity.log`.  
+4. Confirme no Power BI que os indicadores permanecem alinhados à planilha original, validando que não houve perda, duplicação ou inconsistência.
+
+## 8.1.2 Cenário 3
+
+Para o Cenário 3 – Transparência e Auditabilidade (RNF: Rastreabilidade), foi desenvolvido um conjunto de componentes responsáveis por monitorar alterações nos itens do portfólio, disparar o fluxo equivalente ao Power Automate e registrar cada modificação tanto no Purview quanto em uma lista auxiliar de auditoria. Os artefatos estão localizados em `src/testes_validacao/cenario3/`.
+
+### Componentes implementados
+- `src/testes_validacao/cenario3/monitor.py`: implementa o `RiskChangeMonitor`, que consome o endpoint delta da lista do portfólio via Graph e executa o fluxo a cada modificação detectada (comando `python -m src.testes_validacao.cenario3.monitor --delta-token <token>`).
+- `src/testes_validacao/cenario3/power_automate_flow.py`: reproduz o fluxo do Power Automate. A classe `RiskChangeFlow` consolida o registro no Purview, a inserção na lista auxiliar e o envio de notificações ao responsável pelo projeto.
+- `src/testes_validacao/cenario3/models.py`: descreve `SharePointChange` (diferença antes/depois do campo “RiskLevel”) e `AuditLogEntry`, garantindo captura de usuário, data/hora e valores anterior/atual.
+- `src/testes_validacao/cenario3/audit_repository.py`: encapsula a escrita na lista auxiliar de auditoria (`AuditListRepository.record`) utilizando o gateway comum do Microsoft Graph.
+- `src/testes_validacao/cenario3/notification_service.py`: envia e-mails via Graph (`/users/{id}/sendMail`) notificando o gestor e comprovando a etapa 3 do procedimento. Reaproveita as exceções definidas em `src/testes_validacao/common/exceptions.py` e os logs de Purview implementados em `src/testes_validacao/common/purview_logger.py`.
+
+### Fluxo de validação automatizado
+1. **Captura da atualização (Passo 1):** `RiskChangeMonitor` escuta o delta da lista principal (`SharePointListGateway.delta`) e recupera a versão anterior do item para comparar o campo “RiskLevel”.
+2. **Execução automática do fluxo (Passo 2):** ao identificar a transição (ex.: Baixo → Crítico), o `RiskChangeFlow` gera o objeto `AuditLogEntry`, registra a alteração na lista auxiliar e chama `PurviewAuditLogger` para gravar os metadados da mudança.
+3. **Registro adicional e notificação (Passo 3):** o fluxo usa `AuditListRepository` para criar um item contendo usuário, timestamp, valores anterior/atual e status da notificação. Em seguida, `NotificationService` envia e-mail para o gestor do projeto com o resumo da alteração.
+4. **Consulta posterior (Passo 4):** os logs ficam disponíveis imediatamente no arquivo definido por `PURVIEW_LOG_PATH` (padrão `logs/purview-risk-flow.log`) e na lista auxiliar, permitindo validar no painel do Purview que o evento foi registrado em até 60 segundos.
+
+### Critérios de aceitação atendidos
+- **Log automático completo:** cada modificação nos campos monitorados gera `AuditLogEntry` com usuário, data/hora, valores anterior/atual e ID do projeto.
+- **Notificação do responsável:** após o registro, o `NotificationService` envia e-mail (via Graph) para o gestor associado, garantindo o alerta previsto no cenário.
+- **Disponibilidade no Purview em ≤60s:** `PurviewAuditLogger` grava os eventos imediatamente (timestamp UTC), possibilitando rastreá-los no painel do Purview quase em tempo real.
+- **Trilha de auditoria consultável:** a lista auxiliar (SharePoint) mantém cópias das modificações, permitindo auditoria independente do painel do Purview.
+
+### Execução do cenário de teste
+1. Configure as variáveis `GRAPH_ACCESS_TOKEN`, `SHAREPOINT_SITE_ID`, `SHAREPOINT_PORTFOLIO_LIST_ID`, `SHAREPOINT_AUDIT_LIST_ID`, `NOTIFICATION_SENDER_USER_ID` e, opcionalmente, `PURVIEW_LOG_PATH`.
+2. Execute `python -m src.testes_validacao.cenario3.monitor --delta-token <token>` (o token é opcional na primeira execução). O relatório exibirá os registros processados, o ID do item de auditoria e o identificador do evento no Purview.
+3. No SharePoint, altere o campo “Risco do Projeto” (ex.: Baixo → Crítico) para um item monitorado.
+4. Reexecute o monitor: observe a criação do log na lista auxiliar, o registro em `logs/purview-risk-flow.log` e o recebimento do e-mail pelo responsável, confirmando rastreabilidade e notificação em até 60 segundos.
 
 # 9. Revisão do Modelo de Simulação do Sistema Novo
 _(Apresente a revisão do modelo de simulação e a comparação entre os resultados do sistema atual e do novo, incluindo condições normais, de exceção e de limite.)_
