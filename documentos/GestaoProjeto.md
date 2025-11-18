@@ -179,12 +179,173 @@ Agora que já pegamos o jeito, vai ser mais fácil estimar as tarefas P, M e G n
 | **GAP-10** | **(Gap Filler)** | PESQUISA: Táticas de Teste de Stress (Simulação) | `G` | 2h | **Descrição:** (Gap Filler para 112h) Pesquisar as melhores práticas para simular cenários de "stress test" (carga extrema) usando Python (ex: SimPy).<br>**DoR:** Sprint 3 iniciada.<br>**DoD:** Um resumo de 1 página das melhores práticas é compartilhado com o time. |
 
 ## 2.3 Sprint 3
-_conteúdo_
- **Nota:** Insira informações sobre mudanças realizadas.
+
+A Sprint 3 marcou a transição do projeto de uma fase majoritariamente conceitual (ATAM, TO-BE e Simulação) para uma fase de implementação prática da Prova de Conceito (PoC), testes automatizados e extensão da simulação. Nesta sprint, o foco foi validar na prática as táticas arquiteturais definidas para os riscos R1–R8, utilizando TDD e cenários de simulação normais, de exceção e de limite.
+
+### 2.3.1 Pontos Fortes
+
+- **Alinhamento entre planejamento e execução:** Diferente da Sprint 1, o planejamento da Sprint 3 utilizou toda a capacidade do time (112 horas) com um backlog detalhado (POC, TEST, SIM, GEST e GAP), garantindo boa distribuição de trabalho entre implementação, testes, simulação e gestão.
+- **Maior granularidade das tasks:** Em resposta ao feedback da Sprint 2 (tarefas grandes e genéricas), as atividades foram decompostas em itens menores (POC-02, TEST-02, SIM3-02, etc.), com DoR e DoD claros, permitindo melhor acompanhamento de progresso e revisão cruzada entre times.
+- **Integração entre times (Implementação, Testes, Simulação e Gestão):** A estrutura em squads funcionou bem. O Time 1 focou na PoC dos mecanismos arquiteturais, o Time 2 nos testes TDD, o Time 3 na evolução da simulação (incluindo cenários de exceção e limite) e o Time 4 na gestão, garantindo que o fluxo de informações entre esses eixos fosse contínuo.
+- **Rastreabilidade entre riscos, táticas e tasks:** Passamos a relacionar explicitamente cada risco (R1–R8) às tasks da sprint (por exemplo, R1/R3/R7 → POC-02, TEST-02, SIM3-04; R2/R4 → POC-03, TEST-03; R8 → POC-04, TEST-04, SIM3-02; R5/R6 → POC-05, TEST-05, SIM3-05). Isso respondeu diretamente ao feedback da Sprint 2 sobre falta de uma “estrutura rastreável”.
+- **Melhor balanceamento entre P, M e G:** Incorporando o feedback da Sprint 2, reduzimos a quantidade de tarefas classificadas como `G` e passamos a quebrar atividades grandes em blocos `P` e `M`. Tarefas `G` só foram mantidas quando o escopo era claramente indivisível (por exemplo, ajustes maiores na simulação ou PoC), sempre acompanhadas de tarefas de revisão específicas.
+
+### 2.3.2 Pontos Fracos
+
+- **Dependências entre artefatos ainda geraram gargalos:** Algumas tasks de implementação (POC) ficaram bloqueadas aguardando a conclusão dos testes TDD (TEST-02 a TEST-05), o que exigiu replanejamento em meio à sprint. Embora seja coerente com TDD, a gestão dessas dependências poderia ter sido mais proativa.
+- **Carga de revisão concentrada no final da sprint:** As tarefas de revisão cruzada (GAP-01 a GAP-08) acabaram se acumulando na segunda metade da sprint, gerando pressão sobre o time para revisão de múltiplos PRs em pouco tempo.
+- **Simulação e PoC ainda parcialmente desacopladas:** Embora a PoC e a simulação tenham sido alinhadas conceitualmente, ainda há pontos onde os parâmetros da simulação poderiam refletir melhor as métricas coletadas nos testes automatizados (por exemplo, tempos de execução medidos versus tempos parametrizados no modelo de simulação).
+- **Ainda há espaço para refinar a granularidade:** Apesar da melhoria, algumas tasks `G` ainda concentraram escopo demais (por exemplo, envolvendo código + testes na mesma tarefa), o que será atacado na Sprint 4 com uma quebra ainda mais agressiva em tarefas `P` e `M`.
+
+### 2.3.3 Ações de Melhoria (Verificáveis)
+
+Em resposta aos pontos fracos e aos feedbacks anteriores do professor, definimos as seguintes ações para as próximas sprints:
+
+1. **Ação 1 – Gestão de Dependências (Implementação x Testes):**  
+   - *Problema:* tasks de implementação aguardando a finalização de testes TDD.  
+   - *Ação para Sprint 4:* priorizar a conclusão dos testes TDD nas primeiras 30–40% da sprint, garantindo que as tasks de implementação dependentes (POC) possam ser puxadas mais cedo.  
+   - *Métrica de verificação:* pelo menos 80% das tasks de teste (tipo TEST/QA) concluídas até a metade da Sprint 4, segundo o board de planejamento.
+
+2. **Ação 2 – Distribuição Contínua das Revisões de Código:**  
+   - *Problema:* revisões concentradas no fim da Sprint 3.  
+   - *Ação para Sprint 4:* estabelecer um limite de PRs “pendentes de revisão” por dia e reservar janelas específicas na daily para combinar quem revisa o quê.  
+   - *Métrica de verificação:* reduzir o número de PRs acumulados nos últimos 2 dias da sprint em pelo menos 50% (comparando Sprint 3 e Sprint 4).
+
+3. **Ação 3 – Integração mais forte entre PoC e Simulação:**  
+   - *Problema:* alguns parâmetros da simulação ainda não refletem dados reais dos testes automatizados.  
+   - *Ação para Sprint 4:* atualizar o modelo de simulação para consumir métricas de tempo de execução e taxas de erro provenientes dos testes automatizados (artefato de “Testes não funcionais”).  
+   - *Métrica de verificação:* pelo menos 2 parâmetros da simulação (ex.: tempo médio de processamento e probabilidade de falha em janelas de pico) passam a usar valores derivados dos testes automatizados da PoC.
+
+4. **Ação 4 – Evolução da Rastreabilidade (Feedback da Sprint 2):**  
+   - *Problema:* ausência de estrutura rastreável da evolução do grupo.  
+   - *Ação para Sprint 4:* manter uma tabela de rastreio que relacione Riscos → Táticas → Tasks de Sprint → Evidências (testes/simulações), atualizada ao final de cada sprint.  
+   - *Métrica de verificação:* tabela de rastreabilidade presente e atualizada na documentação do projeto (Seção de riscos e artefatos de teste/simulação).
+
+### 2.3.4 Acompanhamento dos Riscos na Sprint 3
+
+Durante a Sprint 3, o acompanhamento dos riscos R1–R8 foi feito via ligação direta com tasks de PoC, testes e simulação:
+
+- **R1, R3, R7 (Integridade e Taxonomia):**  
+  - Tasks relacionadas: `POC-02`, `TEST-02`, `SIM3-04`, `SIM3-05`.  
+  - Status na Sprint 3: mecanismos de validação e reconciliação implementados na PoC e cobertos por testes TDD; simulação de cenários de carga e limite ainda em evolução.  
+
+- **R2, R4 (Segurança e IA):**  
+  - Tasks relacionadas: `POC-03`, `TEST-03`, `GAP-09`.  
+  - Status na Sprint 3: mecanismos de RBAC e testes de permissão implementados; pesquisa de mocking para serviços de identidade realizada; integração com simulação de RAG prevista para as próximas sprints.
+
+- **R5, R6 (Desempenho e Observabilidade):**  
+  - Tasks relacionadas: `POC-05`, `TEST-05`, `SIM3-04`, `SIM3-05`.  
+  - Status na Sprint 3: mecanismos de logging estruturado e simulações de cenário limite implementados; testes de desempenho ainda em amadurecimento.
+
+- **R8 (Continuidade):**  
+  - Tasks relacionadas: `POC-04`, `TEST-04`, `SIM3-02`, `SIM3-03`.  
+  - Status na Sprint 3: lógica de backup/versionamento prototipada; cenários de exceção simulados para verificar o comportamento em falhas de backup e serviços.
+
+De forma geral, a Sprint 3 contribuiu para reduzir o risco técnico associado à implementação das táticas arquiteturais, mas ainda deixou espaço para aprofundar a integração entre evidências empíricas (testes automatizados) e a simulação do sistema novo, o que será foco da Sprint 4.
+
 
 ## 2.4 Sprint 4
-_conteúdo_
- **Nota:** Insira informações sobre mudanças realizadas.
+
+A Sprint 4 tem como foco consolidar a implementação dos mecanismos arquiteturais, aprofundar os testes automatizados não funcionais (desempenho, integridade, segurança, observabilidade) e refinar o modelo de simulação do sistema novo, garantindo alinhamento entre código, testes, simulação e gestão de riscos.
+
+Mantivemos o **modelo de capacidade de 112h** (7 integrantes × 16h) e o padrão de estimativa granular com T-shirt (P, M, G), usando tempos fixos:
+
+- Desenvolvimento: `P` = 30min, `M` = 1h, `G` = 2h  
+- Revisão: `P` = 10min, `M` = 20min, `G` = 30min  
+
+**Regra:** toda tarefa de desenvolvimento gera uma tarefa de revisão (peer review) associada, sempre atribuída a outra pessoa.
+
+Além disso, em resposta ao feedback da Sprint 2 (excesso de tarefas `G`), priorizamos tarefas `P` e `M`, usando `G` apenas quando estritamente necessário.
+
+### 2.4.1 Planejamento da Sprint 4 (Backlog com T-shirt, Tipo, DoR e DoD)
+
+#### 1) Implementação da PoC (Mecanismos Arquiteturais)
+
+| ID          | Tipo | Tamanho | Título                                                                                 | Descrição Resumida                                                                                                                    | DoR                                                                                  | DoD                                                                                                       |
+|------------|------|---------|----------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------|
+| S4-POC-01  | dev  | M       | Ajustar mecanismo de Integridade (R1/R3/R7)                                            | Refinar a lógica de validação/reconciliação de dados com base nos resultados dos testes automatizados da Sprint 3.                    | Testes TDD de integridade existentes e resultados da Sprint 3 disponíveis.          | Código de integridade ajustado, todos os testes de integridade verdes e README da PoC atualizado.         |
+| S4-POC-02  | dev  | M       | Ajustar mecanismo de Segurança / RBAC (R2/R4)                                         | Revisar e aprimorar as regras de RBAC (acesso e filtragem de dados) com base nos cenários de teste e simulação.                      | Testes TDD de segurança existentes e cenários de acesso definidos.                  | Código de RBAC ajustado, testes de segurança verdes e casos de uso críticos validados.                    |
+| S4-POC-03  | dev  | M       | Ajustar mecanismo de Continuidade (R8)                                                | Ajustar a lógica de backup/versionamento (e.g., simulação de Blob Storage) conforme os resultados dos testes e simulações de exceção. | Testes de continuidade da Sprint 3 executados; cenários de exceção documentados.    | Mecanismo de continuidade funcionando nos cenários normais e de falha, com testes verdes.                 |
+| S4-POC-04  | dev  | M       | Ajustar Observabilidade e Logging (R5/R6)                                             | Uniformizar logs estruturados em todos os mecanismos da PoC, incluindo correlação de requisições e erros.                             | Estrutura de logging definida e pontos de log críticos mapeados.                     | Eventos críticos logados de forma consistente; testes de observabilidade passam com sucesso.              |
+| S4-POC-05  | dev  | P       | Refino final de interfaces da PoC (entrada/saída)                                     | Ajustar nomes de funções, contratos de entrada/saída e tratamento de erro para facilitar testes e simulação.                          | Mecanismos principais implementados (S4-POC-01 a 04).                               | Interfaces estáveis e documentadas, sem quebra em testes automatizados.                                  |
+| S4-POC-06  | doc  | M       | Atualizar documentação técnica da PoC (README / seção de mecanismos)                  | Atualizar README com instruções de instalação, execução, dependências e breve descrição de cada mecanismo arquitetural.               | Implementações da PoC para integridade, segurança, continuidade e observabilidade estáveis. | Qualquer novo membro consegue rodar a PoC seguindo apenas o README atualizado.                          |
+
+**Revisões associadas (peer review)**
+
+| ID          | Tipo   | Tamanho | Tarefa Revisada | Descrição Resumida                                                          | DoR                                           | DoD                                                                |
+|------------|--------|---------|-----------------|-------------------------------------------------------------------------------|-----------------------------------------------|---------------------------------------------------------------------|
+| S4-REV-POC-01 | review | P       | S4-POC-01       | Revisar código e testes do mecanismo de integridade.                          | S4-POC-01 em estado “Pronto para revisão”.   | Comentários aplicados ou justificados; PR aprovado ou ajustes pedidos. |
+| S4-REV-POC-02 | review | P       | S4-POC-02       | Revisar código e testes do mecanismo de segurança/RBAC.                       | S4-POC-02 em estado “Pronto para revisão”.   | Mesmo critério de PR e conformidade com padrões de código.          |
+| S4-REV-POC-03 | review | P       | S4-POC-03       | Revisar mecanismo de continuidade e cenários de exceção.                      | S4-POC-03 em estado “Pronto para revisão”.   | Mesmo critério de PR.                                               |
+| S4-REV-POC-04 | review | P       | S4-POC-04       | Revisar implementação de logging e observabilidade.                           | S4-POC-04 em estado “Pronto para revisão”.   | Mesmo critério de PR.                                               |
+| S4-REV-POC-05 | review | P       | S4-POC-05       | Revisar ajustes das interfaces expostas pela PoC.                             | S4-POC-05 em estado “Pronto para revisão”.   | Interfaces consistentes e sem quebra de contratos.                  |
+| S4-REV-POC-06 | review | P       | S4-POC-06       | Revisar documentação técnica da PoC (README / instruções de uso).            | S4-POC-06 em estado “Pronto para revisão”.   | Texto claro, atualizado e sem inconsistências com o código.         |
+
+---
+
+#### 2) Testes Automatizados Não Funcionais (TDD, Mapa de Testes e Resultados)
+
+| ID          | Tipo | Tamanho | Título                                                                 | Descrição Resumida                                                                                                               | DoR                                                                 | DoD                                                                                                               |
+|------------|------|---------|------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------|
+| S4-TEST-01 | test | M       | Ampliar testes de desempenho (R5)                                      | Criar cenários adicionais de carga/stress (volume, concorrência) para medir tempo de execução e throughput da PoC.             | PoC ajustada (S4-POC-01 a 04) e massa de dados de teste definida.  | Métricas de desempenho coletadas, documentadas e comparadas com metas de SLA.                                      |
+| S4-TEST-02 | test | M       | Refinar testes de integridade (R1/R3/R7)                              | Complementar cenários de integridade com dados limítrofes e casos de erro não cobertos na Sprint 3.                            | Suíte de testes de integridade existente e PoC atualizada.         | Novos casos de teste executados, sem regressão nos testes anteriores.                                              |
+| S4-TEST-03 | test | M       | Refinar testes de segurança/RBAC (R2/R4)                              | Cobrir casos adicionais de permissão/negação e cenários de acesso por perfis diferentes (e.g., GPM, unidade, projeto).        | PoC de RBAC ajustada e estratégia de mocking definida.             | Testes de segurança com cobertura ampliada, sem falsos positivos/negativos conhecidos.                             |
+| S4-TEST-04 | test | M       | Refinar testes de continuidade (R8)                                   | Validar comportamento em falhas simuladas de storage/backup e em cenários de retomada.                                         | PoC de continuidade estável; cenários de exceção documentados.     | Testes de continuidade executados com sucesso, evidenciando comportamento esperado em falhas.                     |
+| S4-TEST-05 | test | M       | Refinar testes de observabilidade (R6)                                | Garantir que todas as ações críticas estão sendo logadas e que os testes verificam a presença/estrutura desses logs.          | PoC de logging estável; pontos críticos mapeados.                  | Suíte de testes assegura 100% de cobertura de eventos críticos definidos.                                          |
+| S4-TEST-06 | doc  | M       | Consolidar mapa de testes automatizados (artefato de testes NF)      | Atualizar mapa ligando cada RNF/Risco aos casos de teste, incluindo massa e ferramentas utilizadas.                            | Execução das tasks S4-TEST-01 a 05.                               | Mapa de testes automatizados atualizado no documento do projeto, com ligação clara entre testes, RNFs e riscos.    |
+| S4-TEST-07 | doc  | G       | Documentar resultados, limites do sistema e avaliação de riscos       | Preencher artefato de testes NF (resultados, limites, gráficos) e reavaliar riscos R1–R8 com base nos testes.                  | Mapa de testes atualizado e métricas coletadas.                   | Seções de resultados, limites e avaliação de riscos preenchidas, com gráficos/dashboards e análise textual.        |
+
+**Revisões associadas (peer review)**
+
+| ID            | Tipo   | Tamanho | Tarefa Revisada | Descrição Resumida                                       | DoR                                      | DoD                                                           |
+|--------------|--------|---------|-----------------|----------------------------------------------------------|------------------------------------------|----------------------------------------------------------------|
+| S4-REV-TEST-01 | review | P       | S4-TEST-01       | Revisar cenários e código de testes de desempenho.       | S4-TEST-01 em “Pronto para revisão”.    | Cenários válidos, métricas coerentes e testes claros.          |
+| S4-REV-TEST-02 | review | P       | S4-TEST-02       | Revisar novos testes de integridade.                     | S4-TEST-02 em “Pronto para revisão”.    | Cobertura adequada e nomeação clara dos casos de teste.        |
+| S4-REV-TEST-03 | review | P       | S4-TEST-03       | Revisar testes de segurança/RBAC.                        | S4-TEST-03 em “Pronto para revisão”.    | Casos bem definidos e sem lacunas conhecidas.                  |
+| S4-REV-TEST-04 | review | P       | S4-TEST-04       | Revisar testes de continuidade (falhas/retomadas).       | S4-TEST-04 em “Pronto para revisão”.    | Cenários de falha realistas e adequadamente verificados.       |
+| S4-REV-TEST-05 | review | P       | S4-TEST-05       | Revisar testes de observabilidade.                       | S4-TEST-05 em “Pronto para revisão”.    | Verificação adequada dos eventos de log críticos.              |
+| S4-REV-TEST-06 | review | P       | S4-TEST-06       | Revisar mapa de testes automatizados (documentação).     | S4-TEST-06 em “Pronto para revisão”.    | Mapa consistente com o código e com a simulação.               |
+| S4-REV-TEST-07 | review | P       | S4-TEST-07       | Revisar análise de resultados, limites e riscos.         | S4-TEST-07 em “Pronto para revisão”.    | Texto claro, coerente com métricas e com a matriz de riscos.   |
+
+---
+
+#### 3) Revisão do Modelo de Simulação do Sistema Novo
+
+| ID          | Tipo | Tamanho | Título                                                                 | Descrição Resumida                                                                                                   | DoR                                                                                  | DoD                                                                                                   |
+|------------|------|---------|------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------|
+| S4-SIM-01  | dev  | M       | Atualizar modelo de simulação com métricas reais da PoC               | Recalibrar parâmetros (tempos, probabilidades de falha, throughput) usando métricas coletadas nos testes NF.        | Resultados consolidados dos testes automatizados disponíveis.                        | Simulação TO-BE ajustada com parâmetros baseados em dados reais, documentados no código e na doc.    |
+| S4-SIM-02  | dev  | M       | Executar simulações (cenários normais, exceção e limite)              | Rodar simulações com cenários normais, de exceção (falhas de serviços) e limite (stress) após ajustes da PoC.       | S4-SIM-01 concluída.                                                                 | Dados de simulação (AS-IS vs TO-BE) salvos em arquivos (CSV/JSON).                                   |
+| S4-SIM-03  | doc  | M       | Documentar análise das simulações e impacto em RNFs                   | Atualizar seção de simulação no `Projeto.md` com gráficos e análise comparativa, evidenciando impacto em R1–R8.     | Resultados de S4-SIM-02 consolidados.                                               | Seção de simulação atualizada com gráficos e texto explicando ganhos e trade-offs.                   |
+
+**Revisões associadas**
+
+| ID            | Tipo   | Tamanho | Tarefa Revisada | Descrição Resumida                             | DoR                                      | DoD                                                           |
+|--------------|--------|---------|-----------------|------------------------------------------------|------------------------------------------|----------------------------------------------------------------|
+| S4-REV-SIM-01 | review | P       | S4-SIM-01       | Revisar ajustes do modelo de simulação.        | S4-SIM-01 em “Pronto para revisão”.      | Parâmetros coerentes com os testes NF e com a arquitetura.    |
+| S4-REV-SIM-02 | review | P       | S4-SIM-02       | Revisar cenários e resultados das simulações. | S4-SIM-02 em “Pronto para revisão”.      | Cenários cobrindo normal, exceção e limite, sem inconsistências. |
+| S4-REV-SIM-03 | review | P       | S4-SIM-03       | Revisar documentação de análise das simulações | S4-SIM-03 em “Pronto para revisão”.      | Texto e gráficos coerentes com dados e objetivos do projeto.  |
+
+---
+
+#### 4) Gestão de Projeto e Configuração (Gestão Evolutiva)
+
+| ID          | Tipo   | Tamanho | Título                                                        | Descrição Resumida                                                                                                    | DoR                                                   | DoD                                                                                              |
+|------------|--------|---------|---------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------|---------------------------------------------------------------------------------------------------|
+| S4-GEST-01 | gestão | P       | Atualizar gestão de riscos (R1–R8) com base em Sprint 4      | Revisar matriz de riscos com evidências da PoC, testes NF e simulação, classificando risco residual.                 | Testes NF (S4-TEST-07) e simulação (S4-SIM-03) concluídos. | Seção de riscos atualizada, com status, justificativas e ações futuras (se necessário).          |
+| S4-GEST-02 | gestão | M       | Atualizar `GestaoProjeto.md` (Sprint 3 e Sprint 4)           | Consolidar análise da Sprint 3, planejamento da Sprint 4 e evolução das práticas de gestão (este próprio artefato).  | Retrospectiva da Sprint 3 realizada; backlog S4 fechado. | `GestaoProjeto.md` atualizado na pasta `documentos/` e referenciado no repositório Git.          |
+| S4-GEST-03 | gestão | P       | Atualizar `GestaoConfiguracao.md` (GitFlow, branches, commits) | Ajustar políticas de branch, GitFlow e convenções de commit de acordo com a prática real da equipe nas S3 e S4.     | Feedback de uso real do Git coletado na retro.       | `GestaoConfiguracao.md` atualizado e alinhado com o fluxo real de desenvolvimento.               |
+| S4-GEST-04 | gestão | M       | Planejar Sprint 5 (backlog, T-shirt, DoR/DoD)                | Elaborar backlog da Sprint 5 com granularidade semelhante à S3/S4, utilizando T-shirt, tipo, DoR e DoD.              | Entregáveis finais do módulo e pendências mapeadas.   | Backlog da Sprint 5 criado no board (Trello/GitHub) com estimativas e critérios claros.          |
+
+**Revisões associadas**
+
+| ID            | Tipo   | Tamanho | Tarefa Revisada | Descrição Resumida                             | DoR                                      | DoD                                                                 |
+|--------------|--------|---------|-----------------|----------------------------------------        |------------------------------------------|---------------------------------------------------------------------|
+| S4-REV-GEST-01 | review | P       | S4-GEST-01       | Revisar atualização da matriz de riscos.       | S4-GEST-01 em “Pronto para revisão”.     | Matriz consistente com evidências de testes e simulação.           |
+| S4-REV-GEST-02 | review | P       | S4-GEST-02       | Revisar atualização de `GestaoProjeto.md`.     | S4-GEST-02 em “Pronto para revisão”.     | Documento claro, sem incoerências com os artefatos do projeto.     |
+| S4-REV-GEST-03 | review | P       | S4-GEST-03       | Revisar atualização de `GestaoConfiguracao.md` | S4-GEST-03 em “Pronto para revisão”.     | Políticas compatíveis com prática e gitflow esperado pelo módulo.  |
+| S4-REV-GEST-04 | review | P       | S4-GEST-04       | Revisar backlog da Sprint 5                    | S4-GEST-04 em “Pronto para revisão”.     | Backlog coerente com escopo restante e modelo de capacidade.       |
+
+---
 
 ## 2.5 Sprint 5
 _conteúdo_
@@ -210,25 +371,49 @@ Com base na Matriz de Risco elaborada na Sprint 1, os seguintes riscos foram pri
     * **R5:** Tempo de processamento acima do esperado nas janelas de pico.
     * **R6 (Identificado na S2):** Observabilidade insuficiente (degradação silenciosa).
 
-## 3.2 Mitigação de Riscos (Ações da Sprint 2 e 3)
+## 3.2 Mitigação de Riscos (Ações das Sprints 2, 3 e Plano para a Sprint 4)
 
-Na Sprint 2, todo o trabalho de ATAM (diagnóstico) e Design TO-BE (solução) foi focado em criar táticas de arquitetura para mitigar ativamente os riscos R1-R8. O planejamento da Sprint 3 (seção 2.2.1) detalha a implementação da PoC (Prova de Conceito) para validar essas mitigações:
+A partir da Sprint 2, todo o trabalho de ATAM (diagnóstico) e Design TO-BE (solução) foi focado em criar táticas de arquitetura para mitigar ativamente os riscos R1–R8. Nas Sprints 3 e 4, essas táticas começam a ser validadas na prática por meio da PoC, dos testes automatizados (incluindo testes não funcionais) e da simulação do sistema novo.
 
-* **Mitigação (R1, R3, R7 - Integridade):**
-    * A solução TO-BE (Artefato S2) desenhou uma arquitetura de "Fonte Única da Verdade" (SSoT).
-    * Na S3, as tarefas `POC-02` (Codificar Mecanismo de Integridade) e `TEST-02` (TDD para Integridade) irão implementar e validar as táticas de validação automática, mitigando o risco de dados inconsistentes.
+### Mitigações implementadas nas Sprints 2 e 3
 
-* **Mitigação (R2, R4 - Segurança):**
-    * A solução TO-BE (Artefato S2) especificou uma tática de "Gestão Centralizada de Acesso" (RBAC) usando o Microsoft Entra ID.
-    * Na S3, as tarefas `POC-03` (Codificar Mecanismo de Segurança) e `TEST-03` (TDD para Segurança) implementarão e validarão essa tática, garantindo que as permissões sejam corretas e automáticas.
+* **Mitigação (R1, R3, R7 – Integridade e Taxonomia):**
+  * S2: A solução TO-BE desenhou uma arquitetura de "Fonte Única da Verdade" (SSoT), com validações na entrada de dados e reconciliação entre fontes.
+  * S3: As tarefas `POC-02` (Codificar Mecanismo de Integridade) e `TEST-02` (TDD para Integridade) implementaram e validaram as táticas de validação automática e reconciliação. As tasks `SIM3-04` e `SIM3-05` começaram a incorporar esses mecanismos na simulação (cenários limite de desempenho e integridade).
 
-* **Mitigação (R8 - Continuidade):**
-    * A solução TO-BE (Artefato S2) especificou táticas de "Backup/Restore" (ex: versionamento em Blob Storage).
-    * Na S3, as tarefas `POC-04` (Codificar Mecanismo de Continuidade), `TEST-04` (TDD para Continuidade) e `SIM3-02` (Simulação de Exceção) irão implementar e validar a resiliência do sistema.
+* **Mitigação (R2, R4 – Segurança e IA):**
+  * S2: A solução TO-BE especificou a tática de “Gestão Centralizada de Acesso” (RBAC) usando Microsoft Entra ID como fornecedor de identidade.
+  * S3: As tarefas `POC-03` (Codificar Mecanismo de Segurança) e `TEST-03` (TDD para Segurança) implementaram a lógica de RBAC e os testes de permissão. A task `GAP-09` pesquisou e prototipou táticas de mocking para simular serviços de identidade nos testes.
 
-* **Mitigação (R5, R6 - Desempenho e Observabilidade):**
-    * A solução TO-BE (Artefato S2) especificou táticas de "Autoscaling" e "Logging Centralizado".
-    * Na S3, as tarefas `POC-05` (Codificar Observabilidade), `TEST-05` (TDD para Observabilidade) e `SIM3-04` (Simulação de Cenário Limite) validarão se o sistema performa bem sob estresse (R5) e se conseguimos monitorá-lo (R6).
+* **Mitigação (R8 – Continuidade):**
+  * S2: A solução TO-BE definiu táticas de “Backup/Restore” (e.g., versionamento em Blob Storage) para garantir continuidade e recuperação.
+  * S3: As tarefas `POC-04` (Mecanismo de Continuidade), `TEST-04` (TDD para Continuidade) e `SIM3-02`/`SIM3-03` (Cenários de Exceção) implementaram a lógica de backup/versionamento e simularam falhas de serviços, verificando o comportamento do sistema em situações de exceção.
+
+* **Mitigação (R5, R6 – Desempenho e Observabilidade):**
+  * S2: A solução TO-BE incluiu táticas de “Autoscaling” e “Logging Centralizado”, prevendo o uso de componentes serverless e de um pipeline de logs estruturados.
+  * S3: As tarefas `POC-05` (Observabilidade), `TEST-05` (TDD para Observabilidade) e `SIM3-04`/`SIM3-05` (Cenários Limite) implementaram logging estruturado e iniciaram a simulação de cenários de stress, avaliando degradação de desempenho e cobrindo risco de “degradação silenciosa”.
+
+### Plano de aprofundamento das mitigações na Sprint 4
+
+Na Sprint 4, o foco passa a ser consolidar e medir o efeito dessas mitigações com base em evidências empíricas:
+
+* **R1, R3, R7 – Integridade e Taxonomia:**
+  * Tasks `S4-POC-01` e `S4-TEST-02` refinam o mecanismo de integridade com cenários adicionais (dados limítrofes, casos de erro) e ampliam a suíte de testes.
+  * Tasks `S4-TEST-06` e `S4-TEST-07` consolidam o mapa de testes e documentam resultados/limites do sistema, permitindo quantificar a redução de inconsistências.
+
+* **R2, R4 – Segurança e IA:**
+  * Task `S4-POC-02` ajusta o mecanismo de segurança/RBAC a partir dos cenários de teste e simulação.
+  * Task `S4-TEST-03` amplia os testes de segurança, cobrindo diferentes perfis de acesso. A avaliação consolidada desses testes alimenta a reavaliação de risco em `S4-TEST-07` e `S4-GEST-01`.
+
+* **R5, R6 – Desempenho e Observabilidade:**
+  * Tasks `S4-POC-04` e `S4-TEST-01` focam no desempenho em cenários de carga/stress, coletando métricas de tempo de resposta e throughput.
+  * Tasks `S4-TEST-05` e `S4-SIM-01`/`S4-SIM-02` garantem que as ações críticas sejam logadas e que o modelo de simulação seja recalibrado com métricas reais de desempenho e falha.
+
+* **R8 – Continuidade:**
+  * Task `S4-POC-03` refina o mecanismo de backup/versionamento com base nos cenários de exceção testados na S3.
+  * Tasks `S4-TEST-04` (testes de continuidade) e `S4-SIM-02` (simulações de exceção/limite) validam se o sistema responde adequadamente a falhas de serviços internos, reduzindo o risco residual de continuidade.
+
+Ao final da Sprint 4, a tarefa `S4-GEST-01` consolida a reavaliação dos riscos R1–R8, classificando o risco residual de cada um com base na combinação de PoC implementada, testes automatizados (funcionais e não funcionais) e resultados de simulação do sistema novo.
 
 # 4. Análise Post Mortem
 _conteúdo_
