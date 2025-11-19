@@ -1,0 +1,103 @@
+from __future__ import annotations
+
+import argparse
+import os
+from typing import Any
+
+from testes_validacao.common.purview_logger import FileAuditSink, PurviewAuditLogger
+from testes_validacao.common.sharepoint_gateway import SharePointListGateway
+from testes_validacao.cenario3.audit_repository import AuditListRepository
+from testes_validacao.cenario3.models import SharePointChange
+from testes_validacao.cenario3.notification_service import NotificationService
+from testes_validacao.cenario3.power_automate_flow import RiskChangeFlow
+
+
+class RiskChangeMonitor:
+    """Monitora alterações no portfólio e executa o fluxo de auditoria."""
+
+    def __init__(
+        self,
+        portfolio_gateway: SharePointListGateway,
+        flow: RiskChangeFlow,
+    ) -> None:
+        self.portfolio_gateway = portfolio_gateway
+        self.flow = flow
+
+    def run_once(self, delta_token: str | None = None) -> dict[str, Any]:
+        response = self.portfolio_gateway.delta(delta_token)
+        processed: list[dict[str, Any]] = []
+        for item in response.get("value", []):
+            if "@removed" in item:
+                continue
+            previous_fields = self._get_previous_fields(item["id"])
+            change = SharePointChange.from_graph_payload(item, previous_fields)
+            result = self.flow.handle(change)
+            if result:
+                processed.append(
+                    {
+                        "referenceId": result.reference_id,
+                        "projectId": result.project_id,
+                        "newRisk": result.current_value,
+                        "auditItemId": result.audit_item_id,
+                        "purviewEventId": result.purview_event_id,
+                    }
+                )
+        return {
+            "processed": processed,
+            "deltaLink": response.get("@odata.deltaLink"),
+        }
+
+    def _get_previous_fields(self, item_id: str) -> dict:
+        versions = self.portfolio_gateway.item_versions(item_id, top=2)
+        if len(versions) < 2:
+            return {}
+        # A primeira versão no retorno é a atual, a segunda é a anterior.
+        return versions[1].get("fields", {})
+
+
+def build_monitor_from_env() -> RiskChangeMonitor:
+    token = os.getenv("GRAPH_ACCESS_TOKEN")
+    site_id = os.getenv("SHAREPOINT_SITE_ID")
+    portfolio_list_id = os.getenv("SHAREPOINT_PORTFOLIO_LIST_ID")
+    audit_list_id = os.getenv("SHAREPOINT_AUDIT_LIST_ID")
+    sender_user_id = os.getenv("NOTIFICATION_SENDER_USER_ID")
+    if not all([token, site_id, portfolio_list_id, audit_list_id, sender_user_id]):
+        missing = [
+            name
+            for name, value in [
+                ("GRAPH_ACCESS_TOKEN", token),
+                ("SHAREPOINT_SITE_ID", site_id),
+                ("SHAREPOINT_PORTFOLIO_LIST_ID", portfolio_list_id),
+                ("SHAREPOINT_AUDIT_LIST_ID", audit_list_id),
+                ("NOTIFICATION_SENDER_USER_ID", sender_user_id),
+            ]
+            if not value
+        ]
+        raise RuntimeError(f"Variáveis obrigatórias faltando: {missing}")
+    portfolio_gateway = SharePointListGateway(site_id, portfolio_list_id, token)
+    audit_gateway = SharePointListGateway(site_id, audit_list_id, token)
+    audit_repository = AuditListRepository(audit_gateway)
+    audit_log_path = os.getenv("PURVIEW_LOG_PATH", "./logs/purview-risk-flow.log")
+    purview_logger = PurviewAuditLogger(FileAuditSink(audit_log_path))
+    notification_service = NotificationService(token, sender_user_id)
+    flow = RiskChangeFlow(audit_repository, purview_logger, notification_service)
+    return RiskChangeMonitor(portfolio_gateway, flow)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(
+        description="Monitora o portfólio do SharePoint e valida a rastreabilidade do cenário 3.",
+    )
+    parser.add_argument(
+        "--delta-token",
+        dest="delta_token",
+        help="Token de continuação do endpoint delta.",
+    )
+    args = parser.parse_args()
+    monitor = build_monitor_from_env()
+    report = monitor.run_once(delta_token=args.delta_token)
+    print(report)
+
+
+if __name__ == "__main__":  # pragma: no cover
+    main()
