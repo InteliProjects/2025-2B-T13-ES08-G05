@@ -2,9 +2,9 @@ from __future__ import annotations
 
 from typing import Iterable
 
-from .models import ProjectStatusRecord
-from ..common.purview_logger import PurviewAuditLogger
-from .sharepoint_gateway import SharePointStatusRepository
+from testes_validacao.cenario2.models import ProjectStatusRecord
+from testes_validacao.common.purview_logger import PurviewAuditLogger
+from testes_validacao.cenario2.sharepoint_gateway import SharePointStatusRepository
 
 
 class SharePointIntegrityMonitor:

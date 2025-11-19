@@ -4,12 +4,12 @@ import argparse
 import os
 from pathlib import Path
 
-from .excel_ingestor import ExcelStatusIngestor
-from .indicator_comparator import PowerBIIndicatorComparator
-from .integrity_monitor import SharePointIntegrityMonitor
-from ..common.purview_logger import FileAuditSink, PurviewAuditLogger
-from .sharepoint_gateway import SharePointListGateway, SharePointStatusRepository
-from .validation import StatusDatasetValidator, ensure_valid
+from testes_validacao.cenario2.excel_ingestor import ExcelStatusIngestor
+from testes_validacao.cenario2.indicator_comparator import PowerBIIndicatorComparator
+from testes_validacao.cenario2.integrity_monitor import SharePointIntegrityMonitor
+from testes_validacao.common.purview_logger import FileAuditSink, PurviewAuditLogger
+from testes_validacao.cenario2.sharepoint_gateway import SharePointListGateway, SharePointStatusRepository
+from testes_validacao.cenario2.validation import StatusDatasetValidator, ensure_valid
 
 
 class StatusSyncPipeline:

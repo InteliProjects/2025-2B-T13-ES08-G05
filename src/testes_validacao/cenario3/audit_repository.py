@@ -1,8 +1,8 @@
 from __future__ import annotations
 
-from ..common.exceptions import AuditLogError
-from ..common.sharepoint_gateway import SharePointListGateway
-from .models import AuditLogEntry
+from testes_validacao.common.exceptions import AuditLogError
+from testes_validacao.common.sharepoint_gateway import SharePointListGateway
+from testes_validacao.cenario3.models import AuditLogEntry
 
 
 class AuditListRepository:
