@@ -3,8 +3,8 @@ from __future__ import annotations
 from dataclasses import replace
 from typing import Iterable
 
-from ..common.sharepoint_gateway import SharePointListGateway
-from .models import ProjectStatusRecord
+from testes_validacao.common.sharepoint_gateway import SharePointListGateway
+from testes_validacao.cenario2.models import ProjectStatusRecord
 
 
 class SharePointStatusRepository:

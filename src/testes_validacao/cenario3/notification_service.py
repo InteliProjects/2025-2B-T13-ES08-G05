@@ -4,7 +4,7 @@ from typing import Iterable, Optional
 
 import requests
 
-from ..common.exceptions import NotificationDeliveryError
+from testes_validacao.common.exceptions import NotificationDeliveryError
 
 
 class NotificationService:

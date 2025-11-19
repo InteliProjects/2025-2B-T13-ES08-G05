@@ -4,12 +4,12 @@ import argparse
 import os
 from typing import Any
 
-from ..common.purview_logger import FileAuditSink, PurviewAuditLogger
-from ..common.sharepoint_gateway import SharePointListGateway
-from .audit_repository import AuditListRepository
-from .models import SharePointChange
-from .notification_service import NotificationService
-from .power_automate_flow import RiskChangeFlow
+from testes_validacao.common.purview_logger import FileAuditSink, PurviewAuditLogger
+from testes_validacao.common.sharepoint_gateway import SharePointListGateway
+from testes_validacao.cenario3.audit_repository import AuditListRepository
+from testes_validacao.cenario3.models import SharePointChange
+from testes_validacao.cenario3.notification_service import NotificationService
+from testes_validacao.cenario3.power_automate_flow import RiskChangeFlow
 
 
 class RiskChangeMonitor:

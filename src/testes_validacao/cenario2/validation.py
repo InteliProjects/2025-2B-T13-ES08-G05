@@ -4,8 +4,8 @@ from dataclasses import dataclass
 from enum import Enum
 from typing import Iterable
 
-from ..common.exceptions import ValidationError
-from .models import ProjectStatusRecord
+from testes_validacao.common.exceptions import ValidationError
+from testes_validacao.cenario2.models import ProjectStatusRecord
 
 
 class Severity(str, Enum):

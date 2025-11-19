@@ -3,8 +3,8 @@ from __future__ import annotations
 from collections import Counter
 from typing import Iterable
 
-from ..common.exceptions import IndicatorDriftError
-from .models import ProjectStatusRecord
+from testes_validacao.common.exceptions import IndicatorDriftError
+from testes_validacao.cenario2.models import ProjectStatusRecord
 
 
 class PowerBIIndicatorComparator:

@@ -59,6 +59,39 @@ class SharePointChange:
         return (before, after)
 
     @property
+    def field_transition(self) -> tuple[str, str, str] | None:
+        """
+        Detecta transição em qualquer campo crítico.
+
+        Returns:
+            Tupla (field_name, before_value, after_value) ou None se não houver mudança
+        """
+        # Campos críticos a monitorar
+        critical_fields = ['RiskLevel', 'status', 'budget', 'deadline', 'Status', 'Budget', 'Deadline']
+
+        for field in critical_fields:
+            before = _normalize(self.before.get(field))
+            after = _normalize(self.after.get(field))
+
+            # Se encontrou mudança neste campo
+            if before or after:
+                # Normaliza para lowercase para comparação
+                before_lower = before.lower() if before else ""
+                after_lower = after.lower() if after else ""
+
+                # Se são diferentes, há transição
+                if before_lower != after_lower:
+                    return (field, before_lower, after_lower)
+
+        return None
+
+    @property
+    def changed_field_name(self) -> str | None:
+        """Retorna o nome do campo que foi alterado"""
+        transition = self.field_transition
+        return transition[0] if transition else None
+
+    @property
     def manager_email(self) -> str:
         return _normalize(self.after.get("ManagerEmail") or self.changed_by_email)
 
@@ -79,11 +112,19 @@ class AuditLogEntry:
 
     @classmethod
     def from_change(cls, change: SharePointChange) -> "AuditLogEntry":
-        before, after = change.risk_transition or ("", "")
+        # Usa field_transition genérico que funciona para qualquer campo
+        transition = change.field_transition
+        if transition:
+            field_name, before, after = transition
+        else:
+            # Fallback para risk_transition se não houver field_transition
+            field_name = "RiskLevel"
+            before, after = change.risk_transition or ("", "")
+
         return cls(
             reference_id=change.item_id,
             project_id=change.project_id,
-            field_name="RiskLevel",
+            field_name=field_name,
             previous_value=before or "não informado",
             current_value=after or "não informado",
             changed_by=change.changed_by,
