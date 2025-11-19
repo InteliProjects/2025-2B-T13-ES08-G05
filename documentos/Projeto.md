@@ -2899,6 +2899,92 @@ A suite de testes automatizados validou com sucesso a implementação dos três 
 
 Todos os 39 testes foram aprovados (100% de taxa de sucesso), confirmando que o sistema TO-BE atende aos critérios de aceitação e SLOs definidos, representando uma melhoria significativa em relação ao sistema AS-IS.
 
+## 11.8 Avaliação dos Resultados e Limites do Sistema
+
+&emsp;A execução da suíte de 39 testes automatizados mostrou que o sistema TO-BE atende integralmente aos três RNFs priorizados (Segurança de Acesso, Integridade de Dados e Transparência/Auditabilidade). Todos os cenários obtiveram 100% de sucesso e 100% de conformidade com os SLOs definidos, sem registro de falhas ou erros.
+
+&emsp;Do ponto de vista de Segurança de Acesso, os testes do Cenário 1 comprovaram a eliminação do Broken Access Control observado no sistema AS-IS. Todas as tentativas de escalação indevida de privilégios e acessos fora do papel foram bloqueadas automaticamente, com geração de log em até 60 segundos e notificação para a governança. Na prática, isso significa que o novo mecanismo RBAC + ABAC conseguiu reduzir a quantidade de acessos não autorizados de um patamar estimado de 50 incidentes/mês para zero, alinhando‐se ao SLO de acessos indevidos igual a 0.
+
+&emsp;Em Integridade de Dados, o pipeline automatizado do Cenário 2 elevou a integridade dos dados de portfólio de 67,58% para 99,79%, ao mesmo tempo em que reduziu a taxa de incidentes de 32,42% para 0,21% e aumentou o tempo médio até incidente de 2,08 para 99,72 passos. Isso indica que erros de transcrição, duplicidades e divergências entre Excel, SharePoint e Power BI deixaram de ser eventos recorrentes e passaram a ser exceções pontuais, detectadas automaticamente por validações de schema, deduplicação, checksums e comparação de indicadores.
+
+&emsp;Quanto à Transparência e Auditabilidade, o Cenário 3 validou que 100% das alterações críticas são monitoradas, registradas no Purview e persistidas em lista auxiliar, com notificação ao gestor responsável em todos os casos. A combinação de Delta API, fluxo automatizado equivalente ao Power Automate e Unified Audit Log garantiu rastreabilidade completa em até 60 segundos, eliminando a lacuna de trilhas de auditoria fragmentadas no sistema atual.
+
+&emsp;Apesar dos resultados positivos, alguns limites do sistema foram identificados a partir da própria estratégia de testes:
+- **Escopo de RNFs:** a suíte foca em três RNFs prioritários. Aspectos como desempenho sob alta carga, disponibilidade do serviço, usabilidade das interfaces e resiliência a falhas de infraestrutura ainda não foram cobertos por testes automatizados específicos.
+
+- **Ambiente controlado e mocks:** grande parte dos testes utiliza mocks de Entra ID, SharePoint, Purview, Power BI e Graph. Isso garante reprodutibilidade, mas não captura integralmente latências reais de rede, variações de capacidade ou incidentes nos serviços da Microsoft 365.
+
+- **Massa de dados e volume:** os cenários foram validados com uma massa de testes representativa, porém finita. Crescimentos significativos no número de projetos, listas e eventos de auditoria podem demandar novos testes de carga, stress e soak tests para verificar a manutenção dos SLOs.
+
+- **Cobertura de casos extremos:** os testes contemplam o “dia a dia” do PMO, mas nem todos os casos extremos foram exercitados (por exemplo, múltiplas alterações simultâneas em centenas de projetos, falhas intermitentes na API do Graph ou erros de configuração de políticas de retenção).
+
+&emsp;Como resultado, pode-se concluir que, no contexto e volume simulados, o sistema TO-BE atende plenamente aos RNFs priorizados e está apto para produção, desde que seja complementado por monitoração contínua e por uma próxima onda de testes voltada a desempenho, disponibilidade e crescimento de escala.
+
+## 11.9 Avaliação dos Riscos Resultantes
+
+&emsp;A partir dos resultados dos testes automatizados e da comparação AS-IS vs TO-BE, é possível reavaliar os riscos mapeados no diagnóstico ATAM, especialmente aqueles relacionados a permissões incorretas, inconsistências de dados e falhas de auditoria.
+
+### Risco 1 – Acesso indevido a informações sensíveis (Broken Access Control)
+&emsp;No sistema AS-IS, a possibilidade de usuários escalarem seus próprios privilégios ou acessarem relatórios fora do seu papel representava um risco alto, tanto em probabilidade quanto em impacto. Os testes do Cenário 1 demonstraram que:
+
+- escalações de privilégios são bloqueadas em 100% dos casos;
+
+- acessos indevidos a relatórios críticos são negados automaticamente;
+
+- todas as tentativas ficam registradas em log e disparam notificação à governança.
+
+&emsp;Com isso, a probabilidade de ocorrência desse risco cai para um patamar residual, sendo condicionada principalmente a erros de configuração de papéis/grupos ou a contas de administrador comprometidas. O impacto potencial permanece alto (por se tratar de informação sensível), mas a combinação de bloqueio preventivo + rastreabilidade reduz significativamente o risco global, que passa a ser classificado como baixo a moderado, dependente de boas práticas operacionais (gestão de identidades, MFA, rotatividade de credenciais).
+
+### Risco 2 – Inconsistência de dados entre origem e relatórios de portfólio
+&emsp;Anteriormente, a transcrição manual de dados entre Excel, SharePoint e Power BI gerava divergências frequentes de KPIs, afetando a confiança da diretoria nos indicadores do PMO. A suíte do Cenário 2 mostra que:
+
+- registros com campos obrigatórios vazios ou formatos inválidos são rejeitados em 100% dos casos;
+
+- duplicidades são bloqueadas integralmente pela chave composta (project_id + mês);
+
+- drift de indicadores acima de 0,5% dispara alerta e marca o item como inconsistente;
+
+- alterações manuais são detectadas via checksum e registradas no Purview.
+
+&emsp;Na prática, o risco de relatórios divergentes cai de um cenário de inconsistência recorrente para eventos raros, rapidamente identificados e auditáveis. Resta um risco residual associado a fontes externas não controladas (por exemplo, planilhas de terceiros fora do processo padrão) e à eventual desativação/relaxamento de validações. Esse risco residual é considerado baixo, desde que o pipeline continue sendo o caminho oficial de alimentação dos dados.
+
+### Risco 3 – Falha de rastreabilidade e auditoria de alterações críticas
+&emsp;No AS-IS, a rastreabilidade de mudanças de risco, status, orçamento e prazo dependia de controles manuais ou logs dispersos, dificultando investigações e auditorias. Com o Cenário 3:
+
+- 100% dos eventos críticos monitorados geram registro no Purview e em lista auxiliar;
+
+- logs são imutáveis por política de retenção e ficam disponíveis em até 60 segundos;
+
+- o gestor responsável é notificado em todos os casos, permitindo reação rápida.
+
+&emsp;Assim, o risco de ausência de trilha de auditoria é drasticamente reduzido, pois a perda de logs passa a depender de falhas de configuração de Purview, mudança de políticas de retenção ou indisponibilidade prolongada dos serviços Microsoft 365. Considerando as proteções atuais, o risco residual é classificado como baixo, mas recomenda-se revisões periódicas de políticas de retenção e testes de restauração de logs.
+
+### Riscos não totalmente cobertos pelos testes atuais
+
+&emsp;Embora os principais riscos associados a Segurança, Integridade e Auditabilidade tenham sido mitigados, permanecem alguns riscos parcialmente endereçados ou fora do escopo desta rodada de testes:
+
+- Desempenho e escalabilidade: ainda não há testes sistemáticos de carga e stress para validar o comportamento do pipeline e dos fluxos de auditoria com centenas de projetos e altos volumes de eventos.
+
+- Dependência de serviços externos: indisponibilidades em Entra ID, SharePoint, Purview, Power BI ou Graph podem impactar a operação do PMO. Esse risco é mitigado pela própria infraestrutura da Microsoft, mas não foi exercitado via testes de resiliência (por exemplo, simulação de falhas de API).
+
+- Erros operacionais e de configuração: mudanças manuais em políticas de acesso, regras de validação ou retention policies não são impedidas pelo código e podem reabrir brechas de segurança ou rastreabilidade se não forem governadas por processos de mudança (Change Management).
+
+- Riscos de camadas não testadas: integrações futuras com mecanismos de IA/RAG, canais de entrada adicionais de dados e novos relatórios ainda não possuem cobertura de testes não funcionais e devem ser incluídos em ciclos posteriores.
+
+### Estratégias de mitigação contínua
+
+&emsp;Com base nessa reavaliação, recomenda-se:
+
+- manter monitoramento contínuo de SLOs em produção (taxa de bloqueio, inconsistências, latência de auditoria);
+
+- implementar testes de carga e de resiliência para validar limites de volume e resposta a falhas de serviços externos;
+
+- formalizar processos de governança de configuração (mudança de papéis, políticas de retenção, regras de validação);
+
+- revisar periodicamente a matriz de riscos ATAM, incorporando novos riscos decorrentes de evoluções do sistema (por exemplo, uso de IA, novos dashboards, novas fontes de dados).
+
+&emsp;Em síntese, os testes automatizados não apenas comprovaram o atendimento aos RNFs, como também reduziram substancialmente o perfil de risco do PMO do Metrô-SP. Os riscos residuais identificados são tratáveis por meio de monitoramento operacional, governança de configuração e uma próxima fase de testes focada em desempenho e resiliência.
+
 ---
 
 # 12. Medição e Avaliação do Sistema Novo
