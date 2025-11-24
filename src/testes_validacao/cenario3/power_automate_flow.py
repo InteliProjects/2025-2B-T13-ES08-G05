@@ -3,6 +3,7 @@ from __future__ import annotations
 from dataclasses import replace
 
 from ..common.purview_logger import PurviewAuditLogger
+from ..common.exceptions import NotificationDeliveryError
 from .audit_repository import AuditListRepository
 from .models import AuditLogEntry, SharePointChange
 from .notification_service import NotificationService
@@ -42,14 +43,26 @@ class RiskChangeFlow:
             f"<li>Valor anterior: {entry.previous_value}</li>"
             f"<li>Valor atual: {entry.current_value}</li></ul>"
         )
-        self.notification_service.notify(
-            recipients=[change.manager_email],
-            subject=subject,
-            body=body,
-        )
+        notification_status = "delivered"
+        try:
+            self.notification_service.notify(
+                recipients=[change.manager_email],
+                subject=subject,
+                body=body,
+            )
+        except NotificationDeliveryError as exc:
+            notification_status = "failed"
+            self.purview_logger.log_event(
+                reference_id=entry.reference_id,
+                source="cenario3-risk-flow",
+                reason=str(exc),
+                payload={"projectId": entry.project_id},
+                event_type="notification_failure",
+                severity="error",
+            )
         return replace(
             entry,
-            notification_status="delivered",
+            notification_status=notification_status,
             purview_event_id=purview_event_id,
             audit_item_id=audit_item_id,
         )

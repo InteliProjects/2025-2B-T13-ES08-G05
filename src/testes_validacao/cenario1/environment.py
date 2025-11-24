@@ -44,6 +44,9 @@ def build_environment() -> MockSecurityEnvironment:
     directory.assign_role("carlos.gov", "AdminGovernanca")
     directory.assign_attribute("carlos.gov", "clearance", "diretoria")
 
+    directory.assign_role("marina.gov", "AdminGovernanca")
+    directory.assign_attribute("marina.gov", "clearance", "operacional")
+
     return MockSecurityEnvironment(
         directory=directory,
         sharepoint=sharepoint,

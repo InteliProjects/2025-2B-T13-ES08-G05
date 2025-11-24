@@ -2488,7 +2488,54 @@ _(Apresente a revisão do modelo de simulação e a comparação entre os result
 ---
 
 # 10. Ajustes na Implementação
-_(Liste os ajustes realizados após os testes, indicando melhorias, critérios de aceitação e evidências no repositório.)_
+
+
+Após os testes não funcionais dos três cenários priorizados (segurança, integridade de dados e rastreabilidade), consolidamos os ajustes diretamente nos mecanismos e nos testes automatizados. O objetivo foi fechar lacunas de controle (ABAC), fortalecer validações e garantir trilha de auditoria e notificações resilientes.
+
+Os ajustes foram priorizados pelo impacto nos RNFs: primeiro segurança de acesso (bloqueio e trilha), em seguida integridade dos dados de portfólio (qualidade e detecção de drift) e, por fim, rastreabilidade de mudanças com reexecução confiável via delta token e notificações com retentativa.
+
+## 10.1 Identificação dos ajustes (pós-testes RNF)
+
+Consolida os gaps encontrados nos testes RNF e detalha como cada um foi endereçado em código, incluindo quais componentes foram tocados e qual critério de aceitação orientou a correção. Este item descreve o vínculo direto entre o achado de teste (ex.: falta de trilha de autorização) e a mudança concreta (ex.: log de allow/deny com roles e clearance no Purview). A leitura deve servir como um mapa de “problema → ajuste → evidência”, permitindo entender rapidamente por que um trecho foi alterado e o que comprova sua eficácia. Cada ajuste está associado ao RNF correspondente (segurança, confiabilidade ou rastreabilidade) para manter o alinhamento com os objetivos de arquitetura.
+
+- Segurança e acesso (Cenário 1): ABAC incompleto em `modify_role` e ausência de trilha para autorizações. Ajuste: exigir clearance mínimo, registrar bloqueios e autorizações com papéis e atributos, e notificar nos bloqueios. Critério: bloqueios/autorizações gravados no Purview (mock) e notificações enviadas em negações.
+- Confiabilidade/Integridade (Cenário 2): validações de entrada insuficientes e tolerância única para drift de indicadores. Ajuste: validações de e-mail e mês de referência, risco “crítico”, tolerância por KPI, e marcação estruturada de inconsistências com código e log de remediação. Critério: dados inválidos rejeitados, drift por KPI interrompe pipeline e inconsistências gravadas com código.
+- Rastreabilidade/Notificação (Cenário 3): delta token não persistido, risco de duplicidade e notificações sem retentativa. Ajuste: persistir delta token, cache para idempotência, filtro de mudanças de risco, e retentativa exponencial de e-mail. Critério: monitor retoma do último delta, não duplica eventos e notifica com retentativa registrada.
+
+Os critérios de aceitação usados nos testes visam assegurar que cada ajuste seja verificável: bloqueios e autorizações precisam gerar log; inconsistências precisam ser marcadas com código e refletidas nos eventos Purview; notificações devem registrar falha e retentativa antes de concluir.
+
+## 10.2 Mapa de ajustes e status
+Mostra onde o código foi alterado, qual melhoria foi implementada e qual evidência comprova o atendimento (logs ou testes). Para cada ajuste, há um caminho de arquivo e a expectativa de resultado observável, facilitando a rastreabilidade entre requisito, mudança e teste. Use este mapa para localizar rapidamente a implementação e o teste que valida cada critério de aceitação, reduzindo o esforço de auditoria e revisão técnica.
+- Segurança e RBAC/ABAC (concluído): `src/testes_validacao/cenario1/rbac.py`, `environment.py`, `tests.py`. Evidência: logs de allow/deny com roles/clearance e bloqueio por ausência de clearance.
+- Validação e integridade de dados (concluído): `src/testes_validacao/cenario2/validation.py`, `indicator_comparator.py`, `integrity_monitor.py`, `sharepoint_gateway.py`, `status_pipeline.py`. Evidência: validações adicionais, tolerância por KPI, marcação de inconsistência com `InconsistencyCode` e eventos Purview.
+- Rastreabilidade e notificações (concluído): `src/testes_validacao/cenario3/monitor.py`, `power_automate_flow.py`, `models.py`, `notification_service.py`. Evidência: persistência do delta token, cache de eventos processados, log de falha de notificação e retentativa.
+
+## 10.3 Códigos e testes alterados
+Resumo dos arquivos tocados e do comportamento introduzido em cada cenário. Explica, de forma linear, como cada alteração de código reforça o RNF correspondente e como os testes cobrindo esses caminhos garantem que a regressão seja detectada. Este panorama ajuda a entender, por cenário, a cadeia “mecanismo → teste → evidência”, reforçando a cobertura de segurança, integridade e rastreabilidade.
+- Cenário 1 (Segurança): `rbac.py` exige clearance para `modify_role` e registra allow/deny; `tests.py` cobre bloqueio por clearance e log de autorização; `environment.py` inclui usuário de governança sem clearance para teste negativo.
+- Cenário 2 (Integridade): `validation.py` valida e-mail, mês no dia 1 e risco crítico; `indicator_comparator.py` aceita tolerância por KPI; `integrity_monitor.py` marca inconsistente com `reason_code` e loga remediação; `status_pipeline.py` lê `DRIFT_TOLERANCE_*`; `tests.py` criado para validação, drift e marcação de inconsistência.
+- Cenário 3 (Rastreabilidade): `monitor.py` usa `FileDeltaTokenStore` e cache de duplicidade; `power_automate_flow.py` loga falha de notificação; `notification_service.py` implementa retentativa exponencial; `tests.py` criado para delta/idempotência e retentativa de e-mail.
+- Infra de auditoria: `common/purview_logger.py` agora suporta `eventType`/`severity` e log de remediação.
+
+## 10.4 Documentação e parametrização de execução
+Explica como executar os cenários com as novas variáveis e onde os logs são persistidos, para que quem roda os testes saiba configurar envs, interpretar saídas e coletar evidências. Inclui o efeito direto das novas variáveis na lógica (tolerância por KPI e persistência do delta token). A seção também orienta qual arquivo de log observar para cada cenário e como parametrizar reexecuções seguras (cen. 3) ou tuning de qualidade de dados (cen. 2).
+- Novas variáveis: `DRIFT_TOLERANCE_PHYSICAL`, `DRIFT_TOLERANCE_FINANCIAL`, `DRIFT_TOLERANCE_RISK` (cenário 2); `DELTA_TOKEN_PATH` (cenário 3); manutenção das já existentes (`GRAPH_ACCESS_TOKEN`, `SHAREPOINT_*`, `PURVIEW_LOG_PATH`).
+- Execução contínua cen. 3: delta token é salvo em arquivo (padrão `./logs/portfolio-delta.token`); reexecuções usam esse token automaticamente.
+- Logs Purview: eventos de inconsistência/remediação/notification_failure incluem `eventType`, `severity`, `reason` e payload dos campos impactados.
+
+## 10.5 Evidências no repositório
+Indica onde encontrar testes, logs e demais artefatos gerados após os ajustes. Orienta quem for auditar a olhar os caminhos de testes e os arquivos de log para comprovar os critérios de aceitação, inclusive em execuções locais ou CI. Também destaca que a evidência principal para cada cenário está nas suites de teste e nos arquivos de log de auditoria, que devem ser anexados na entrega final.
+- Testes automatizados adicionados: `src/testes_validacao/cenario2/tests.py` e `src/testes_validacao/cenario3/tests.py`; cen. 1 expandido em `src/testes_validacao/cenario1/tests.py`.
+- Artefatos de código: ver arquivos listados em 10.3; logs simulados ficam em `logs/purview-integrity.log` e `logs/purview-risk-flow.log` (quando executados em ambiente com credenciais).
+- Observação: testes não foram executados nesta sessão devido ao sandbox de escrita; rodar `python -m unittest discover src/testes_validacao` em ambiente com permissões para gerar evidências e logs.
+
+Para gerar evidências locais, execute os cenários com variáveis de ambiente preenchidas e capture a saída padrão e os arquivos de log. Esses artefatos devem ser anexados na entrega final para comprovar aderência aos critérios de aceitação listados.
+
+## 10.6 Pendências e riscos residuais
+Aponta próximos passos para consolidar os ajustes em ambiente real e no pipeline de CI, garantindo que o que foi simulado com mocks/arquivos seja validado com Graph/SharePoint e que a coleta de evidências seja automatizada. Estes itens devem ser tratados antes da homologação para evitar desvio entre o comportamento simulado e a operação na infraestrutura Microsoft 365 real.
+- Executar cenários fim a fim com Graph/SharePoint reais para validar tolerâncias e formatos de lista.
+- Ajustar tolerâncias por KPI conforme baseline de produção (os valores atuais são paramétricos via env).
+- Configurar pipeline CI para rodar os novos testes e coletar os logs de auditoria como evidência oficial.
 
 ---
 
@@ -2511,5 +2558,14 @@ _(Analise os ganhos e perdas resultantes das decisões arquiteturais e o impacto
 _(As próximas seções serão adicionadas conforme os artefatos da Sprint 5 forem definidos.)_
 
 # Referências
-_conteúdo_
+
+[1]  QUERO BOLSA. Requisitos funcionais e não funcionais. Disponível em: https://querobolsa.com.br/revista/requisitos-funcionais-e-nao-funcionais. Acesso em: 6 fev. 2025.
+
+[2] ARILO. Modelagem de dados - Tutorial. DevMedia, 2023. Disponível em: https://www.devmedia.com.br/modelagem-de-dados-tutorial/20398. Acesso em: 23 fev. 2025.
+
+[3] Informações Metrô SP. Disponível em: https://www.metro.sp.gov.br/pt_BR/metro/
+
+[4] ISO 25010 – Software Product Quality Models. Disponível em: https://iso25000.com/index.php/en/iso-25000-standards/iso-25010. Acesso em: 11 mar. 2025.
+
+[5] W3C. Diretrizes de Acessibilidade para Conteúdo Web (WCAG) 2.2. Disponível em: https://www.w3c.br/traducoes/wcag/wcag22-pt-BR/. Acesso em: 11 mar. 2025.
 

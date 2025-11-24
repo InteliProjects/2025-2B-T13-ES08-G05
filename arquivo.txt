@@ -1,22 +1,52 @@
-agora desenvolva o mesmo para a secao do cenario 3:
+preciso preencher a secao # 10. Ajustes na Implementação
+_(Liste os ajustes realizados após os testes, indicando melhorias, critérios de aceitação e evidências no repositório.)_ do projeto.md com base nos descrito abaixo:
 
-### Cenário 3 – Transparência e Auditabilidade (RNF: Rastreabilidade)
 
-**Objetivo:**
-Verificar se todas as modificações em registros do portfólio (SharePoint Lists) são rastreadas automaticamente e acessíveis para auditoria.
 
-**Procedimento de Teste:**
 
-1. Um gestor de projeto atualiza o campo “Risco do Projeto” de Baixo para Crítico.
-2. O Power Automate é acionado automaticamente pela condição “quando um item for modificado”.
-3. O fluxo registra o log da alteração no Microsoft Purview e insere uma cópia da modificação em uma lista auxiliar de auditoria.
-4. Posteriormente, acesse o painel de logs do Purview e verifique se a modificação aparece com os metadados corretos.
+Aprimorar o que foi codificado e implementar os demais requisitos priorizados.
 
-**Resultado Esperado:**
 
-* Cada modificação deve gerar um log automático contendo: usuário, data/hora, campo alterado e valor anterior/atual.
-* O Power Automate deve notificar o responsável pelo projeto sobre a atualização.
-* O log deve ser visível no painel do Purview dentro de 1 minuto após a alteração.
+Identificação dos ajustes a serem realizados para completar a implementação - o que faltou e o que pode ser melhorado.
 
-**Critério de Aceitação:**
-100% das alterações realizadas devem estar registradas e rastreáveis em até 60 segundos.
+
+1) Identificação de ajustes a serem implementados, com base nos resultados obtidos dos testes não funcionais
+
+
+Mapa de ajustes a serem feitos com base nas análises dos testes não funcionais
+
+
+2) Códigos dos ajustes - tanto nos mecanismos como nos testes.
+
+
+A. Organização / Atualização da documentação de código
+
+
+B. Código no github
+
+
+ 
+
+
+-- Escala de Atribuição de Nota (para avaliação geral do artefato entregue) --
+
+
+Excelente (Supera) (9,1 - 10): Todos os itens solicitados estão completos, contemplando cada um de forma concisa, bem explicada, correta, clara e coerente. O conteúdo está impecavelmente organizado e apresentado nas seções corretas. O trabalho demonstra insights e um nível de detalhe que superam as expectativas.
+
+
+Ótimo (8,1 - 9,0): Todos os itens solicitados estão completos e bem elaborados, com clareza e coerência. A organização é muito boa e o conteúdo está corretamente alocado. Há poucos pontos de melhoria que não comprometem a qualidade geral do artefato.
+
+
+Bom (7,1 - 8,0): A maior parte da entrega atende aos padrões de qualidade, com os itens solicitados em sua maioria completos e corretos. Existem alguns pontos que poderiam ser mais bem desenvolvidos ou algumas pequenas falhas que não comprometem significativamente a compreensão ou funcionalidade do artefato.
+
+
+Regular (4,1 - 7,0): A entrega contém falhas significativas em alguns itens, explicitando lacunas no conhecimento ou na execução. Embora haja um esforço perceptível, a qualidade geral demanda melhorias substanciais para atingir os padrões esperados.
+
+
+Insuficiente (0,0 - 4,0): Não houve a entrega ou a entrega é incorreta/incompatível com o que foi solicitado. Existem erros conceituais ou práticos graves que demandam uma nova elaboração da atividade. Plágio detectado.
+
+
+a implementacao inicial foi definido em # 8. Implementação dos Mecanismos Arquiteturais
+
+
+como posso processeder para desenvolver codigo e documentar tudo em # 10. Ajustes na Implementação? 

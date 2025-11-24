@@ -59,6 +59,30 @@ class Scenario1SecurityTests(unittest.TestCase):
         )
         self.assertTrue(self.env.entra_engine.enforce(attempt))
 
+    def test_modify_role_requires_clearance(self) -> None:
+        attempt = AccessAttempt(
+            user_id="marina.gov",
+            action="modify_role",
+            resource="ListaPortfólio",
+            desired_role="Diretoria",
+        )
+        allowed = self.env.entra_engine.enforce(attempt)
+        self.assertFalse(allowed)
+        self.assertEqual(self.env.purview.events[-1]["result"], "blocked")
+        self.assertEqual(self.env.purview.events[-1]["reason"], "rbac_abac_denied")
+
+    def test_admin_governanca_logs_allow(self) -> None:
+        attempt = AccessAttempt(
+            user_id="carlos.gov",
+            action="modify_role",
+            resource="ListaPortfólio",
+            desired_role="Diretoria",
+        )
+        allowed = self.env.entra_engine.enforce(attempt)
+        self.assertTrue(allowed)
+        self.assertEqual(self.env.purview.events[-1]["result"], "allowed")
+        self.assertEqual(self.env.purview.events[-1]["reason"], "rbac_abac_allowed")
+
     def test_notification_sent_on_denial(self) -> None:
         attempt = AccessAttempt(
             user_id="ana.pmo",

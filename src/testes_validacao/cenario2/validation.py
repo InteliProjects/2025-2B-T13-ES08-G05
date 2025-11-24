@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from enum import Enum
+import re
 from typing import Iterable
 
 from ..common.exceptions import ValidationError
@@ -90,13 +91,24 @@ class StatusDatasetValidator:
                     record_key=record.identity_key,
                 )
             )
-        if not record.manager_email or "@" not in record.manager_email:
+        email_pattern = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
+        if not record.manager_email or not email_pattern.match(record.manager_email):
             issues.append(
                 ValidationIssue(
                     code="invalid_email",
                     message="E-mail do gestor inválido.",
                     severity=Severity.ERROR,
                     field="manager_email",
+                    record_key=record.identity_key,
+                )
+            )
+        if record.reporting_month.day != 1:
+            issues.append(
+                ValidationIssue(
+                    code="invalid_reporting_month",
+                    message="reporting_month deve usar o primeiro dia do mês (YYYY-MM-01).",
+                    severity=Severity.ERROR,
+                    field="reporting_month",
                     record_key=record.identity_key,
                 )
             )
@@ -115,11 +127,12 @@ class StatusDatasetValidator:
                         record_key=record.identity_key,
                     )
                 )
-        if record.risk_level.lower() not in {"baixo", "médio", "medio", "alto"}:
+        normalized_risk = record.risk_level.lower()
+        if normalized_risk not in {"baixo", "médio", "medio", "alto", "critico", "crítico"}:
             issues.append(
                 ValidationIssue(
                     code="invalid_risk_level",
-                    message="risk_level deve ser baixo, médio ou alto.",
+                    message="risk_level deve ser baixo, médio, alto ou crítico.",
                     severity=Severity.ERROR,
                     field="risk_level",
                     record_key=record.identity_key,

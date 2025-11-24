@@ -76,7 +76,16 @@ def build_pipeline_from_env() -> StatusSyncPipeline:
     repository = SharePointStatusRepository(gateway)
     ingestor = ExcelStatusIngestor(column_mapping=column_mapping)
     validator = StatusDatasetValidator()
-    comparator = PowerBIIndicatorComparator(tolerance=float(os.getenv("DRIFT_TOLERANCE", 0.5)))
+    default_tolerance = float(os.getenv("DRIFT_TOLERANCE", 0.5))
+    tolerance_by_metric = {
+        "avg_physical_progress": float(os.getenv("DRIFT_TOLERANCE_PHYSICAL", default_tolerance)),
+        "avg_financial_progress": float(os.getenv("DRIFT_TOLERANCE_FINANCIAL", default_tolerance)),
+        "risk_distribution": float(os.getenv("DRIFT_TOLERANCE_RISK", default_tolerance)),
+    }
+    comparator = PowerBIIndicatorComparator(
+        tolerance=default_tolerance,
+        tolerance_by_metric=tolerance_by_metric,
+    )
     audit_log_path = os.getenv("PURVIEW_LOG_PATH", "./logs/purview-integrity.log")
     audit_logger = PurviewAuditLogger(FileAuditSink(audit_log_path))
     integrity_monitor = SharePointIntegrityMonitor(repository, audit_logger)

@@ -47,12 +47,13 @@ class SharePointStatusRepository:
     def fetch_all(self) -> list[dict]:
         return self.gateway.list_items()
 
-    def mark_inconsistent(self, item_id: str, reason: str) -> None:
+    def mark_inconsistent(self, item_id: str, reason_code: str, reason_detail: str) -> None:
         self.gateway.update_item(
             item_id,
             {
                 "StatusFlag": "inconsistente",
-                "Notes": reason,
+                "InconsistencyCode": reason_code,
+                "Notes": reason_detail,
             },
         )
 

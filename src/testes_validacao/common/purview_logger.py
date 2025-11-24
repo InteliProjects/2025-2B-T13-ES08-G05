@@ -40,6 +40,26 @@ class PurviewAuditLogger:
     def __init__(self, sink: AuditSink) -> None:
         self.sink = sink
 
+    def log_event(
+        self,
+        reference_id: str,
+        source: str,
+        reason: str,
+        payload: dict | None = None,
+        event_type: str = "audit",
+        severity: str = "info",
+    ) -> None:
+        event = {
+            "referenceId": reference_id,
+            "source": source,
+            "reason": reason,
+            "eventType": event_type,
+            "severity": severity,
+            "payload": payload or {},
+            "timestamp": datetime.now(timezone.utc).isoformat(),
+        }
+        self.sink.emit(event)
+
     def log_inconsistency(
         self,
         reference_id: str,
@@ -47,14 +67,30 @@ class PurviewAuditLogger:
         reason: str,
         payload: dict | None = None,
     ) -> None:
-        event = {
-            "referenceId": reference_id,
-            "source": source,
-            "reason": reason,
-            "payload": payload or {},
-            "timestamp": datetime.now(timezone.utc).isoformat(),
-        }
-        self.sink.emit(event)
+        self.log_event(
+            reference_id=reference_id,
+            source=source,
+            reason=reason,
+            payload=payload,
+            event_type="inconsistency",
+            severity="warning",
+        )
+
+    def log_remediation(
+        self,
+        reference_id: str,
+        source: str,
+        reason: str,
+        payload: dict | None = None,
+    ) -> None:
+        self.log_event(
+            reference_id=reference_id,
+            source=source,
+            reason=reason,
+            payload=payload,
+            event_type="remediation",
+            severity="info",
+        )
 
 
 __all__ = ["AuditSink", "FileAuditSink", "LoggingAuditSink", "PurviewAuditLogger"]

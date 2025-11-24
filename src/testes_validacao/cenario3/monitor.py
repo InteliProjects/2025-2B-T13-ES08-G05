@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 import os
 from typing import Any
+from pathlib import Path
 
 from ..common.purview_logger import FileAuditSink, PurviewAuditLogger
 from ..common.sharepoint_gateway import SharePointListGateway
@@ -12,6 +13,22 @@ from .notification_service import NotificationService
 from .power_automate_flow import RiskChangeFlow
 
 
+class FileDeltaTokenStore:
+    """Persiste o delta token para execuções contínuas."""
+
+    def __init__(self, path: str | Path) -> None:
+        self.path = Path(path)
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+
+    def load(self) -> str | None:
+        if not self.path.exists():
+            return None
+        return self.path.read_text(encoding="utf-8").strip() or None
+
+    def save(self, token: str) -> None:
+        self.path.write_text(token, encoding="utf-8")
+
+
 class RiskChangeMonitor:
     """Monitora alterações no portfólio e executa o fluxo de auditoria."""
 
@@ -19,20 +36,28 @@ class RiskChangeMonitor:
         self,
         portfolio_gateway: SharePointListGateway,
         flow: RiskChangeFlow,
+        delta_store: FileDeltaTokenStore | None = None,
     ) -> None:
         self.portfolio_gateway = portfolio_gateway
         self.flow = flow
+        self.delta_store = delta_store
+        self.processed_keys: set[tuple[str, str]] = set()
 
     def run_once(self, delta_token: str | None = None) -> dict[str, Any]:
-        response = self.portfolio_gateway.delta(delta_token)
+        token = delta_token or (self.delta_store.load() if self.delta_store else None)
+        response = self.portfolio_gateway.delta(token)
         processed: list[dict[str, Any]] = []
         for item in response.get("value", []):
             if "@removed" in item:
                 continue
             previous_fields = self._get_previous_fields(item["id"])
             change = SharePointChange.from_graph_payload(item, previous_fields)
+            cache_key = (item["id"], change.after.get("RiskLevel", ""))
+            if cache_key in self.processed_keys:
+                continue
             result = self.flow.handle(change)
             if result:
+                self.processed_keys.add(cache_key)
                 processed.append(
                     {
                         "referenceId": result.reference_id,
@@ -40,11 +65,15 @@ class RiskChangeMonitor:
                         "newRisk": result.current_value,
                         "auditItemId": result.audit_item_id,
                         "purviewEventId": result.purview_event_id,
+                        "changedBy": result.changed_by,
                     }
                 )
+        delta_link = response.get("@odata.deltaLink")
+        if delta_link and self.delta_store:
+            self.delta_store.save(delta_link)
         return {
             "processed": processed,
-            "deltaLink": response.get("@odata.deltaLink"),
+            "deltaLink": delta_link,
         }
 
     def _get_previous_fields(self, item_id: str) -> dict:
@@ -78,10 +107,12 @@ def build_monitor_from_env() -> RiskChangeMonitor:
     audit_gateway = SharePointListGateway(site_id, audit_list_id, token)
     audit_repository = AuditListRepository(audit_gateway)
     audit_log_path = os.getenv("PURVIEW_LOG_PATH", "./logs/purview-risk-flow.log")
+    delta_token_path = os.getenv("DELTA_TOKEN_PATH", "./logs/portfolio-delta.token")
     purview_logger = PurviewAuditLogger(FileAuditSink(audit_log_path))
     notification_service = NotificationService(token, sender_user_id)
     flow = RiskChangeFlow(audit_repository, purview_logger, notification_service)
-    return RiskChangeMonitor(portfolio_gateway, flow)
+    delta_store = FileDeltaTokenStore(delta_token_path)
+    return RiskChangeMonitor(portfolio_gateway, flow, delta_store)
 
 
 def main() -> None:

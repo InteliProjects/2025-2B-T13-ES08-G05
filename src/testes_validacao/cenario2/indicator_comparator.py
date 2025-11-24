@@ -10,8 +10,9 @@ from .models import ProjectStatusRecord
 class PowerBIIndicatorComparator:
     """Compara indicadores calculados localmente com o observado no SharePoint/Power BI."""
 
-    def __init__(self, tolerance: float = 0.5) -> None:
+    def __init__(self, tolerance: float = 0.5, tolerance_by_metric: dict[str, float] | None = None) -> None:
         self.tolerance = tolerance
+        self.tolerance_by_metric = tolerance_by_metric or {}
 
     def compare(
         self,
@@ -22,11 +23,14 @@ class PowerBIIndicatorComparator:
         target_metrics = self._summarize_sharepoint(sharepoint_snapshot)
         drifts = self._calculate_drift(source_metrics, target_metrics)
         blocking = [
-            metric for metric, drift in drifts.items() if abs(drift) > self.tolerance
+            metric
+            for metric, drift in drifts.items()
+            if abs(drift) > self._tolerance_for(metric)
         ]
         if blocking:
+            tolerances = {metric: self._tolerance_for(metric) for metric in blocking}
             raise IndicatorDriftError(
-                f"Divergência detectada nos indicadores: {blocking}, tolerância {self.tolerance}%."
+                f"Divergência detectada nos indicadores: {blocking}, tolerâncias {tolerances}."
             )
         return drifts
 
@@ -91,8 +95,13 @@ class PowerBIIndicatorComparator:
                 target["risk_distribution"].get(risk, 0)
                 - source["risk_distribution"].get(risk, 0),
                 2,
-            )
+        )
         return drifts
+
+    def _tolerance_for(self, metric: str) -> float:
+        if metric.startswith("risk::"):
+            return self.tolerance_by_metric.get("risk_distribution", self.tolerance)
+        return self.tolerance_by_metric.get(metric, self.tolerance)
 
 
 __all__ = ["PowerBIIndicatorComparator"]
