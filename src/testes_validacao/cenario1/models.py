@@ -12,6 +12,8 @@ class AccessAttempt:
     action: str
     resource: str
     desired_role: str | None = None
+    device_compliant: bool = True
+    location: str | None = None
     tags: Dict[str, str] = field(default_factory=dict)
 
 

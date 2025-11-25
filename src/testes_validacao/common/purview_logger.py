@@ -46,7 +46,7 @@ class PurviewAuditLogger:
         source: str,
         reason: str,
         payload: dict | None = None,
-    ) -> None:
+    ) -> dict:
         event = {
             "referenceId": reference_id,
             "source": source,
@@ -55,6 +55,7 @@ class PurviewAuditLogger:
             "timestamp": datetime.now(timezone.utc).isoformat(),
         }
         self.sink.emit(event)
+        return event
 
 
 __all__ = ["AuditSink", "FileAuditSink", "LoggingAuditSink", "PurviewAuditLogger"]

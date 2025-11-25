@@ -310,6 +310,11 @@ def generate_executive_summary(results, slo_compliance):
 def main():
     """Função principal para executar todos os testes."""
 
+    base_dir = Path(__file__).parent
+    reports_dir = base_dir / "reports"
+    reports_dir.mkdir(parents=True, exist_ok=True)
+    results_json_path = reports_dir / "test_results.json"
+
     print("="*80)
     print("EXECUÇÃO DE TESTES AUTOMATIZADOS")
     print("Sistema: Gestão de Portfólio de Projetos - PMO")
@@ -379,11 +384,17 @@ def main():
         'scenarios': all_results
     }
 
+    # Persiste resultados para consumo posterior (gráficos, evidências)
+    with results_json_path.open('w', encoding='utf-8') as handler:
+        json.dump(final_results, handler, ensure_ascii=False, indent=2)
+
     # Gera gráficos
     print("\n" + "="*80)
     print("GERANDO GRAFICOS")
     print("="*80)
     generate_charts_from_results(final_results)
+
+    print(f"\n[OK] Resultados consolidados em: {results_json_path}")
 
     # Retorna código de saída baseado no status
     if executive_summary['overall_status'] in ['CRITICAL', 'WARNING']:

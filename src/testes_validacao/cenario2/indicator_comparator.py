@@ -10,8 +10,13 @@ from testes_validacao.cenario2.models import ProjectStatusRecord
 class PowerBIIndicatorComparator:
     """Compara indicadores calculados localmente com o observado no SharePoint/Power BI."""
 
-    def __init__(self, tolerance: float = 0.5) -> None:
+    def __init__(self, tolerance: float = 0.5, use_relative: bool = False) -> None:
+        """
+        tolerance: Limite máximo permitido.
+        use_relative: Se True, avalia drift percentual (variação relativa); caso contrário, delta absoluto.
+        """
         self.tolerance = tolerance
+        self.use_relative = use_relative
 
     def compare(
         self,
@@ -20,7 +25,9 @@ class PowerBIIndicatorComparator:
     ) -> dict:
         source_metrics = self._summarize_records(source_records)
         target_metrics = self._summarize_sharepoint(sharepoint_snapshot)
-        drifts = self._calculate_drift(source_metrics, target_metrics)
+        drifts = self._calculate_drift(
+            source_metrics, target_metrics, relative=self.use_relative
+        )
         blocking = [
             metric for metric, drift in drifts.items() if abs(drift) > self.tolerance
         ]
@@ -73,25 +80,58 @@ class PowerBIIndicatorComparator:
         return self._summarize_records(records)
 
     @staticmethod
-    def _calculate_drift(source: dict, target: dict) -> dict[str, float]:
+    def _relative_diff(source: float, target: float) -> float:
+        """Retorna diferença percentual em relação ao valor de origem."""
+        if source == 0:
+            return 0.0 if target == 0 else 100.0
+        return ((target - source) / source) * 100
+
+    @staticmethod
+    def _calculate_drift(source: dict, target: dict, relative: bool = False) -> dict[str, float]:
         drifts: dict[str, float] = {}
-        drifts["total_projects"] = target["total_projects"] - source["total_projects"]
-        drifts["avg_physical_progress"] = round(
-            target["avg_physical_progress"] - source["avg_physical_progress"], 2
-        )
-        drifts["avg_financial_progress"] = round(
-            target["avg_financial_progress"] - source["avg_financial_progress"], 2
-        )
+        if relative:
+            drifts["total_projects"] = PowerBIIndicatorComparator._relative_diff(
+                source["total_projects"], target["total_projects"]
+            )
+            drifts["avg_physical_progress"] = round(
+                PowerBIIndicatorComparator._relative_diff(
+                    source["avg_physical_progress"], target["avg_physical_progress"]
+                ),
+                2,
+            )
+            drifts["avg_financial_progress"] = round(
+                PowerBIIndicatorComparator._relative_diff(
+                    source["avg_financial_progress"], target["avg_financial_progress"]
+                ),
+                2,
+            )
+        else:
+            drifts["total_projects"] = target["total_projects"] - source["total_projects"]
+            drifts["avg_physical_progress"] = round(
+                target["avg_physical_progress"] - source["avg_physical_progress"], 2
+            )
+            drifts["avg_financial_progress"] = round(
+                target["avg_financial_progress"] - source["avg_financial_progress"], 2
+            )
         all_risks = {
             *source["risk_distribution"].keys(),
             *target["risk_distribution"].keys(),
         }
         for risk in all_risks:
-            drifts[f"risk::{risk}"] = round(
-                target["risk_distribution"].get(risk, 0)
-                - source["risk_distribution"].get(risk, 0),
-                2,
-            )
+            if relative:
+                drifts[f"risk::{risk}"] = round(
+                    PowerBIIndicatorComparator._relative_diff(
+                        source["risk_distribution"].get(risk, 0),
+                        target["risk_distribution"].get(risk, 0),
+                    ),
+                    2,
+                )
+            else:
+                drifts[f"risk::{risk}"] = round(
+                    target["risk_distribution"].get(risk, 0)
+                    - source["risk_distribution"].get(risk, 0),
+                    2,
+                )
         return drifts
 
 

@@ -2703,7 +2703,52 @@ Está alinhado aos requisitos funcionais e não funcionais definidos, apto para 
 ---
 
 # 10. Ajustes na Implementação
-_(Liste os ajustes realizados após os testes, indicando melhorias, critérios de aceitação e evidências no repositório.)_
+Esta seção consolida os ajustes feitos após a rodada de testes não funcionais, explicando o que foi corrigido, por que foi necessário e onde está a evidência no repositório.
+
+## 10.1 Mapa de ajustes pós-testes
+| RNF | Achado nos testes | Ajuste realizado | Critério de aceitação | Evidência |
+|-----|-------------------|------------------|----------------------|-----------|
+| Segurança de Acesso | Falta de bloqueio contextual (dispositivo/location) e trilha com horário | Política de Acesso Condicional no avaliador RBAC+ABAC, adicionando `device_compliant`, `location` e timestamp no log | 100% das tentativas fora de compliance bloqueadas e logadas com horário | `src/testes_validacao/cenario1/rbac.py`, `.../models.py`, `.../tests.py` |
+| Integridade de Dados | Drift sem distinção percentual/absoluta e aceitação de datas com timezone | Comparador com modo relativo, pipeline retornando issues/flags/log, parse de data ISO com timezone, teste de drift percentual | Drift > 0,5% rejeitado; datas ISO não geram falso negativo; checksum inclui notas | `src/testes_validacao/cenario2/indicator_comparator.py`, `.../status_pipeline.py`, `.../models.py`, `.../test_funcional_cenario2.py` |
+| Transparência/Auditabilidade | Evento Purview sem IDs cruzados e risco de eventos duplicados | Flow grava `auditItemId` e `purviewEventId` no payload e monitor ignora itens já processados, retornando horário da execução | 100% das mudanças críticas com ID de auditoria e sem duplicidade dentro da execução | `src/testes_validacao/cenario3/power_automate_flow.py`, `.../monitor.py`, `.../test_funcional_cenario3.py` |
+| Evidências consolidadas | Resultados e gráficos não eram persistidos | `run_all_tests.py` salva JSON e gera gráficos sempre que a suíte roda | Artefatos gravados em `reports/` a cada execução | `src/testes_validacao/run_all_tests.py`, `src/testes_validacao/reports/*` |
+
+## 10.2 Ajustes implementados por RNF
+### Segurança de Acesso (RNF 1)
+- O avaliador `EntraAccessEvaluator` agora aplica Acesso Condicional: bloqueia requisições com `device_compliant=False` ou `location` fora da lista permitida e registra o motivo no Purview com timestamp (`rbac.py`).
+- O modelo `AccessAttempt` carrega contexto adicional (dispositivo e localização) para ser usado nos testes e na simulação (`models.py`).
+- Testes novos validam o bloqueio e o log com horário/motivo (`tests.py`: `test_conditional_access_blocks_non_compliant_device`, `test_conditional_access_blocks_unknown_location`).
+
+### Integridade de Dados (RNF 2)
+- Comparador de indicadores (`indicator_comparator.py`) ganhou modo relativo (`use_relative=True`) para medir variação percentual; drifts acima de 0,5% são rejeitados via `IndicatorDriftError`.
+- Pipeline retorna issues detalhadas, lista de itens sinalizados e caminho do log Purview (`status_pipeline.py`), facilitando a coleta de evidências.
+- Parser de datas aceita ISO com timezone (ex.: `2025-01-01T00:00:00Z`) e mantém checksum usando todos os campos relevantes (`models.py`).
+- Testes funcionais cobrem drift percentual e datas com timezone (`test_funcional_cenario2.py`: `test_passo3_drift_percentual_relativo`, `test_reporting_month_iso_timezone_nao_rejeita`).
+
+### Transparência e Auditabilidade (RNF 3)
+- O fluxo de auditoria adiciona `auditItemId` e `purviewEventId` ao payload enviado ao Purview, garantindo rastreabilidade cruzada entre log e lista de auditoria (`power_automate_flow.py`).
+- O monitor de mudanças guarda IDs já processados e devolve carimbo de tempo da execução para evitar reprocessar o mesmo item na mesma rodada (`monitor.py`).
+- Testes validam que o evento do Purview contém os IDs de auditoria (`test_funcional_cenario3.py`: `test_passo3_log_contem_ids_de_auditoria`).
+
+### Evidências automatizadas
+- `run_all_tests.py` agora cria `src/testes_validacao/reports/test_results.json` com resumo executivo, taxa de sucesso, conformidade de SLOs e resultados por cenário. Os gráficos são gravados em `src/testes_validacao/reports/graficos/`.
+
+## 10.3 Como reproduzir e verificar
+- Executar toda a suíte: `python -m src.testes_validacao.run_all_tests`. Saída esperada: JSON em `reports/test_results.json` e gráficos em `reports/graficos/`.
+- Executar apenas um cenário:
+  - Segurança: `python -m src.testes_validacao.cenario1.tests`
+  - Integridade: `python -m src.testes_validacao.cenario2.test_funcional_cenario2`
+  - Auditabilidade: `python -m src.testes_validacao.cenario3.test_funcional_cenario3`
+- Variáveis úteis:
+  - `DRIFT_MODE=relative` e `DRIFT_TOLERANCE=0.5` (modo drift percentual) para o Cenário 2.
+  - `PURVIEW_LOG_PATH` para direcionar os logs do Purview simulados (Cenários 2 e 3).
+  - `GRAPH_ACCESS_TOKEN`, `SHAREPOINT_SITE_ID`, `SHAREPOINT_LIST_ID` e correlatos para testar com Graph real.
+
+## 10.4 Critérios de aceite atendidos
+- Segurança: 100% das tentativas fora de compliance (dispositivo ou localização) são bloqueadas e registradas com horário e motivo.
+- Integridade: drift relativo >0,5% gera falha, datas ISO são aceitas e alterações manuais continuam sendo marcadas como inconsistentes.
+- Auditabilidade: cada mudança crítica gera evento Purview com IDs cruzados e não é duplicada dentro de uma execução do monitor.
+- Evidências: artefatos de teste ficam versionados em `src/testes_validacao/reports/` para consulta e auditoria.
 
 ---
 
