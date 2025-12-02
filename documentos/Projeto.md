@@ -3203,7 +3203,96 @@ Todos os 39 testes foram aprovados (100% de taxa de sucesso), confirmando que o 
 ---
 
 # 12. Medição e Avaliação do Sistema Novo
-_(Descreva como as medições estruturais e comportamentais comprovam o aprimoramento arquitetural obtido.)_
+## 12.1. Modelo de Medição
+
+O modelo de medição foi desenhado para garantir que a fundação de dados do PMO seja robusta o suficiente para suportar não apenas as operações atuais, mas também a futura camada de inteligência artificial e agentes copilotos. A estratégia baseia-se em três indicadores-chave, alinhados diretamente aos Requisitos Não Funcionais (RNFs) priorizados.
+
+### A. Alinhamento com Mecanismos Arquiteturais
+
+A definição destes indicadores é crítica para a evolução do projeto. Para que agentes de IA e interfaces de conversação com dados funcionem corretamente no futuro, o ambiente deve garantir que os dados consumidos sejam íntegros, seguros e auditáveis ("*Data Quality for AI*").
+
+1.  **Taxa de Bloqueio (Alinhado ao RNF01 - Segurança de Acesso):**
+    * **Relação:** Mede a eficácia das barreiras de entrada e das políticas de Acesso Condicional.
+    * **Importância para o Futuro (IA):** Essencial para garantir que um futuro Agente de IA não alucine ou exponha informações sensíveis a usuários não autorizados. A IA deve herdar e respeitar essas taxas de bloqueio rigorosas para ser confiável.
+
+2.  **Inconsistências de Dados (Alinhado ao RNF02 - Integridade dos Dados):**
+    * **Relação:** Monitora a qualidade estrutural e de tipagem dos dados inseridos no *Data Lake* do SharePoint.
+    * **Importância para o Futuro (IA):** Agentes conversacionais dependem de dados estruturados para gerar *insights* precisos. Uma baixa taxa de inconsistência é pré-requisito para evitar que os copilotos gerem respostas erradas baseadas em "dados sujos" (*Garbage In, Garbage Out*).
+
+3.  **Latência de Auditoria (Alinhado ao RNF03 - Transparência/Rastreabilidade):**
+    * **Relação:** Mede o tempo entre uma ação realizada no sistema e sua disponibilidade nos logs de auditoria.
+    * **Importância para o Futuro (IA):** Com a introdução de IA, a rastreabilidade se torna vital para explicar decisões e ações tomadas ou sugeridas pelos algoritmos (*Explainable AI*), garantindo governança sobre o comportamento dos agentes.
+
+### B. Coleta de Dados e Registros das Medidas
+
+A arquitetura *To-Be* incorpora mecanismos nativos e desenvolvidos para coletar essas métricas automaticamente, sem intervenção manual, garantindo um fluxo contínuo de observabilidade.
+
+* **Para RNF01 - Segurança de Acesso (Coleta via Microsoft Entra ID):**
+    A medição será realizada através de **notificações e logs automáticos do MS Entra ID**. O sistema monitorará tentativas de acesso fora dos padrões (ex: localização ou dispositivo não reconhecido) e gerará alertas de risco. Esses registros compõem a base para calcular a eficácia do bloqueio e identificar tentativas de violação de perímetro.
+
+* **Para RNF02 - Integridade dos Dados (Coleta via Automação Python):**
+    Antes que qualquer planilha crítica seja consolidada no SharePoint, ela passará por um **pipeline de validação em Python**. Este *script* automatizado realizará a leitura dos arquivos Excel, verificando tipos de dados, formatação e campos obrigatórios. Somente arquivos que passarem nesta "malha fina" serão integrados, enquanto erros serão logados como "Tentativas de Inconsistência", gerando métricas precisas sobre a qualidade da entrada de dados.
+
+* **Para RNF03 - Rastreabilidade (Coleta via Power Automate, Purview e Graph API):**
+    A coleta de dados de auditoria será orquestrada pelo **Power Automate**, que detectará gatilhos de modificação em arquivos e listas. O fluxo acionará a **Microsoft Graph API** para capturar metadados detalhados do evento (quem, quando, o quê) e persistirá essas informações de forma estruturada. O **Microsoft Purview** atuará em conjunto para classificar e rotular a sensibilidade dos dados acessados, garantindo um monitoramento constante e granular de todas as mudanças no ambiente.
+
+## 12.2. Coleta dos Dados da Estrutura - Medição Estática
+
+Nesta etapa, realizamos a medição estática focada nas características intrínsecas dos serviços SaaS escolhidos (Microsoft 365) que compõem a arquitetura *To-Be*. O objetivo é evidenciar se a infraestrutura suporta os requisitos priorizados, baseando-se em métricas oficiais de desempenho e limitações de serviço, segundo a documentação da Microsoft.
+
+### A. Medição Estática (Estrutural) - Análise de Componentes
+
+A estrutura foi auditada considerando as especificações técnicas oficiais da Microsoft para os componentes críticos. Abaixo, detalhamos os prós e contras (limitações) de cada serviço em relação aos RNFs:
+
+#### 1. Componente: Microsoft Entra ID (Identidade)
+* **Relação com RNF01 (Segurança de Acesso):**
+    * **Métrica Oficial (Pró):** O Entra ID oferece um SLA de disponibilidade de **99,99%** para autenticação de usuários (Fonte: *SLA for Microsoft Online Services*). Isso garante que a barreira de segurança estará ativa virtualmente todo o tempo, superando a confiabilidade de controles manuais ou servidores de arquivos *on-premise* sujeitos a falhas locais.
+    * **Limitação Técnica (Contra):** Existe uma latência na propagação de logs de risco. Dados de "Entradas de Risco" (Risky Sign-ins) podem levar de **15 minutos a 24 horas** para aparecerem nos relatórios de segurança (Fonte: *Microsoft Learn - Latency in audit logs*).
+    * **Impacto na Arquitetura:** A decisão de usá-lo é positiva, mas a arquitetura deve prever que o bloqueio de uma conta comprometida pode não ser instantâneo em cenários de detecção passiva, exigindo políticas proativas de Acesso Condicional (implementadas na solução).
+
+#### 2. Componente: Power Automate (Integridade e Automação)
+* **Relação com RNF02 (Integridade dos Dados):**
+    * **Métrica Oficial (Pró):** Capacidade de processamento de alto volume com conectores nativos, garantindo padronização na movimentação de dados sem erro humano.
+    * **Limitação Técnica (Contra):** O serviço possui limites de **Throughput** (vazão) e **Concorrência**. Planos padrão limitam a execução simultânea (ex: 25 a 100 execuções simultâneas por fluxo) e impõem limites de requisições diárias (API Calls) para evitar degradação (Fonte: *Microsoft Learn - Limits and configuration*).
+    * **Impacto na Arquitetura:** Para garantir a integridade, a arquitetura *To-Be* foi desenhada com filas de processamento. Se o volume de planilhas enviadas exceder o limite momentâneo, o fluxo entra em fila ao invés de falhar silenciosamente, mitigando o risco de perda de dados.
+
+#### 3. Componente: Microsoft Purview e API Graph (Rastreabilidade)
+* **Relação com RNF03 (Rastreabilidade):**
+    * **Métrica Oficial (Pró):** Imutabilidade e retenção centralizada. O Purview unifica logs de SharePoint, Teams e Exchange.
+    * **Limitação Técnica (Contra):** Latência de ingestão. Eventos de auditoria do SharePoint e OneDrive levam, em média, de **60 a 90 minutos** para estarem disponíveis via API ou busca (Fonte: *Microsoft Learn - Audit log search availability*).
+    * **Impacto na Arquitetura:** A arquitetura atende ao requisito de auditoria *forense* (pós-incidente), mas não deve ser utilizada como gatilho para segurança em *tempo real* (bloqueio instantâneo baseado em log), respeitando essa limitação técnica do SaaS.
+
+---
+
+### B. Avaliação das Decisões Arquiteturais (Metodologia ATAM)
+
+Utilizando o *Architecture Tradeoff Analysis Method* (ATAM), avaliamos a transição da arquitetura *As-Is* (Legado) para a *To-Be* (Proposta), analisando os *trade-offs* (trocas) aceitos para atingir os objetivos do Metrô-SP.
+
+#### 1. Cenário: Centralização de Dados de Rastreabilidade
+* **Decisão:** Migrar o armazenamento de logs de rastreabilidade em repositórios dispersos e em formatos distintos, em Power Automate, Sharepoint Usage e Fabric, na arquitetura (*As-Is*), para um repositório centralizado, com logs estruturados e consistentes, no SharePoint Online (*To-Be*).
+* **Avaliação (Trade-off):**
+    * *Ganho:* Aumenta drasticamente a **Integridade** (RNF02) e a **Auditabilidade** (RNF03), pois elimina versões conflitantes ou não íntegras de logs. Além disso, reduz o tempo de consulta a logs em respostas a incidentes.
+    * *Perda/Risco:* Introduz um **Ponto Único de Falha**. Se o serviço SharePoint ficar indisponível, e consequentemente o módulo de logs, a auditabilidade pode ficar comprometida até a estabilização do sistema.
+    * *Veredito ATAM:* O risco é aceitável dado o SLA de 99,9% da Microsoft, considerando que o desenvolvimento e a manutenção de uma solução própria com a mesma excelência operacional exigiria custos humanos e financeiros adicionais.
+
+#### 2. Cenário: Automação de Validação
+* **Decisão:** Substituir a verificação visual humana por scripts Python e fluxos Power Automate antes da ingestão dos dados.
+* **Avaliação (Trade-off):**
+    * *Ganho:* Garante **Padronização** e reduz a taxa de erro para próximo de zero.
+    * *Perda/Risco:* Reduz a **Flexibilidade**. No modelo anterior, um gerente podia "forçar" um dado fora do padrão em uma emergência. No novo modelo, o dado será rejeitado automaticamente.
+    * *Veredito ATAM:* A "perda" de flexibilidade é, na verdade, um objetivo de governança desejado. A rigidez arquitetural força a maturidade dos processos de negócio do PMO.
+
+#### 3. Cenário: Segurança Baseada em Identidade (Zero Trust)
+* **Decisão:** Uso do Entra ID com MFA e Acesso Condicional em vez de senhas simples de arquivos Excel.
+* **Avaliação (Trade-off):**
+    * *Ganho:* Eleva a **Segurança** (RNF01) para nível corporativo, permitindo revogação imediata de acesso (ex: funcionário desligado).
+    * *Perda/Risco:* Aumenta a **Complexidade Operacional**. Usuários precisam lidar com duplo fator de autenticação e gestão de contas.
+    * *Veredito ATAM:* Essencial. A sensibilidade dos dados financeiros e estratégicos do Metrô-SP exige essa complexidade adicional em prol da proteção contra vazamento de dados.
+
+***
+
+### Resumo da Análise Crítica
+A medição estática confirma que a arquitetura proposta é viável, mas dependente da estabilidade da nuvem Microsoft. As limitações de latência de logs (Purview) e limites de API (Power Automate) foram mapeadas e não inviabilizam os RNFs, desde que os processos de negócio não exijam "tempo real estrito" (segundos). O aprimoramento em relação ao *As-Is* é evidenciado pela substituição de "confiança humana" por "garantia sistêmica" (SLA e Código).
 
 ---
 
