@@ -2756,6 +2756,7 @@ Esta seção consolida os ajustes feitos após a rodada de testes não funcionai
 
 Este capítulo apresenta o panorama completo dos testes automatizados realizados no projeto, alinhados com os Requisitos Não Funcionais (RNFs) priorizados e as táticas arquiteturais implementadas.
 
+
 ## 11.1 Objetivo dos Testes Automatizados
 
 Garantir a validação automatizada dos 3 RNFs prioritários:
