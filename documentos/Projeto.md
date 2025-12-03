@@ -3264,6 +3264,38 @@ A estrutura foi auditada considerando as especificações técnicas oficiais da 
 
 ---
 
+### B. Avaliação das Decisões Arquiteturais (Metodologia ATAM)
+
+Utilizando o *Architecture Tradeoff Analysis Method* (ATAM), avaliamos a transição da arquitetura *As-Is* (Legado) para a *To-Be* (Proposta), analisando os *trade-offs* (trocas) aceitos para atingir os objetivos do Metrô-SP.
+
+#### 1. Cenário: Centralização de Dados de Rastreabilidade
+* **Decisão:** Migrar o armazenamento de logs de rastreabilidade em repositórios dispersos e em formatos distintos, em Power Automate, Sharepoint Usage e Fabric, na arquitetura (*As-Is*), para um repositório centralizado, com logs estruturados e consistentes, no SharePoint Online (*To-Be*).
+* **Avaliação (Trade-off):**
+    * *Ganho:* Aumenta drasticamente a **Integridade** (RNF02) e a **Auditabilidade** (RNF03), pois elimina versões conflitantes ou não íntegras de logs. Além disso, reduz o tempo de consulta a logs em respostas a incidentes.
+    * *Perda/Risco:* Introduz um **Ponto Único de Falha**. Se o serviço SharePoint ficar indisponível, e consequentemente o módulo de logs, a auditabilidade pode ficar comprometida até a estabilização do sistema.
+    * *Veredito ATAM:* O risco é aceitável dado o SLA de 99,9% da Microsoft, considerando que o desenvolvimento e a manutenção de uma solução própria com a mesma excelência operacional exigiria custos humanos e financeiros adicionais.
+
+#### 2. Cenário: Automação de Validação
+* **Decisão:** Substituir a verificação visual humana por scripts Python e fluxos Power Automate antes da ingestão dos dados.
+* **Avaliação (Trade-off):**
+    * *Ganho:* Garante **Padronização** e reduz a taxa de erro para próximo de zero.
+    * *Perda/Risco:* Reduz a **Flexibilidade**. No modelo anterior, um gerente podia "forçar" um dado fora do padrão em uma emergência. No novo modelo, o dado será rejeitado automaticamente.
+    * *Veredito ATAM:* A "perda" de flexibilidade é, na verdade, um objetivo de governança desejado. A rigidez arquitetural força a maturidade dos processos de negócio do PMO.
+
+#### 3. Cenário: Segurança Baseada em Identidade (Zero Trust)
+* **Decisão:** Uso do Entra ID com MFA e Acesso Condicional em vez de senhas simples de arquivos Excel.
+* **Avaliação (Trade-off):**
+    * *Ganho:* Eleva a **Segurança** (RNF01) para nível corporativo, permitindo revogação imediata de acesso (ex: funcionário desligado).
+    * *Perda/Risco:* Aumenta a **Complexidade Operacional**. Usuários precisam lidar com duplo fator de autenticação e gestão de contas.
+    * *Veredito ATAM:* Essencial. A sensibilidade dos dados financeiros e estratégicos do Metrô-SP exige essa complexidade adicional em prol da proteção contra vazamento de dados.
+
+***
+
+### Resumo da Análise Crítica
+A medição estática confirma que a arquitetura proposta é viável, mas dependente da estabilidade da nuvem Microsoft. As limitações de latência de logs (Purview) e limites de API (Power Automate) foram mapeadas e não inviabilizam os RNFs, desde que os processos de negócio não exijam "tempo real estrito" (segundos). O aprimoramento em relação ao *As-Is* é evidenciado pela substituição de "confiança humana" por "garantia sistêmica" (SLA e Código).
+
+---
+
 # 12.3. Coleta de Dados do Comportamento - Medição Dinâmica
 
 Esta etapa concentra-se na verificação empírica do comportamento do sistema sob condições de execução controlada. Diferente da medição estática (que avalia a estrutura), a medição dinâmica coleta métricas de **tempo de resposta**, **taxa de sucesso** e **aderência aos SLOs** (*Service Level Objectives*) durante a execução dos fluxos automatizados de segurança, integridade e auditoria.
@@ -3350,38 +3382,6 @@ Os dados finais projetam um futuro de governança e escalabilidade. Hoje, a inte
 
 ### Conclusão
 A arquitetura *To-Be* entregou o alicerce necessário para a transformação digital. O sistema deixou de ser um passivo de risco operacional para se tornar um ativo estratégico de inteligência, cumprindo integralmente a missão de modernização do PMO. As medições realizadas comprovam que a solução não apenas atende aos requisitos técnicos, mas redefine o padrão de confiabilidade da organização, habilitando um ambiente seguro para a futura adoção de tecnologias emergentes.
-
-### B. Avaliação das Decisões Arquiteturais (Metodologia ATAM)
-
-Utilizando o *Architecture Tradeoff Analysis Method* (ATAM), avaliamos a transição da arquitetura *As-Is* (Legado) para a *To-Be* (Proposta), analisando os *trade-offs* (trocas) aceitos para atingir os objetivos do Metrô-SP.
-
-#### 1. Cenário: Centralização de Dados de Rastreabilidade
-* **Decisão:** Migrar o armazenamento de logs de rastreabilidade em repositórios dispersos e em formatos distintos, em Power Automate, Sharepoint Usage e Fabric, na arquitetura (*As-Is*), para um repositório centralizado, com logs estruturados e consistentes, no SharePoint Online (*To-Be*).
-* **Avaliação (Trade-off):**
-    * *Ganho:* Aumenta drasticamente a **Integridade** (RNF02) e a **Auditabilidade** (RNF03), pois elimina versões conflitantes ou não íntegras de logs. Além disso, reduz o tempo de consulta a logs em respostas a incidentes.
-    * *Perda/Risco:* Introduz um **Ponto Único de Falha**. Se o serviço SharePoint ficar indisponível, e consequentemente o módulo de logs, a auditabilidade pode ficar comprometida até a estabilização do sistema.
-    * *Veredito ATAM:* O risco é aceitável dado o SLA de 99,9% da Microsoft, considerando que o desenvolvimento e a manutenção de uma solução própria com a mesma excelência operacional exigiria custos humanos e financeiros adicionais.
-
-#### 2. Cenário: Automação de Validação
-* **Decisão:** Substituir a verificação visual humana por scripts Python e fluxos Power Automate antes da ingestão dos dados.
-* **Avaliação (Trade-off):**
-    * *Ganho:* Garante **Padronização** e reduz a taxa de erro para próximo de zero.
-    * *Perda/Risco:* Reduz a **Flexibilidade**. No modelo anterior, um gerente podia "forçar" um dado fora do padrão em uma emergência. No novo modelo, o dado será rejeitado automaticamente.
-    * *Veredito ATAM:* A "perda" de flexibilidade é, na verdade, um objetivo de governança desejado. A rigidez arquitetural força a maturidade dos processos de negócio do PMO.
-
-#### 3. Cenário: Segurança Baseada em Identidade (Zero Trust)
-* **Decisão:** Uso do Entra ID com MFA e Acesso Condicional em vez de senhas simples de arquivos Excel.
-* **Avaliação (Trade-off):**
-    * *Ganho:* Eleva a **Segurança** (RNF01) para nível corporativo, permitindo revogação imediata de acesso (ex: funcionário desligado).
-    * *Perda/Risco:* Aumenta a **Complexidade Operacional**. Usuários precisam lidar com duplo fator de autenticação e gestão de contas.
-    * *Veredito ATAM:* Essencial. A sensibilidade dos dados financeiros e estratégicos do Metrô-SP exige essa complexidade adicional em prol da proteção contra vazamento de dados.
-
-***
-
-### Resumo da Análise Crítica
-A medição estática confirma que a arquitetura proposta é viável, mas dependente da estabilidade da nuvem Microsoft. As limitações de latência de logs (Purview) e limites de API (Power Automate) foram mapeadas e não inviabilizam os RNFs, desde que os processos de negócio não exijam "tempo real estrito" (segundos). O aprimoramento em relação ao *As-Is* é evidenciado pela substituição de "confiança humana" por "garantia sistêmica" (SLA e Código).
-
----
 
 # 13. Tradeoffs Arquiteturais
 _(Analise os ganhos e perdas resultantes das decisões arquiteturais e o impacto sobre os requisitos não funcionais e o negócio.)_
