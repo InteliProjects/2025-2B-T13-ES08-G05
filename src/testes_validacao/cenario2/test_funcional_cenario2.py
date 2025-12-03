@@ -14,6 +14,9 @@ import unittest
 from datetime import date
 from typing import List, Dict
 
+from testes_validacao.common.exceptions import IndicatorDriftError
+from testes_validacao.cenario2.indicator_comparator import PowerBIIndicatorComparator
+from testes_validacao.cenario2.models import ProjectStatusRecord
 from testes_validacao.cenario2.test_helpers import (
     criar_dados_projeto_valido,
     criar_lista_projetos_validos,
@@ -361,6 +364,50 @@ class FunctionalScenario2Tests(unittest.TestCase):
         self.assertTrue(aceito,
             "Drift de exatamente 0.5% deve ser aceito (limite inclusivo)")
 
+    def test_passo3_drift_percentual_relativo(self):
+        """
+        Teste Funcional Passo 3: Detecta drift percentual quando habilitado.
+        """
+        # Constrói registros base
+        registros = [
+            ProjectStatusRecord.from_raw({
+                'project_id': 'PROJ-001',
+                'project_name': 'Projeto 1',
+                'manager_email': 'gestor1@metro.sp.gov.br',
+                'reporting_month': '2025-01-01',
+                'physical_progress': 80.0,
+                'financial_progress': 82.0,
+                'risk_level': 'Baixo',
+            }),
+            ProjectStatusRecord.from_raw({
+                'project_id': 'PROJ-002',
+                'project_name': 'Projeto 2',
+                'manager_email': 'gestor2@metro.sp.gov.br',
+                'reporting_month': '2025-01-01',
+                'physical_progress': 70.0,
+                'financial_progress': 68.0,
+                'risk_level': 'Médio',
+            }),
+        ]
+        # Snapshot do SharePoint com drift de +1% em progresso físico
+        snapshot = []
+        for rec in registros:
+            snapshot.append({
+                "fields": {
+                    "ProjectId": rec.project_id,
+                    "ProjectName": rec.project_name,
+                    "ManagerEmail": rec.manager_email,
+                    "ReportingMonth": rec.reporting_month.isoformat(),
+                    "PhysicalProgress": rec.physical_progress * 1.01,
+                    "FinancialProgress": rec.financial_progress,
+                    "RiskLevel": rec.risk_level,
+                    "Notes": rec.notes,
+                }
+            })
+        comparator = PowerBIIndicatorComparator(tolerance=0.5, use_relative=True)
+        with self.assertRaises(IndicatorDriftError):
+            comparator.compare(registros, snapshot)
+
     # ========================================================================
     # PASSO 4: Simulação de Erro Manual e Detecção
     # ========================================================================
@@ -605,6 +652,22 @@ class FunctionalScenario2Tests(unittest.TestCase):
         total_eventos = len(self.mock_purview.get_events())
         self.assertGreaterEqual(total_eventos, 9,
             "Deve haver eventos de auditoria para imports + violação")
+
+    def test_reporting_month_iso_timezone_nao_rejeita(self):
+        """
+        Garante que datas com timezone ISO (ex.: 2025-01-01T00:00:00Z) são aceitas.
+        """
+        dados_planilha = [criar_dados_projeto_valido(1)]
+        dados_planilha[0]['reporting_month'] = '2025-01-01T00:00:00Z'
+
+        resultado = executar_pipeline_mock(
+            dados_planilha,
+            mock_gateway=self.mock_gateway,
+            mock_purview=self.mock_purview
+        )
+
+        self.assertEqual(resultado['registros_importados'], 1)
+        self.assertEqual(resultado['registros_rejeitados'], 0)
 
 
 if __name__ == '__main__':

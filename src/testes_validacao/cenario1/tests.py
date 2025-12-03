@@ -71,6 +71,31 @@ class Scenario1SecurityTests(unittest.TestCase):
         self.assertEqual(message["recipients"], ["alertas@pmo.gov.br"])
         self.assertIn("bloqueada", message["body"].lower())
 
+    def test_conditional_access_blocks_non_compliant_device(self) -> None:
+        attempt = AccessAttempt(
+            user_id="ana.pmo",
+            action="view_report",
+            resource="RelatorioDiretoria",
+            device_compliant=False,
+        )
+        allowed = self.env.entra_engine.enforce(attempt)
+        self.assertFalse(allowed)
+        last_event = self.env.purview.events[-1]
+        self.assertEqual(last_event["reason"], "conditional_access")
+        self.assertIsNotNone(last_event.get("timestamp"))
+
+    def test_conditional_access_blocks_unknown_location(self) -> None:
+        attempt = AccessAttempt(
+            user_id="ana.pmo",
+            action="view_report",
+            resource="RelatorioDiretoria",
+            location="data_center_externo",
+        )
+        allowed = self.env.entra_engine.enforce(attempt)
+        self.assertFalse(allowed)
+        last_event = self.env.purview.events[-1]
+        self.assertEqual(last_event["reason"], "conditional_access")
+
 
 if __name__ == "__main__":  # pragma: no cover
     unittest.main()

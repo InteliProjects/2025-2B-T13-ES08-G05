@@ -41,9 +41,23 @@ class StatusSyncPipeline:
         flagged = self.integrity_monitor.execute()
         return {
             "imported": len(persisted),
-            "validation_issues": [issue.__dict__ for issue in report.issues],
+            "validation_issues": [
+                {
+                    "code": issue.code,
+                    "message": issue.message,
+                    "severity": issue.severity.value,
+                    "field": issue.field,
+                    "record_key": issue.record_key,
+                }
+                for issue in report.issues
+            ],
             "indicator_drift": drifts,
             "flagged_records": flagged,
+            "purview_log_path": getattr(
+                getattr(self.integrity_monitor.audit_logger, "sink", object()),
+                "path",
+                None,
+            ),
         }
 
 
@@ -76,7 +90,12 @@ def build_pipeline_from_env() -> StatusSyncPipeline:
     repository = SharePointStatusRepository(gateway)
     ingestor = ExcelStatusIngestor(column_mapping=column_mapping)
     validator = StatusDatasetValidator()
-    comparator = PowerBIIndicatorComparator(tolerance=float(os.getenv("DRIFT_TOLERANCE", 0.5)))
+    drift_mode = os.getenv("DRIFT_MODE", "absolute").lower()
+    use_relative = drift_mode == "relative"
+    comparator = PowerBIIndicatorComparator(
+        tolerance=float(os.getenv("DRIFT_TOLERANCE", 0.5)),
+        use_relative=use_relative,
+    )
     audit_log_path = os.getenv("PURVIEW_LOG_PATH", "./logs/purview-integrity.log")
     audit_logger = PurviewAuditLogger(FileAuditSink(audit_log_path))
     integrity_monitor = SharePointIntegrityMonitor(repository, audit_logger)

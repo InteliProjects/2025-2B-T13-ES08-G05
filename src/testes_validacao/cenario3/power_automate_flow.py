@@ -48,7 +48,11 @@ class RiskChangeFlow:
             reference_id=entry.reference_id,
             source="cenario3-risk-flow",
             reason=f"{field_label} atualizado pelo gestor.",
-            payload=entry.to_purview_payload(),
+            payload={
+                **entry.to_purview_payload(),
+                "auditItemId": audit_item_id,
+                "purviewEventId": purview_event_id,
+            },
         )
         subject = f"[Portfólio PMO] {field_label} atualizado para {entry.current_value}"
         body = (

@@ -14,13 +14,16 @@ def _normalize_str(value: Any) -> str:
 
 
 def _parse_reporting_month(value: Any) -> date:
-    """Aceita valores já no formato date ou converte strings comum YYYY-MM-DD ou YYYY-MM."""
+    """Aceita valores já no formato date ou converte strings comuns incluindo timezone."""
     if isinstance(value, date):
         return value
     text = _normalize_str(value)
     if not text:
         raise ValueError("O campo reporting_month é obrigatório.")
-    formats = ("%Y-%m-%d", "%Y/%m/%d", "%d/%m/%Y", "%Y-%m")
+    # Remove sufixo de timezone para parsing simples
+    if text.endswith("Z"):
+        text = text[:-1]
+    formats = ("%Y-%m-%d", "%Y/%m/%d", "%d/%m/%Y", "%Y-%m", "%Y-%m-%dT%H:%M:%S")
     for fmt in formats:
         try:
             dt = datetime.strptime(text, fmt)
