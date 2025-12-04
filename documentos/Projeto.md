@@ -3529,6 +3529,83 @@ A arquitetura *To-Be* entregou o alicerce necessário para a transformação dig
 | **Diretoria confia nos números** | Quando o dashboard mostra 99,79% de integridade, a diretoria pode tomar decisão sabendo que o número é real. |
 | **Aguenta crescer** | Se o portfólio de projetos dobrar, o sistema aguenta. No modelo manual, quanto mais projetos, mais erro humano. |
 
+## 13.2. Evidência dos Tradeoffs
+
+### A. Provas de que os Tradeoffs Valeram a Pena
+
+&emsp;Não basta falar que os tradeoffs foram boas escolhas, precisamos mostrar números. Coletamos evidências de três formas: simulação matemática, testes automatizados e comparação antes/depois.
+
+#### Números da Simulação (Cadeia de Markov)
+
+Antes de implementar, usamos um modelo matemático para prever o que ia acontecer:
+
+| O que medimos | Sistema Antigo | Sistema Novo | Melhora |
+|---------------|----------------|--------------|---------|
+| Chance de estar tudo certo (longo prazo) | 67,58% | 99,79% | +47,6% |
+| Chance de ter problema | 32,42% | 0,21% | -99,4% |
+| Quantas operações até dar erro | 2 operações | 100 operações | 48x mais estável |
+
+&emsp;Esses números mostram que aceitar a "rigidez" (validação obrigatória, rejeição de dados errados) trouxe um ganho gigante em estabilidade.
+
+#### Números dos Testes
+
+Rodamos 39 testes automatizados que simulam situações reais:
+
+| Cenário | Quantos Testes | Passou? | Meta Atingida |
+|---------|----------------|---------|---------------|
+| Segurança | 5 | 100% | Bloqueia 100% dos acessos indevidos |
+| Integridade | 15 | 100% | Menos de 1% de inconsistência, zero duplicidade |
+| Rastreabilidade | 19 | 100% | 100% das mudanças gravadas, resposta em menos de 60s |
+
+&emsp;Todos os testes passaram. Isso prova que os custos que aceitamos (sistema mais complexo, login mais demorado, menos flexibilidade) entregam benefícios reais e medidos.
+
+#### Comparação Antes e Depois
+
+| Indicador | Antes | Depois | Qual tradeoff está por trás |
+|-----------|-------|--------|----------------------------|
+| Acessos indevidos por mês | ~50 | 0 | Segurança vs. Facilidade |
+| Taxa de erro nos dados | ~8% | ≤1% | Integridade vs. Agilidade |
+| Tempo para achar info de auditoria | ~2 horas | 47 segundos | Rastreabilidade vs. Custo |
+| Tempo de login | ~1 segundo | ~2-3 segundos | Segurança vs. Performance |
+
+### B. O que Mudou em Relação ao Sistema Antigo
+
+&emsp;O sistema antigo parecia mais simples, mas essa simplicidade escondia problemas sérios. Aqui mostramos como a nova arquitetura resolve cada problema (e qual o preço que pagamos).
+
+#### Problemas do Sistema Antigo que Resolvemos
+
+| Problema | O que acontecia | Como resolvemos | O que abrimos mão |
+|----------|-----------------|-----------------|-------------------|
+| **Qualquer um virava admin** | Usuários davam permissões a si mesmos sem ninguém saber | Login com MFA + controle por papéis bloqueia 100% das tentativas | Login ficou mais demorado |
+| **Copia e cola de Excel** | Dados eram digitados manualmente e saíam diferentes em cada sistema | Pipeline automático valida tudo antes de entrar | Não dá para "forçar" dado errado em emergência |
+| **Ninguém sabe quem fez o quê** | Logs espalhados, difícil de correlacionar | Tudo gravado no Purview + lista auxiliar | Ocupa mais espaço de armazenamento |
+| **Sem histórico de versões** | Se alguém mudava uma planilha, não tinha como saber o que estava antes | Versionamento automático + checksums | Gasta um pouco mais de processamento |
+
+#### Riscos que Ainda Existem
+
+&emsp;Mesmo com todas as melhorias, ainda temos alguns riscos:
+
+1. **Se a Microsoft cair**: Como centralizamos tudo no SharePoint, se a Microsoft tiver problema, o PMO fica parado. Mas o SLA deles é 99,9%, então isso deve acontecer no máximo umas 8 horas por ano.
+
+2. **Erro de configuração**: Agora temos mais componentes. Se alguém configurar errado, pode criar brechas. Por isso documentamos tudo e criamos testes automáticos.
+
+3. **Dependência da Microsoft**: Ficamos bem "amarrados" no ecossistema Microsoft. Se um dia quisermos trocar, vai dar trabalho. Por isso tentamos usar padrões abertos onde dava.
+
+#### Conclusão
+
+&emsp;Ao longo deste capítulo, mostramos que não existe arquitetura perfeita. Toda escolha tem um lado bom e um lado ruim. O que fizemos foi:
+
+1. **Escolher conscientemente**: Sabemos que o login ficou mais demorado, mas a segurança que ganhamos compensa.
+
+2. **Documentar tudo**: Quem vier depois vai entender por que fizemos cada escolha.
+
+3. **Medir os resultados**: Não ficamos no achismo. Os números mostram que os tradeoffs foram boas decisões.
+
+&emsp;O sistema novo é mais complexo tecnicamente? Sim. Mas o sistema antigo era um risco andando. Agora temos uma base sólida onde a diretoria pode confiar nos números, auditores conseguem encontrar informações em segundos, e ninguém mais consegue acessar o que não deveria.
+
+&emsp;No fim das contas, trocamos "simplicidade aparente com riscos escondidos" por "complexidade controlada com benefícios reais". E os números mostram que valeu a pena
+
+---
 
 # 14. [A construir]
 _(As próximas seções serão adicionadas conforme os artefatos da Sprint 5 forem definidos.)_
