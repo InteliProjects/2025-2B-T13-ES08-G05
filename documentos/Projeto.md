@@ -3435,6 +3435,99 @@ A arquitetura *To-Be* entregou o alicerce necessário para a transformação dig
 
 &emsp;O importante aqui não é evitar esses tradeoffs (isso é impossível), mas sim deixar claro quais foram as escolhas feitas, por que fizemos assim e quais são as consequências. Dessa forma, quem for dar manutenção no sistema ou tomar decisões futuras vai entender o raciocínio por trás de cada decisão.
 
+## 13.1. Mapeamento de Tradeoffs
+
+### A. Análise de Conflitos Custo-Benefício
+
+&emsp;A nova arquitetura do PMO foi pensada priorizando três coisas: Segurança de Acesso, Integridade de Dados e Rastreabilidade. Essa escolha foi necessária porque eram os maiores problemas do sistema antigo. Porém, ao priorizar esses três pontos, acabamos abrindo mão de outras coisas. Abaixo, explicamos cada tradeoff que encontramos.
+
+#### Tradeoff 1: Segurança vs. Facilidade de Uso
+
+| Aspecto | Descrição |
+|---------|-----------|
+| **O que decidimos fazer** | Colocar controle de acesso por papéis (RBAC + ABAC) usando o Microsoft Entra ID, com autenticação em dois fatores (MFA) obrigatória |
+| **O que ganhamos** | Acabamos com os acessos indevidos (antes eram ~50 por mês, agora é zero); login super confiável com 99,99% de disponibilidade |
+| **O que perdemos** | O login ficou mais chato (precisa do celular para confirmar); demora uns 200-500ms a mais; a TI precisa gerenciar mais coisas |
+| **Número que comprova** | 100% dos acessos indevidos são bloqueados agora |
+| **Por que escolhemos assim** | Os dados do Metrô-SP são muito sensíveis (3 milhões de passageiros por dia, contratos bilionários). Se vazar alguma coisa, o prejuízo seria muito maior do que o incômodo de fazer login com MFA. |
+
+&emsp;No fim das contas, segurança e facilidade de uso sempre vão brigar. Quanto mais seguro, mais etapas o usuário precisa fazer. No sistema antigo, qualquer um podia se dar permissões extras sem ninguém saber. Agora isso é impossível. O grupo entendeu que vale a pena o usuário gastar 3 segundos a mais no login para ter essa proteção.
+
+#### Tradeoff 2: Dados Corretos vs. Agilidade
+
+| Aspecto | Descrição |
+|---------|-----------|
+| **O que decidimos fazer** | Criar um pipeline que valida automaticamente todos os dados antes de entrar no sistema (verifica formato, campos obrigatórios, duplicidades) |
+| **O que ganhamos** | Taxa de erro caiu de ~8% para menos de 1%; não entra mais dado duplicado; dashboards finalmente mostram a realidade |
+| **O que perdemos** | Não dá mais para "forçar" um dado errado em caso de emergência; leva ~1,8 segundo para processar cada registro; se o dado tiver problema, precisa corrigir antes de enviar |
+| **Número que comprova** | Integridade subiu de 67,58% para 99,79% |
+| **Por que escolhemos assim** | Dado errado gera decisão errada. Se a diretoria olha um dashboard com número furado, pode aprovar um projeto que não deveria. Prefiremos ser "chatos" na entrada do que ter problemas depois. |
+
+&emsp;No sistema antigo, quando alguém precisava incluir um dado urgente, simplesmente jogava no Excel e pronto. Parecia mais rápido, mas depois alguém tinha que corrigir. Agora o sistema rejeita dado mal formatado na hora. É mais "travado"? Sim. Mas os relatórios ficaram confiáveis de verdade.
+
+#### Tradeoff 3: Rastreabilidade vs. Custo de Armazenamento
+
+| Aspecto | Descrição |
+|---------|-----------|
+| **O que decidimos fazer** | Gravar 100% das mudanças importantes no Microsoft Purview (logs que não podem ser apagados) + uma lista auxiliar para consultas rápidas |
+| **O que ganhamos** | Conseguimos saber quem fez o quê em menos de 60 segundos; ninguém pode negar que fez algo; atendemos às exigências de auditoria |
+| **O que perdemos** | Os logs ocupam espaço e vão crescendo sempre; tem custo de licença do Purview; gasta um pouquinho mais de processamento para gravar tudo |
+| **Número que comprova** | Cobertura de eventos subiu de 65% para 100%; tempo para achar uma informação de auditoria caiu de ~2h para 47 segundos |
+| **Por que escolhemos assim** | O Metrô-SP é uma empresa pública, pode ser auditado a qualquer momento. Se perguntarem "quem mudou esse orçamento?", precisamos responder na hora. Não ter essa resposta pode dar problema sério. |
+
+&emsp;Gravar tudo custa espaço em disco, isso é verdade. Mas o custo de não conseguir provar quem fez uma mudança é muito maior. Se rolar uma investigação e não tiver log, a responsabilidade fica no ar. Escolhemos ter esse "peso" a mais no sistema para ter segurança jurídica.
+
+#### Tradeoff 4: Automação vs. Mais Coisas para Manter
+
+| Aspecto | Descrição |
+|---------|-----------|
+| **O que decidimos fazer** | Substituir processos manuais (copiar/colar de Excel) por fluxos automáticos com Power Automate + scripts Python |
+| **O que ganhamos** | Não tem mais erro de digitação; o que levava dias agora leva segundos; resultado sempre consistente |
+| **O que perdemos** | Agora tem mais peças no sistema (pipelines, fluxos, scripts); precisa de gente que entenda dessas tecnologias para dar manutenção |
+| **Número que comprova** | Tempo médio até dar problema: era 2 passos, agora é 99,72 passos |
+| **Por que escolhemos assim** | É mais fácil treinar alguém em Power Automate do que garantir que ninguém vai errar copiando dados de um Excel para outro. Erro de código a gente corrige uma vez; erro humano acontece toda semana. |
+
+&emsp;O sistema ficou mais "técnico"? Ficou. Mas o problema do sistema antigo é que dependia de humanos não errarem, e humanos erram. Agora, se tiver um bug, corrigimos no código e ele para de acontecer para sempre. No modelo antigo, o mesmo erro de digitação podia acontecer infinitas vezes.
+
+#### Tradeoff 5: Tudo num Lugar Só vs. Risco de Ficar Fora do Ar
+
+| Aspecto | Descrição |
+|---------|-----------|
+| **O que decidimos fazer** | Usar o SharePoint Online como fonte única da verdade para todos os dados do portfólio |
+| **O que ganhamos** | Acabou a confusão de "qual versão é a certa?"; tudo integrado com Power BI e Power Automate de forma nativa |
+| **O que perdemos** | Se o SharePoint cair, o PMO inteiro fica parado; ficamos "presos" na Microsoft |
+| **Número que comprova** | SLA da Microsoft é 99,9% (ou seja, no máximo ~8 horas por ano fora do ar) |
+| **Por que escolhemos assim** | O risco de ficar algumas horas sem acesso é bem menor do que o risco de ter dados espalhados em 5 lugares diferentes com versões conflitantes. |
+
+&emsp;Centralizar sempre dá um frio na barriga: "e se cair?". Mas a Microsoft tem uma infraestrutura muito robusta e o SLA é de 99,9%. Além disso, quando tínhamos dados em vários lugares, ninguém sabia qual era o certo. Isso causava muito mais problema do que uma eventual queda de serviço.
+
+### B. Impactos no Negócio
+
+&emsp;As escolhas técnicas que fizemos têm consequências diretas no dia a dia do Metrô-SP. Aqui traduzimos para linguagem de negócio.
+
+#### No Bolso (Impacto Financeiro)
+
+| O que muda | Explicação |
+|------------|------------|
+| **Menos retrabalho** | Antes, os analistas perdiam horas corrigindo planilhas com erro. Com a taxa de inconsistência caindo de 8% para menos de 1%, esse tempo é economizado. |
+| **Proteção jurídica** | Com logs completos de tudo, o Metrô-SP consegue se defender em auditorias. Evita multas e problemas de imagem. |
+| **Sem custo extra de software** | Usamos ferramentas que o Metrô-SP já paga (Microsoft 365). Não precisou comprar nada novo. |
+
+#### No Dia a Dia (Impacto Operacional)
+
+| O que muda | Explicação |
+|------------|------------|
+| **Precisa treinar o pessoal** | O MFA é novidade para alguns usuários. Vai precisar de um treinamento inicial para todo mundo se acostumar. |
+| **TI precisa aprender coisas novas** | Power Automate, Python, Graph API... a equipe de TI vai precisar estudar essas tecnologias para conseguir manter o sistema. |
+| **Sistema muito mais estável** | Antes, a cada 2 operações tinha chance de dar problema. Agora são quase 100 operações para ter chance de algo dar errado. |
+
+#### No Longo Prazo (Impacto Estratégico)
+
+| O que muda | Explicação |
+|------------|------------|
+| **Preparado para IA** | Com dados limpos e auditáveis, o Metrô-SP pode no futuro colocar assistentes de IA que realmente funcionam (IA com dado ruim dá resposta ruim). |
+| **Diretoria confia nos números** | Quando o dashboard mostra 99,79% de integridade, a diretoria pode tomar decisão sabendo que o número é real. |
+| **Aguenta crescer** | Se o portfólio de projetos dobrar, o sistema aguenta. No modelo manual, quanto mais projetos, mais erro humano. |
 
 
 # 14. [A construir]
