@@ -3430,9 +3430,12 @@ Os dados finais projetam um futuro de governança e escalabilidade. Hoje, a inte
 A arquitetura *To-Be* entregou o alicerce necessário para a transformação digital. O sistema deixou de ser um passivo de risco operacional para se tornar um ativo estratégico de inteligência, cumprindo integralmente a missão de modernização do PMO. As medições realizadas comprovam que a solução não apenas atende aos requisitos técnicos, mas redefine o padrão de confiabilidade da organização, habilitando um ambiente seguro para a futura adoção de tecnologias emergentes.
 
 # 13. Tradeoffs Arquiteturais
-_(Analise os ganhos e perdas resultantes das decisões arquiteturais e o impacto sobre os requisitos não funcionais e o negócio.)_
 
----
+&emsp;Neste capítulo, apresentamos os tradeoffs (trocas) que identificamos ao longo do projeto de modernização do PMO do Metrô-SP. Um tradeoff acontece quando uma escolha de arquitetura traz benefícios para um lado, mas também cobra um preço em outro. Por exemplo: se queremos mais segurança, provavelmente vamos ter que aceitar um login mais demorado.
+
+&emsp;O importante aqui não é evitar esses tradeoffs (isso é impossível), mas sim deixar claro quais foram as escolhas feitas, por que fizemos assim e quais são as consequências. Dessa forma, quem for dar manutenção no sistema ou tomar decisões futuras vai entender o raciocínio por trás de cada decisão.
+
+
 
 # 14. [A construir]
 _(As próximas seções serão adicionadas conforme os artefatos da Sprint 5 forem definidos.)_
