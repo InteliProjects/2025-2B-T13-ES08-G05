@@ -369,7 +369,6 @@ def main():
     print(f"Taxa de Sucesso Geral: {executive_summary['overall_success_rate']:.1f}%")
     print(f"Conformidade Media com SLOs: {executive_summary['avg_slo_compliance']:.1f}%")
     print(f"Tempo Total de Execucao: {overall_time:.2f}s")
-    print(f"{'='*80}")
 
     # Prepara estrutura final de resultados
     final_results = {

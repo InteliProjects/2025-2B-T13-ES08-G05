@@ -158,7 +158,7 @@ Dentre os arquivos e pastas presentes na raiz do projeto, definem-se:
 
 - <b>README.md</b>: arquivo que serve como guia e explicação geral sobre o projeto (o mesmo que você está lendo agora).
 
-## 🔧 Instalação
+## Instalação
 
 Para configurar o desenvolvimento da aplicação, [instale o git](https://git-scm.com/downloads) e clone esse repositório em seu computador através do comando:
 
@@ -166,8 +166,72 @@ Para configurar o desenvolvimento da aplicação, [instale o git](https://git-sc
 git clone https://github.com/Inteli-College/2025-2B-T13-ES08-G05.git
 ```
 
+## Execução dos Testes Automatizados
 
-## 🗃 Histórico de lançamentos
+Para validar os Requisitos Não Funcionais (RNFs) de Segurança, Integridade e Auditabilidade, foram desenvolvidos scripts de teste automatizados.
+
+### Pré-requisitos
+
+Certifique-se de ter o Python instalado e as bibliotecas necessárias para geração de gráficos:
+
+```bash
+pip install matplotlib numpy
+```
+
+### Passo a passo
+
+1. Navegue até a raiz do projeto.
+2. Execute o script principal de testes:
+
+```bash
+python src/testes_validacao/run_all_tests.py
+```
+
+3. O script executará automaticamente:
+   - **Cenário 1:** Testes de Segurança (RBAC/ABAC)
+   - **Cenário 2:** Testes de Integridade de Dados
+   - **Cenário 3:** Testes de Transparência e Auditabilidade
+
+4. Ao final, serão gerados:
+   - Um relatório JSON em `src/testes_validacao/reports/test_results.json`
+   - Gráficos e dashboards em `src/testes_validacao/reports/graficos/`
+
+## Análise de Resultados - Testes
+
+Esta seção apresenta a avaliação dos resultados obtidos através da suíte de testes automatizados, demonstrando a conformidade com os RNFs estabelecidos.
+
+### Metodologia de Coleta
+
+A coleta de dados foi realizada utilizando um framework de testes automatizados desenvolvido em Python (`unittest`). O sistema utiliza um coletor customizado (`TestResultCollector`) que:
+1. Intercepta a execução de cada caso de teste.
+2. Registra o status (Sucesso/Falha/Erro), tempo de execução e mensagens de erro.
+3. Consolida os dados em um arquivo JSON estruturado.
+4. Calcula automaticamente métricas de conformidade com SLOs (Service Level Objectives).
+
+### Resultados Consolidados
+
+Abaixo apresentamos os indicadores visuais gerados a partir da última execução dos testes.
+
+#### 1. Resultados por Cenário
+Detalhamento da quantidade de testes executados, falhas e sucessos por cenário crítico.
+
+![Resultados por Cenário](src/testes_validacao/reports/graficos/resultados_por_cenario.png)
+
+#### 2. Conformidade com SLOs
+Aderência aos Níveis de Serviço Objetivados para cada RNF (Segurança, Integridade, Auditabilidade).
+
+![Conformidade SLOs](src/testes_validacao/reports/graficos/conformidade_slos.png)
+
+#### 3. Comparativo AS-IS vs TO-BE
+Projeção de melhoria baseada nos resultados dos testes e simulações de Monte Carlo.
+
+![Comparativo AS-IS vs TO-BE](src/testes_validacao/reports/graficos/comparacao_as_is_vs_to_be.png)
+
+### Conclusão da Análise
+
+Os testes automatizados confirmam que a nova arquitetura atende aos requisitos de segurança (bloqueio de acessos indevidos), integridade (validação e versionamento de dados) e auditabilidade (registro completo de logs), superando as limitações do sistema atual (AS-IS).
+
+## Histórico de lançamentos
 
 * 0.1.0 - 24/10/2025
     * Arquitetura do Sistema Atual - Visão Negócio
@@ -192,5 +256,5 @@ git clone https://github.com/Inteli-College/2025-2B-T13-ES08-G05.git
 
 
 
-## 📋 Licença/License
+## Licença/License
 <img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/cc.svg?ref=chooser-v1"><img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/by.svg?ref=chooser-v1"><p xmlns:cc="http://creativecommons.org/ns#" xmlns:dct="http://purl.org/dc/terms/"><a property="dct:title" rel="cc:attributionURL" href="https://github.com/Inteli-College/2025-2A-T13-ES07-G01">Projeto</a> by <a rel="cc:attributionURL dct:creator" property="cc:attributionName" href="https://www.inteli.edu.br/">Inteli</a>, <a href="https://github.com/gabrielsnascimento">Gabriel Nascimento</a>, <a href="https://github.com/Zema02">Giacomo Zema</a>, <a href="https://github.com/iwsmimsantos">Iasmim Jesus</a>, <a href="https://github.com/lucas-nunes-matheus">Lucas Nunes</a>, <a href="https://github.com/Renan-Coding">Renan Reis</a>, <a href="https://github.com/thalytaviana">Thalyta Viana</a>, <a href="https://github.com/viniciusmflor">Vinicius Maciel</a>, <a href="https://github.com/ViniciusSavian">Vinicius Savian<a> is licensed under <a href="http://creativecommons.org/licenses/by/4.0/?ref=chooser-v1" target="_blank" rel="license noopener noreferrer" style="display:inline-block;">Attribution 4.0 International</a>.</p>
