@@ -272,117 +272,6 @@ def generate_as_is_vs_to_be_chart(output_dir):
     return output_file
 
 
-def generate_executive_dashboard(results, output_dir):
-    """
-    Gera dashboard executivo com múltiplas visualizações.
-
-    Args:
-        results: Dados dos resultados
-        output_dir: Diretório de saída
-    """
-    summary = results['executive_summary']
-    slo_data = results['slo_compliance']
-
-    # Cria figura com subplots
-    fig = plt.figure(figsize=(16, 10))
-    gs = fig.add_gridspec(3, 3, hspace=0.4, wspace=0.4)
-
-    # 1. KPIs principais (texto)
-    ax1 = fig.add_subplot(gs[0, :])
-    ax1.axis('off')
-
-    status_color = (COLORS['success'] if summary['overall_status'] == 'HEALTHY'
-                   else COLORS['warning'] if summary['overall_status'] == 'WARNING'
-                   else COLORS['failure'])
-
-    kpi_text = f"""
-    DASHBOARD EXECUTIVO - TESTES AUTOMATIZADOS
-    Data: {datetime.now().strftime('%Y-%m-%d %H:%M')}
-
-    Status Geral: {summary['overall_status']}  |  Taxa de Sucesso: {summary['overall_success_rate']:.1f}%  |  Conformidade SLO: {summary['avg_slo_compliance']:.1f}%
-    Total de Testes: {summary['total_tests']}  |  Sucessos: {summary['total_successes']}  |  Falhas: {summary['total_failures']}  |  Erros: {summary['total_errors']}
-    """
-
-    ax1.text(0.5, 0.5, kpi_text, transform=ax1.transAxes,
-            fontsize=11, verticalalignment='center', horizontalalignment='center',
-            bbox=dict(boxstyle='round', facecolor=status_color, alpha=0.2),
-            family='monospace', fontweight='bold')
-
-    # 2. Taxa de sucesso por cenário
-    ax2 = fig.add_subplot(gs[1, :2])
-    scenarios = results['scenarios']
-    names = [s['scenario'].split(':')[1].strip()[:15] for s in scenarios]
-    success_rates = [s['success_rate'] for s in scenarios]
-    colors = [COLORS['success'] if rate >= 80 else COLORS['warning'] if rate >= 50 else COLORS['failure'] for rate in success_rates]
-
-    bars = ax2.barh(names, success_rates, color=colors, alpha=0.8)
-    ax2.set_xlabel('Taxa de Sucesso (%)', fontweight='bold')
-    ax2.set_title('Taxa de Sucesso por Cenário', fontweight='bold')
-    ax2.set_xlim(0, 105)
-    ax2.grid(axis='x', alpha=0.3)
-
-    for bar, rate in zip(bars, success_rates):
-        ax2.text(rate + 2, bar.get_y() + bar.get_height()/2, f'{rate:.0f}%',
-                va='center', fontsize=9, fontweight='bold')
-
-    # 3. Conformidade com SLOs
-    ax3 = fig.add_subplot(gs[1, 2])
-    rnfs = ['Seg', 'Int', 'Aud']
-    compliance = [slo_data['seguranca']['compliance'],
-                 slo_data['integridade']['compliance'],
-                 slo_data['auditabilidade']['compliance']]
-    colors_slo = [COLORS['success'] if c >= 80 else COLORS['warning'] if c >= 50 else COLORS['failure'] for c in compliance]
-
-    bars = ax3.bar(rnfs, compliance, color=colors_slo, alpha=0.8)
-    ax3.set_ylabel('Conformidade (%)', fontweight='bold')
-    ax3.set_title('SLOs por RNF', fontweight='bold')
-    ax3.set_ylim(0, 110)
-    ax3.grid(axis='y', alpha=0.3)
-    ax3.axhline(y=100, color='green', linestyle='--', alpha=0.5)
-
-    for bar, value in zip(bars, compliance):
-        height = bar.get_height()
-        ax3.text(bar.get_x() + bar.get_width()/2., height + 2,
-                f'{value:.0f}%', ha='center', va='bottom', fontsize=9, fontweight='bold')
-
-    # 4. Distribuição de resultados (pizza)
-    ax4 = fig.add_subplot(gs[2, :2])
-    sizes = [summary['total_successes'], summary['total_failures'], summary['total_errors']]
-    labels = [f'Sucessos\n({summary["total_successes"]})',
-             f'Falhas\n({summary["total_failures"]})',
-             f'Erros\n({summary["total_errors"]})']
-    colors_pie = [COLORS['success'], COLORS['failure'], COLORS['error']]
-
-    ax4.pie(sizes, labels=labels, colors=colors_pie, autopct='%1.1f%%',
-           startangle=90, textprops={'fontsize': 10, 'fontweight': 'bold'})
-    ax4.set_title('Distribuição de Resultados', fontweight='bold')
-
-    # 5. Tempo de execução
-    ax5 = fig.add_subplot(gs[2, 2])
-    scenario_names = [s['scenario'].split(':')[0].strip()[-1] for s in scenarios]
-    exec_times = [s['execution_time'] for s in scenarios]
-
-    bars = ax5.bar(scenario_names, exec_times, color=COLORS['info'], alpha=0.8)
-    ax5.set_ylabel('Tempo (s)', fontweight='bold')
-    ax5.set_title('Tempo de Execução', fontweight='bold')
-    ax5.grid(axis='y', alpha=0.3)
-
-    for bar, time_val in zip(bars, exec_times):
-        height = bar.get_height()
-        ax5.text(bar.get_x() + bar.get_width()/2., height,
-                f'{time_val:.2f}s', ha='center', va='bottom', fontsize=9)
-
-    plt.suptitle('Dashboard Executivo - Testes Automatizados',
-                fontsize=16, fontweight='bold', y=0.98)
-
-    output_file = output_dir / 'dashboard_executivo.png'
-    plt.savefig(output_file, dpi=300, bbox_inches='tight')
-    plt.close()
-
-    print(f"[OK] Grafico salvo: {output_file.name}")
-    return output_file
-
-
 def main():
     """Função principal."""
     print("="*80)
@@ -422,11 +311,6 @@ def main():
         charts.append(generate_slo_compliance_chart(results, output_dir))
     except Exception as e:
         print(f"[ERR] Erro ao gerar grafico de SLOs: {e}")
-
-    try:
-        charts.append(generate_overall_status_chart(results, output_dir))
-    except Exception as e:
-        print(f"[ERR] Erro ao gerar grafico de distribuicao: {e}")
 
     try:
         charts.append(generate_as_is_vs_to_be_chart(output_dir))
