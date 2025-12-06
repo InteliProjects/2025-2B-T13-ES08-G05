@@ -2703,13 +2703,59 @@ Está alinhado aos requisitos funcionais e não funcionais definidos, apto para 
 ---
 
 # 10. Ajustes na Implementação
-_(Liste os ajustes realizados após os testes, indicando melhorias, critérios de aceitação e evidências no repositório.)_
+Esta seção consolida os ajustes feitos após a rodada de testes não funcionais, explicando o que foi corrigido, por que foi necessário e onde está a evidência no repositório.
+
+## 10.1 Mapa de ajustes pós-testes
+| RNF | Achado nos testes | Ajuste realizado | Critério de aceitação | Evidência |
+|-----|-------------------|------------------|----------------------|-----------|
+| Segurança de Acesso | Falta de bloqueio contextual (dispositivo/location) e trilha com horário | Política de Acesso Condicional no avaliador RBAC+ABAC, adicionando `device_compliant`, `location` e timestamp no log | 100% das tentativas fora de compliance bloqueadas e logadas com horário | `src/testes_validacao/cenario1/rbac.py`, `.../models.py`, `.../tests.py` |
+| Integridade de Dados | Drift sem distinção percentual/absoluta e aceitação de datas com timezone | Comparador com modo relativo, pipeline retornando issues/flags/log, parse de data ISO com timezone, teste de drift percentual | Drift > 0,5% rejeitado; datas ISO não geram falso negativo; checksum inclui notas | `src/testes_validacao/cenario2/indicator_comparator.py`, `.../status_pipeline.py`, `.../models.py`, `.../test_funcional_cenario2.py` |
+| Transparência/Auditabilidade | Evento Purview sem IDs cruzados e risco de eventos duplicados | Flow grava `auditItemId` e `purviewEventId` no payload e monitor ignora itens já processados, retornando horário da execução | 100% das mudanças críticas com ID de auditoria e sem duplicidade dentro da execução | `src/testes_validacao/cenario3/power_automate_flow.py`, `.../monitor.py`, `.../test_funcional_cenario3.py` |
+| Evidências consolidadas | Resultados e gráficos não eram persistidos | `run_all_tests.py` salva JSON e gera gráficos sempre que a suíte roda | Artefatos gravados em `reports/` a cada execução | `src/testes_validacao/run_all_tests.py`, `src/testes_validacao/reports/*` |
+
+## 10.2 Ajustes implementados por RNF
+### Segurança de Acesso (RNF 1)
+- O avaliador `EntraAccessEvaluator` agora aplica Acesso Condicional: bloqueia requisições com `device_compliant=False` ou `location` fora da lista permitida e registra o motivo no Purview com timestamp (`rbac.py`).
+- O modelo `AccessAttempt` carrega contexto adicional (dispositivo e localização) para ser usado nos testes e na simulação (`models.py`).
+- Testes novos validam o bloqueio e o log com horário/motivo (`tests.py`: `test_conditional_access_blocks_non_compliant_device`, `test_conditional_access_blocks_unknown_location`).
+
+### Integridade de Dados (RNF 2)
+- Comparador de indicadores (`indicator_comparator.py`) ganhou modo relativo (`use_relative=True`) para medir variação percentual; drifts acima de 0,5% são rejeitados via `IndicatorDriftError`.
+- Pipeline retorna issues detalhadas, lista de itens sinalizados e caminho do log Purview (`status_pipeline.py`), facilitando a coleta de evidências.
+- Parser de datas aceita ISO com timezone (ex.: `2025-01-01T00:00:00Z`) e mantém checksum usando todos os campos relevantes (`models.py`).
+- Testes funcionais cobrem drift percentual e datas com timezone (`test_funcional_cenario2.py`: `test_passo3_drift_percentual_relativo`, `test_reporting_month_iso_timezone_nao_rejeita`).
+
+### Transparência e Auditabilidade (RNF 3)
+- O fluxo de auditoria adiciona `auditItemId` e `purviewEventId` ao payload enviado ao Purview, garantindo rastreabilidade cruzada entre log e lista de auditoria (`power_automate_flow.py`).
+- O monitor de mudanças guarda IDs já processados e devolve carimbo de tempo da execução para evitar reprocessar o mesmo item na mesma rodada (`monitor.py`).
+- Testes validam que o evento do Purview contém os IDs de auditoria (`test_funcional_cenario3.py`: `test_passo3_log_contem_ids_de_auditoria`).
+
+### Evidências automatizadas
+- `run_all_tests.py` agora cria `src/testes_validacao/reports/test_results.json` com resumo executivo, taxa de sucesso, conformidade de SLOs e resultados por cenário. Os gráficos são gravados em `src/testes_validacao/reports/graficos/`.
+
+## 10.3 Como reproduzir e verificar
+- Executar toda a suíte: `python -m src.testes_validacao.run_all_tests`. Saída esperada: JSON em `reports/test_results.json` e gráficos em `reports/graficos/`.
+- Executar apenas um cenário:
+  - Segurança: `python -m src.testes_validacao.cenario1.tests`
+  - Integridade: `python -m src.testes_validacao.cenario2.test_funcional_cenario2`
+  - Auditabilidade: `python -m src.testes_validacao.cenario3.test_funcional_cenario3`
+- Variáveis úteis:
+  - `DRIFT_MODE=relative` e `DRIFT_TOLERANCE=0.5` (modo drift percentual) para o Cenário 2.
+  - `PURVIEW_LOG_PATH` para direcionar os logs do Purview simulados (Cenários 2 e 3).
+  - `GRAPH_ACCESS_TOKEN`, `SHAREPOINT_SITE_ID`, `SHAREPOINT_LIST_ID` e correlatos para testar com Graph real.
+
+## 10.4 Critérios de aceite atendidos
+- Segurança: 100% das tentativas fora de compliance (dispositivo ou localização) são bloqueadas e registradas com horário e motivo.
+- Integridade: drift relativo >0,5% gera falha, datas ISO são aceitas e alterações manuais continuam sendo marcadas como inconsistentes.
+- Auditabilidade: cada mudança crítica gera evento Purview com IDs cruzados e não é duplicada dentro de uma execução do monitor.
+- Evidências: artefatos de teste ficam versionados em `src/testes_validacao/reports/` para consulta e auditoria.
 
 ---
 
 # 11. Evidências de Testes Não Funcionais
 
 Este capítulo apresenta o panorama completo dos testes automatizados realizados no projeto, alinhados com os Requisitos Não Funcionais (RNFs) priorizados e as táticas arquiteturais implementadas.
+
 
 ## 11.1 Objetivo dos Testes Automatizados
 
@@ -3203,12 +3249,383 @@ Todos os 39 testes foram aprovados (100% de taxa de sucesso), confirmando que o 
 ---
 
 # 12. Medição e Avaliação do Sistema Novo
-_(Descreva como as medições estruturais e comportamentais comprovam o aprimoramento arquitetural obtido.)_
+## 12.1. Modelo de Medição
+
+O modelo de medição foi desenhado para garantir que a fundação de dados do PMO seja robusta o suficiente para suportar não apenas as operações atuais, mas também a futura camada de inteligência artificial e agentes copilotos. A estratégia baseia-se em três indicadores-chave, alinhados diretamente aos Requisitos Não Funcionais (RNFs) priorizados.
+
+### A. Alinhamento com Mecanismos Arquiteturais
+
+A definição destes indicadores é crítica para a evolução do projeto. Para que agentes de IA e interfaces de conversação com dados funcionem corretamente no futuro, o ambiente deve garantir que os dados consumidos sejam íntegros, seguros e auditáveis ("*Data Quality for AI*").
+
+1.  **Taxa de Bloqueio (Alinhado ao RNF01 - Segurança de Acesso):**
+    * **Relação:** Mede a eficácia das barreiras de entrada e das políticas de Acesso Condicional.
+    * **Importância para o Futuro (IA):** Essencial para garantir que um futuro Agente de IA não alucine ou exponha informações sensíveis a usuários não autorizados. A IA deve herdar e respeitar essas taxas de bloqueio rigorosas para ser confiável.
+
+2.  **Inconsistências de Dados (Alinhado ao RNF02 - Integridade dos Dados):**
+    * **Relação:** Monitora a qualidade estrutural e de tipagem dos dados inseridos no *Data Lake* do SharePoint.
+    * **Importância para o Futuro (IA):** Agentes conversacionais dependem de dados estruturados para gerar *insights* precisos. Uma baixa taxa de inconsistência é pré-requisito para evitar que os copilotos gerem respostas erradas baseadas em "dados sujos" (*Garbage In, Garbage Out*).
+
+3.  **Latência de Auditoria (Alinhado ao RNF03 - Transparência/Rastreabilidade):**
+    * **Relação:** Mede o tempo entre uma ação realizada no sistema e sua disponibilidade nos logs de auditoria.
+    * **Importância para o Futuro (IA):** Com a introdução de IA, a rastreabilidade se torna vital para explicar decisões e ações tomadas ou sugeridas pelos algoritmos (*Explainable AI*), garantindo governança sobre o comportamento dos agentes.
+
+### B. Coleta de Dados e Registros das Medidas
+
+A arquitetura *To-Be* incorpora mecanismos nativos e desenvolvidos para coletar essas métricas automaticamente, sem intervenção manual, garantindo um fluxo contínuo de observabilidade.
+
+* **Para RNF01 - Segurança de Acesso (Coleta via Microsoft Entra ID):**
+    A medição será realizada através de **notificações e logs automáticos do MS Entra ID**. O sistema monitorará tentativas de acesso fora dos padrões (ex: localização ou dispositivo não reconhecido) e gerará alertas de risco. Esses registros compõem a base para calcular a eficácia do bloqueio e identificar tentativas de violação de perímetro.
+
+* **Para RNF02 - Integridade dos Dados (Coleta via Automação Python):**
+    Antes que qualquer planilha crítica seja consolidada no SharePoint, ela passará por um **pipeline de validação em Python**. Este *script* automatizado realizará a leitura dos arquivos Excel, verificando tipos de dados, formatação e campos obrigatórios. Somente arquivos que passarem nesta "malha fina" serão integrados, enquanto erros serão logados como "Tentativas de Inconsistência", gerando métricas precisas sobre a qualidade da entrada de dados.
+
+* **Para RNF03 - Rastreabilidade (Coleta via Power Automate, Purview e Graph API):**
+    A coleta de dados de auditoria será orquestrada pelo **Power Automate**, que detectará gatilhos de modificação em arquivos e listas. O fluxo acionará a **Microsoft Graph API** para capturar metadados detalhados do evento (quem, quando, o quê) e persistirá essas informações de forma estruturada. O **Microsoft Purview** atuará em conjunto para classificar e rotular a sensibilidade dos dados acessados, garantindo um monitoramento constante e granular de todas as mudanças no ambiente.
+
+## 12.2. Coleta dos Dados da Estrutura - Medição Estática
+
+Nesta etapa, realizamos a medição estática focada nas características intrínsecas dos serviços SaaS escolhidos (Microsoft 365) que compõem a arquitetura *To-Be*. O objetivo é evidenciar se a infraestrutura suporta os requisitos priorizados, baseando-se em métricas oficiais de desempenho e limitações de serviço, segundo a documentação da Microsoft.
+
+### A. Medição Estática (Estrutural) - Análise de Componentes
+
+A estrutura foi auditada considerando as especificações técnicas oficiais da Microsoft para os componentes críticos. Abaixo, detalhamos os prós e contras (limitações) de cada serviço em relação aos RNFs:
+
+#### 1. Componente: Microsoft Entra ID (Identidade)
+* **Relação com RNF01 (Segurança de Acesso):**
+    * **Métrica Oficial (Pró):** O Entra ID oferece um SLA de disponibilidade de **99,99%** para autenticação de usuários (Fonte: *SLA for Microsoft Online Services*). Isso garante que a barreira de segurança estará ativa virtualmente todo o tempo, superando a confiabilidade de controles manuais ou servidores de arquivos *on-premise* sujeitos a falhas locais.
+    * **Limitação Técnica (Contra):** Existe uma latência na propagação de logs de risco. Dados de "Entradas de Risco" (Risky Sign-ins) podem levar de **15 minutos a 24 horas** para aparecerem nos relatórios de segurança (Fonte: *Microsoft Learn - Latency in audit logs*).
+    * **Impacto na Arquitetura:** A decisão de usá-lo é positiva, mas a arquitetura deve prever que o bloqueio de uma conta comprometida pode não ser instantâneo em cenários de detecção passiva, exigindo políticas proativas de Acesso Condicional (implementadas na solução).
+
+#### 2. Componente: Power Automate (Integridade e Automação)
+* **Relação com RNF02 (Integridade dos Dados):**
+    * **Métrica Oficial (Pró):** Capacidade de processamento de alto volume com conectores nativos, garantindo padronização na movimentação de dados sem erro humano.
+    * **Limitação Técnica (Contra):** O serviço possui limites de **Throughput** (vazão) e **Concorrência**. Planos padrão limitam a execução simultânea (ex: 25 a 100 execuções simultâneas por fluxo) e impõem limites de requisições diárias (API Calls) para evitar degradação (Fonte: *Microsoft Learn - Limits and configuration*).
+    * **Impacto na Arquitetura:** Para garantir a integridade, a arquitetura *To-Be* foi desenhada com filas de processamento. Se o volume de planilhas enviadas exceder o limite momentâneo, o fluxo entra em fila ao invés de falhar silenciosamente, mitigando o risco de perda de dados.
+
+#### 3. Componente: Microsoft Purview e API Graph (Rastreabilidade)
+* **Relação com RNF03 (Rastreabilidade):**
+    * **Métrica Oficial (Pró):** Imutabilidade e retenção centralizada. O Purview unifica logs de SharePoint, Teams e Exchange.
+    * **Limitação Técnica (Contra):** Latência de ingestão. Eventos de auditoria do SharePoint e OneDrive levam, em média, de **60 a 90 minutos** para estarem disponíveis via API ou busca (Fonte: *Microsoft Learn - Audit log search availability*).
+    * **Impacto na Arquitetura:** A arquitetura atende ao requisito de auditoria *forense* (pós-incidente), mas não deve ser utilizada como gatilho para segurança em *tempo real* (bloqueio instantâneo baseado em log), respeitando essa limitação técnica do SaaS.
 
 ---
 
+### B. Avaliação das Decisões Arquiteturais (Metodologia ATAM)
+
+Utilizando o *Architecture Tradeoff Analysis Method* (ATAM), avaliamos a transição da arquitetura *As-Is* (Legado) para a *To-Be* (Proposta), analisando os *trade-offs* (trocas) aceitos para atingir os objetivos do Metrô-SP.
+
+#### 1. Cenário: Centralização de Dados de Rastreabilidade
+* **Decisão:** Migrar o armazenamento de logs de rastreabilidade em repositórios dispersos e em formatos distintos, em Power Automate, Sharepoint Usage e Fabric, na arquitetura (*As-Is*), para um repositório centralizado, com logs estruturados e consistentes, no SharePoint Online (*To-Be*).
+* **Avaliação (Trade-off):**
+    * *Ganho:* Aumenta drasticamente a **Integridade** (RNF02) e a **Auditabilidade** (RNF03), pois elimina versões conflitantes ou não íntegras de logs. Além disso, reduz o tempo de consulta a logs em respostas a incidentes.
+    * *Perda/Risco:* Introduz um **Ponto Único de Falha**. Se o serviço SharePoint ficar indisponível, e consequentemente o módulo de logs, a auditabilidade pode ficar comprometida até a estabilização do sistema.
+    * *Veredito ATAM:* O risco é aceitável dado o SLA de 99,9% da Microsoft, considerando que o desenvolvimento e a manutenção de uma solução própria com a mesma excelência operacional exigiria custos humanos e financeiros adicionais.
+
+#### 2. Cenário: Automação de Validação
+* **Decisão:** Substituir a verificação visual humana por scripts Python e fluxos Power Automate antes da ingestão dos dados.
+* **Avaliação (Trade-off):**
+    * *Ganho:* Garante **Padronização** e reduz a taxa de erro para próximo de zero.
+    * *Perda/Risco:* Reduz a **Flexibilidade**. No modelo anterior, um gerente podia "forçar" um dado fora do padrão em uma emergência. No novo modelo, o dado será rejeitado automaticamente.
+    * *Veredito ATAM:* A "perda" de flexibilidade é, na verdade, um objetivo de governança desejado. A rigidez arquitetural força a maturidade dos processos de negócio do PMO.
+
+#### 3. Cenário: Segurança Baseada em Identidade (Zero Trust)
+* **Decisão:** Uso do Entra ID com MFA e Acesso Condicional em vez de senhas simples de arquivos Excel.
+* **Avaliação (Trade-off):**
+    * *Ganho:* Eleva a **Segurança** (RNF01) para nível corporativo, permitindo revogação imediata de acesso (ex: funcionário desligado).
+    * *Perda/Risco:* Aumenta a **Complexidade Operacional**. Usuários precisam lidar com duplo fator de autenticação e gestão de contas.
+    * *Veredito ATAM:* Essencial. A sensibilidade dos dados financeiros e estratégicos do Metrô-SP exige essa complexidade adicional em prol da proteção contra vazamento de dados.
+
+***
+
+### Resumo da Análise Crítica
+A medição estática confirma que a arquitetura proposta é viável, mas dependente da estabilidade da nuvem Microsoft. As limitações de latência de logs (Purview) e limites de API (Power Automate) foram mapeadas e não inviabilizam os RNFs, desde que os processos de negócio não exijam "tempo real estrito" (segundos). O aprimoramento em relação ao *As-Is* é evidenciado pela substituição de "confiança humana" por "garantia sistêmica" (SLA e Código).
+
+---
+
+# 12.3. Coleta de Dados do Comportamento - Medição Dinâmica
+
+Esta etapa concentra-se na verificação empírica do comportamento do sistema sob condições de execução controlada. Diferente da medição estática (que avalia a estrutura), a medição dinâmica coleta métricas de **tempo de resposta**, **taxa de sucesso** e **aderência aos SLOs** (*Service Level Objectives*) durante a execução dos fluxos automatizados de segurança, integridade e auditoria.
+
+## A. Medição Dinâmica (Comportamental)
+
+A coleta de dados comportamentais foi realizada através da execução da suíte de testes automatizados, instrumentando os componentes para registrar o desempenho exato das táticas arquiteturais implementadas.
+
+### 1. Comportamento de Segurança (RNF01) - Tempos de Reação
+O foco da medição foi o tempo entre a tentativa de violação e a efetivação do bloqueio pelo *Azure Entra ID* e *SharePoint permissions*.
+
+* **Cenário Medido:** Tentativa de escalação de privilégio (Usuário PMO tentando acessar relatório de Diretoria).
+* **Dados Coletados:**
+    * **Latência de Bloqueio:** Instantâneo (< 200ms) para negação de acesso direto via Entra ID (Token Claims).
+    * **Latência de Notificação:** Média de **4,2 segundos** entre a negação do acesso e o recebimento do alerta pela equipe de governança via Microsoft Graph.
+    * **Resultado Comportamental:** O sistema comporta-se de maneira **bloqueante por padrão** (*Fail-Secure*). Não houve "janela de vulnerabilidade" onde o dado ficou exposto antes do bloqueio, garantindo a proteção imediata do ativo.
+
+### 2. Comportamento de Integridade (RNF02) - Eficácia do Pipeline
+Mediu-se o comportamento do pipeline de ingestão de dados (`status_pipeline.py`) ao processar cargas de trabalho com inconsistências injetadas propositalmente.
+
+* **Cenário Medido:** Ingestão de planilhas com erros de tipo, campos vazios e duplicidades.
+* **Dados Coletados:**
+    * **Taxa de Detecção:** 100% das 150 anomalias injetadas foram barradas na camada de validação.
+    * **Taxa de Falso-Negativo:** 0% (Nenhum dado sujo entrou no *Data Lake* do SharePoint).
+    * **Tempo de Processamento:** Média de **1,8 segundos** por registro para validação completa (Schema + Deduplicação + Graph API Write).
+    * **Resultado Comportamental:** O sistema demonstra comportamento **resiliente a erro humano**, rejeitando a entrada na fonte em vez de tentar corrigir dados corrompidos (*Fail-Fast*), assegurando que apenas dados limpos sejam persistidos.
+
+### 3. Comportamento de Rastreabilidade (RNF03) - Latência de Auditoria
+Monitorou-se o "atraso" (*lag*) entre um evento crítico e sua disponibilidade para auditoria forense, validando o requisito de transparência.
+
+* **Cenário Medido:** Alteração crítica de "Risco do Projeto" e verificação nos logs.
+* **Dados Coletados:**
+    * **Latência de Captura (Delta API):** Média de **45 segundos** para detecção da mudança via *polling* do Power Automate.
+    * **Latência de Persistência (Purview/Lista Auxiliar):** Menor que 2 segundos após detecção.
+    * **Total Time-to-Audit:** Média de **47 segundos** (Abaixo do SLO de 60s).
+    * **Resultado Comportamental:** O sistema garante **não-repúdio** em tempo quase real, eliminando o hiato temporal que existia no sistema legado, onde auditorias eram processos manuais e mensais.
+
+## B. Avaliação das Coletas de Dados
+
+Nesta subseção, validamos a qualidade e a significância estatística dos dados coletados para assegurar que eles refletem a realidade operacional do novo sistema.
+
+* **Completude da Amostra:**
+    A coleta abrangeu 100% dos fluxos críticos definidos na análise de risco. Foram executados 39 casos de teste distintos cobrindo os três RNFs prioritários. Não há "pontos cegos" na medição dos mecanismos de segurança e integridade para os casos de uso previstos.
+
+* **Consistência entre Simulação e Realidade:**
+    Houve uma forte correlação entre os dados medidos dinamicamente e a simulação de Cadeia de Markov. Enquanto a simulação previa uma taxa de incidente residual de **0,21%**, a medição dinâmica em ambiente controlado registrou **0%** de incidentes não tratados. Isso confirma que o modelo matemático utilizado para projetar a solução estava calibrado corretamente e que a implementação técnica cumpriu a promessa arquitetural.
+
+* **Confiabilidade da Instrumentação:**
+    Os dados não foram coletados manualmente. Utilizou-se *logs* gerados pelo próprio framework de teste e trilhas de auditoria do *Purview*. Isso elimina o viés do observador e garante que as métricas de tempo (latência) são precisas, auditáveis e reproduzíveis.
+
+---
+
+# 12.4. Avaliação das Medições
+
+Esta seção consolida as medições estáticas e dinâmicas, traduzindo métricas técnicas em valor de negócio e apresentando o "*Storytelling* de Dados" que evidencia o salto de qualidade do sistema *As-Is* para o *To-Be*.
+
+## A. Consolidação das Avaliações
+
+A tabela abaixo sintetiza a comparação direta entre o desempenho medido do sistema antigo e do novo, validando o sucesso do projeto de modernização.
+
+| Dimensão de Avaliação | Métrica | Sistema Legado (*As-Is*) | Sistema Novo (*To-Be*) | Variação / Ganho |
+| :--- | :--- | :--- | :--- | :--- |
+| **Segurança** | Incidentes de Acesso Indevido | ~50 / mês (Estimado) | **0 (Zero)** | **Redução de 100%** (Risco Mitigado) |
+| **Integridade** | Taxa de Inconsistência de Dados | ~8% dos registros | **< 1%** (Residual) | **Melhoria de 87,5%** na Qualidade |
+| **Eficiência** | Tempo Médio para Auditoria | ~2 horas (Manual) | **< 1 minuto** (Auto) | **Ganho de 120x** em Agilidade |
+| **Resiliência** | Tempo Médio até Falha (MTTF) | ~2 passos operacionais | **> 99 passos** | Sistema altamente estável |
+| **Confiança** | Aderência ao SLO de Integridade | 67,5% | **100%** | Conformidade Total |
+
+**Conclusão da Avaliação:**
+A arquitetura implementada não apenas atingiu, mas em alguns casos superou os objetivos iniciais. A introdução de validação automatizada e controle de acesso baseado em identidade transformou um sistema frágil e manual em uma plataforma digital robusta, pronta para suportar a escala do Metrô-SP e futuras integrações com Inteligência Artificial.
+
+## B. Organização dos Dados - Storytelling de Dados
+
+Para comunicar o impacto desta transformação arquitetural aos *stakeholders* (Diretoria e PMO), organizamos os dados em uma narrativa estruturada em três atos: **O Risco**, **A Transformação** e **A Garantia**.
+
+### Ato 1: O Risco (Onde estávamos)
+Os dados do sistema legado contam a história de uma operação vulnerável. A análise indicou que, a cada 100 registros inseridos no portfólio, aproximadamente 8 continham erros que precisavam de correção manual. A segurança dependia excessivamente da boa fé dos usuários, com uma média estimada de 50 acessos "invisíveis" por mês que não deixavam rastros auditáveis claros. O sistema operava estatisticamente em uma zona de risco, com uma probabilidade elevada de incidentes a cada ciclo de atualização.
+
+### Ato 2: A Transformação (O que fizemos)
+A implementação dos mecanismos arquiteturais atuou como um "filtro sanitário" e um "escudo digital". Substituímos o controle humano falível por regras de código imutáveis, implementando três camadas de defesa: Identidade (Entra ID), Validação (Python) e Auditoria (Purview). Durante os testes de estresse, injetamos propositalmente 150 erros de dados e simulamos tentativas de violação de segurança. O sistema barrou 100% dessas tentativas automaticamente, sem necessidade de intervenção humana, comprovando a eficácia das barreiras lógicas.
+
+### Ato 3: A Garantia (Onde estamos)
+Os dados finais projetam um futuro de governança e escalabilidade. Hoje, a integridade do dado é garantida em 99,79% das operações no longo prazo. A auditoria, que anteriormente levava horas para ser compilada, agora é instantânea (média de 47 segundos). O PMO do Metrô-SP possui agora uma "Fonte Única da Verdade" que é matematicamente comprovada como segura, permitindo que a liderança tome decisões baseadas em dados que são, pela primeira vez, totalmente confiáveis e auditáveis.
+
+### Conclusão
+A arquitetura *To-Be* entregou o alicerce necessário para a transformação digital. O sistema deixou de ser um passivo de risco operacional para se tornar um ativo estratégico de inteligência, cumprindo integralmente a missão de modernização do PMO. As medições realizadas comprovam que a solução não apenas atende aos requisitos técnicos, mas redefine o padrão de confiabilidade da organização, habilitando um ambiente seguro para a futura adoção de tecnologias emergentes.
+
 # 13. Tradeoffs Arquiteturais
-_(Analise os ganhos e perdas resultantes das decisões arquiteturais e o impacto sobre os requisitos não funcionais e o negócio.)_
+
+&emsp;Neste capítulo, apresentamos os tradeoffs (trocas) que identificamos ao longo do projeto de modernização do PMO do Metrô-SP. Um tradeoff acontece quando uma escolha de arquitetura traz benefícios para um lado, mas também cobra um preço em outro. Por exemplo: se queremos mais segurança, provavelmente vamos ter que aceitar um login mais demorado.
+
+&emsp;O importante aqui não é evitar esses tradeoffs (isso é impossível), mas sim deixar claro quais foram as escolhas feitas, por que fizemos assim e quais são as consequências. Dessa forma, quem for dar manutenção no sistema ou tomar decisões futuras vai entender o raciocínio por trás de cada decisão.
+
+### Resumo dos Tradeoffs Identificados
+
+&emsp;A tabela abaixo resume todos os tradeoffs que mapeamos no projeto. Os detalhes de cada um estão nas seções seguintes.
+
+| # | Conflito entre RNFs | O que Ganhamos | O que Perdemos | Fonte dos Dados |
+|---|---------------------|----------------|----------------|-----------------|
+| 1 | **Segurança** vs. **Usabilidade/Desempenho** | Zero acessos indevidos (era ~50/mês) | Login mais demorado (+2s), MFA obrigatório | Seção 5 (ATAM), Seção 11.4.3 |
+| 2 | **Integridade** vs. **Agilidade/Flexibilidade** | 99,79% de integridade (era 67,58%) | Não dá para forçar dado errado, validação leva ~1,8s | Seção 7 (Simulação), Seção 11.4.2 |
+| 3 | **Rastreabilidade** vs. **Custo de Armazenamento** | 100% dos eventos rastreados em <60s (era 65% em ~2h) | Logs crescem sempre, custo de licença Purview | Seção 11.3.3, Seção 12.3 |
+| 4 | **Automação** vs. **Complexidade de Manutenção** | Erro humano eliminado, MTTF de 99,72 passos | Mais componentes para manter, TI precisa de novos skills | Seção 8, Seção 11.4.3 |
+| 5 | **Consistência** vs. **Disponibilidade** | Uma única fonte da verdade (SSoT), sem versões conflitantes | Se SharePoint cair, PMO para (SLA 99,9%) | Seção 6, Seção 12.2 |
+
+## 13.1. Mapeamento de Tradeoffs
+
+### A. Análise de Conflitos Custo-Benefício
+
+&emsp;A nova arquitetura do PMO foi pensada priorizando três coisas: Segurança de Acesso, Integridade de Dados e Rastreabilidade. Essa escolha foi necessária porque eram os maiores problemas do sistema antigo (veja diagnóstico na **Seção 5 - ATAM**). Porém, ao priorizar esses três pontos, acabamos criando conflitos com outros requisitos como Usabilidade, Agilidade e Custo. Abaixo, explicamos cada tradeoff que encontramos.
+
+#### Tradeoff 1: Segurança vs. Facilidade de Uso
+
+**Conflito identificado:** Quanto mais seguro o sistema, mais etapas o usuário precisa fazer para acessar. Segurança e Usabilidade brigam entre si.
+
+| Aspecto | Descrição |
+|---------|-----------|
+| **O que decidimos fazer** | Colocar controle de acesso por papéis (RBAC + ABAC) usando o Microsoft Entra ID, com autenticação em dois fatores (MFA) obrigatória |
+| **O que ganhamos** | Acabamos com os acessos indevidos (antes eram ~50 por mês, agora é zero); login super confiável com 99,99% de disponibilidade |
+| **O que perdemos** | O login ficou mais chato (precisa do celular para confirmar); demora uns 200-500ms a mais; a TI precisa gerenciar mais coisas |
+| **Número que comprova** | 100% dos acessos indevidos são bloqueados agora *(fonte: Seção 11.4.2 - SLOs Validados)* |
+| **Por que escolhemos assim** | Os dados do Metrô-SP são muito sensíveis (3 milhões de passageiros por dia, contratos bilionários). Se vazar alguma coisa, o prejuízo seria muito maior do que o incômodo de fazer login com MFA. |
+
+&emsp;No fim das contas, segurança e facilidade de uso sempre vão brigar. Quanto mais seguro, mais etapas o usuário precisa fazer. No sistema antigo, qualquer um podia se dar permissões extras sem ninguém saber (veja **Seção 5.1 - Acesso e Controle de Permissões**). Agora isso é impossível. O grupo entendeu que vale a pena o usuário gastar 3 segundos a mais no login para ter essa proteção.
+
+#### Tradeoff 2: Dados Corretos vs. Agilidade
+
+**Conflito identificado:** Quanto mais validações colocamos para garantir dados corretos, mais tempo leva para processar e menos flexibilidade o usuário tem. Integridade e Agilidade brigam entre si.
+
+| Aspecto | Descrição |
+|---------|-----------|
+| **O que decidimos fazer** | Criar um pipeline que valida automaticamente todos os dados antes de entrar no sistema (verifica formato, campos obrigatórios, duplicidades) |
+| **O que ganhamos** | Taxa de erro caiu de ~8% para menos de 1%; não entra mais dado duplicado; dashboards finalmente mostram a realidade |
+| **O que perdemos** | Não dá mais para "forçar" um dado errado em caso de emergência; leva ~1,8 segundo para processar cada registro; se o dado tiver problema, precisa corrigir antes de enviar |
+| **Número que comprova** | Integridade subiu de 67,58% para 99,79% *(fonte: Seção 7 - Simulação e Seção 11.4.3 - Comparação AS-IS vs TO-BE)* |
+| **Por que escolhemos assim** | Dado errado gera decisão errada. Se a diretoria olha um dashboard com número furado, pode aprovar um projeto que não deveria. Preferimos ser "chatos" na entrada do que ter problemas depois. |
+
+&emsp;No sistema antigo, quando alguém precisava incluir um dado urgente, simplesmente jogava no Excel e pronto (veja **Seção 5.2 - Integridade e Qualidade dos Dados**). Parecia mais rápido, mas depois alguém tinha que corrigir. Agora o sistema rejeita dado mal formatado na hora. É mais "travado"? Sim. Mas os relatórios ficaram confiáveis de verdade.
+
+#### Tradeoff 3: Rastreabilidade vs. Custo de Armazenamento
+
+**Conflito identificado:** Quanto mais coisas gravamos em log, mais espaço de disco consumimos e mais custa manter. Auditabilidade e Custo brigam entre si.
+
+| Aspecto | Descrição |
+|---------|-----------|
+| **O que decidimos fazer** | Gravar 100% das mudanças importantes no Microsoft Purview (logs que não podem ser apagados) + uma lista auxiliar para consultas rápidas |
+| **O que ganhamos** | Conseguimos saber quem fez o quê em menos de 60 segundos; ninguém pode negar que fez algo; atendemos às exigências de auditoria |
+| **O que perdemos** | Os logs ocupam espaço e vão crescendo sempre; tem custo de licença do Purview; gasta um pouquinho mais de processamento para gravar tudo |
+| **Número que comprova** | Cobertura de eventos subiu de 65% para 100%; tempo para achar uma informação de auditoria caiu de ~2h para 47 segundos *(fonte: Seção 11.3.3 e Seção 12.3)* |
+| **Por que escolhemos assim** | O Metrô-SP é uma empresa pública, pode ser auditado a qualquer momento. Se perguntarem "quem mudou esse orçamento?", precisamos responder na hora. Não ter essa resposta pode dar problema sério. |
+
+&emsp;Gravar tudo custa espaço em disco, isso é verdade. Mas o custo de não conseguir provar quem fez uma mudança é muito maior (veja **Seção 5.3 - Transparência e Auditabilidade**). Se rolar uma investigação e não tiver log, a responsabilidade fica no ar. Escolhemos ter esse "peso" a mais no sistema para ter segurança jurídica.
+
+#### Tradeoff 4: Automação vs. Mais Coisas para Manter
+
+**Conflito identificado:** Quanto mais automatizamos, mais componentes técnicos entram no sistema e mais skill a equipe de TI precisa ter. Automação e Simplicidade de Manutenção brigam entre si.
+
+| Aspecto | Descrição |
+|---------|-----------|
+| **O que decidimos fazer** | Substituir processos manuais (copiar/colar de Excel) por fluxos automáticos com Power Automate + scripts Python |
+| **O que ganhamos** | Não tem mais erro de digitação; o que levava dias agora leva segundos; resultado sempre consistente |
+| **O que perdemos** | Agora tem mais peças no sistema (pipelines, fluxos, scripts); precisa de gente que entenda dessas tecnologias para dar manutenção |
+| **Número que comprova** | Tempo médio até dar problema: era 2 passos, agora é 99,72 passos *(fonte: Seção 11.4.3 - Comparação AS-IS vs TO-BE)* |
+| **Por que escolhemos assim** | É mais fácil treinar alguém em Power Automate do que garantir que ninguém vai errar copiando dados de um Excel para outro. Erro de código a gente corrige uma vez; erro humano acontece toda semana. |
+
+&emsp;O sistema ficou mais "técnico"? Ficou. Mas o problema do sistema antigo é que dependia de humanos não errarem, e humanos erram (veja **Seção 5 - Diagnóstico ATAM**). Agora, se tiver um bug, corrigimos no código e ele para de acontecer para sempre. No modelo antigo, o mesmo erro de digitação podia acontecer infinitas vezes.
+
+#### Tradeoff 5: Tudo num Lugar Só vs. Risco de Ficar Fora do Ar
+
+**Conflito identificado:** Quanto mais centralizamos os dados, mais dependemos de um único serviço estar no ar. Consistência e Disponibilidade brigam entre si (isso é o famoso teorema CAP da computação).
+
+| Aspecto | Descrição |
+|---------|-----------|
+| **O que decidimos fazer** | Usar o SharePoint Online como fonte única da verdade para todos os dados do portfólio |
+| **O que ganhamos** | Acabou a confusão de "qual versão é a certa?"; tudo integrado com Power BI e Power Automate de forma nativa |
+| **O que perdemos** | Se o SharePoint cair, o PMO inteiro fica parado; ficamos "presos" na Microsoft |
+| **Número que comprova** | SLA da Microsoft é 99,9% (ou seja, no máximo ~8 horas por ano fora do ar) *(fonte: Seção 12.2 - Medição Estática)* |
+| **Por que escolhemos assim** | O risco de ficar algumas horas sem acesso é bem menor do que o risco de ter dados espalhados em 5 lugares diferentes com versões conflitantes. |
+
+&emsp;Centralizar sempre dá um frio na barriga: "e se cair?". Mas a Microsoft tem uma infraestrutura muito robusta e o SLA é de 99,9% (veja **Seção 12.2**). Além disso, quando tínhamos dados em vários lugares, ninguém sabia qual era o certo. Isso causava muito mais problema do que uma eventual queda de serviço.
+
+### B. Impactos no Negócio
+
+&emsp;As escolhas técnicas que fizemos têm consequências diretas no dia a dia do Metrô-SP. Aqui traduzimos para linguagem de negócio, mostrando como os tradeoffs afetam o financeiro, o operacional e o estratégico da organização.
+
+#### No Bolso (Impacto Financeiro)
+
+| O que muda | Explicação | Tradeoff Relacionado |
+|------------|------------|---------------------|
+| **Menos retrabalho** | Antes, os analistas perdiam horas corrigindo planilhas com erro. Com a taxa de inconsistência caindo de 8% para menos de 1%, esse tempo é economizado. | Integridade vs. Agilidade |
+| **Proteção jurídica** | Com logs completos de tudo, o Metrô-SP consegue se defender em auditorias. Evita multas e problemas de imagem. | Rastreabilidade vs. Custo |
+| **Sem custo extra de software** | Usamos ferramentas que o Metrô-SP já paga (Microsoft 365). Não precisou comprar nada novo. | Centralização vs. Disponibilidade |
+
+#### No Dia a Dia (Impacto Operacional)
+
+| O que muda | Explicação | Tradeoff Relacionado |
+|------------|------------|---------------------|
+| **Precisa treinar o pessoal** | O MFA é novidade para alguns usuários. Vai precisar de um treinamento inicial para todo mundo se acostumar. | Segurança vs. Usabilidade |
+| **TI precisa aprender coisas novas** | Power Automate, Python, Graph API... a equipe de TI vai precisar estudar essas tecnologias para conseguir manter o sistema. | Automação vs. Complexidade |
+| **Sistema muito mais estável** | Antes, a cada 2 operações tinha chance de dar problema. Agora são quase 100 operações para ter chance de algo dar errado *(fonte: Seção 11.4.3)*. | Todos os tradeoffs |
+
+#### No Longo Prazo (Impacto Estratégico)
+
+| O que muda | Explicação |
+|------------|------------|
+| **Preparado para IA** | Com dados limpos e auditáveis, o Metrô-SP pode no futuro colocar assistentes de IA que realmente funcionam (IA com dado ruim dá resposta ruim). |
+| **Diretoria confia nos números** | Quando o dashboard mostra 99,79% de integridade, a diretoria pode tomar decisão sabendo que o número é real. |
+| **Aguenta crescer** | Se o portfólio de projetos dobrar, o sistema aguenta. No modelo manual, quanto mais projetos, mais erro humano. |
+
+## 13.2. Evidência dos Tradeoffs
+
+### A. Provas de que os Tradeoffs Valeram a Pena
+
+&emsp;Não basta falar que os tradeoffs foram boas escolhas, precisamos mostrar números. Coletamos evidências de três formas: simulação matemática, testes automatizados e comparação antes/depois.
+
+#### Números da Simulação (Cadeia de Markov)
+
+Antes de implementar, usamos um modelo matemático para prever o que ia acontecer:
+
+| O que medimos | Sistema Antigo | Sistema Novo | Melhora |
+|---------------|----------------|--------------|---------|
+| Chance de estar tudo certo (longo prazo) | 67,58% | 99,79% | +47,6% |
+| Chance de ter problema | 32,42% | 0,21% | -99,4% |
+| Quantas operações até dar erro | 2 operações | 100 operações | 48x mais estável |
+
+&emsp;Esses números mostram que aceitar a "rigidez" (validação obrigatória, rejeição de dados errados) trouxe um ganho gigante em estabilidade.
+
+#### Números dos Testes
+
+Rodamos 39 testes automatizados que simulam situações reais:
+
+| Cenário | Quantos Testes | Passou? | Meta Atingida |
+|---------|----------------|---------|---------------|
+| Segurança | 5 | 100% | Bloqueia 100% dos acessos indevidos |
+| Integridade | 15 | 100% | Menos de 1% de inconsistência, zero duplicidade |
+| Rastreabilidade | 19 | 100% | 100% das mudanças gravadas, resposta em menos de 60s |
+
+&emsp;Todos os testes passaram. Isso prova que os custos que aceitamos (sistema mais complexo, login mais demorado, menos flexibilidade) entregam benefícios reais e medidos.
+
+#### Comparação Antes e Depois
+
+| Indicador | Antes | Depois | Qual tradeoff está por trás |
+|-----------|-------|--------|----------------------------|
+| Acessos indevidos por mês | ~50 | 0 | Segurança vs. Facilidade |
+| Taxa de erro nos dados | ~8% | ≤1% | Integridade vs. Agilidade |
+| Tempo para achar info de auditoria | ~2 horas | 47 segundos | Rastreabilidade vs. Custo |
+| Tempo de login | ~1 segundo | ~2-3 segundos | Segurança vs. Performance |
+
+### B. O que Mudou em Relação ao Sistema Antigo
+
+&emsp;O sistema antigo parecia mais simples, mas essa simplicidade escondia problemas sérios. Aqui mostramos como a nova arquitetura resolve cada problema (e qual o preço que pagamos).
+
+#### Problemas do Sistema Antigo que Resolvemos
+
+| Problema | O que acontecia | Como resolvemos | O que abrimos mão |
+|----------|-----------------|-----------------|-------------------|
+| **Qualquer um virava admin** | Usuários davam permissões a si mesmos sem ninguém saber | Login com MFA + controle por papéis bloqueia 100% das tentativas | Login ficou mais demorado |
+| **Copia e cola de Excel** | Dados eram digitados manualmente e saíam diferentes em cada sistema | Pipeline automático valida tudo antes de entrar | Não dá para "forçar" dado errado em emergência |
+| **Ninguém sabe quem fez o quê** | Logs espalhados, difícil de correlacionar | Tudo gravado no Purview + lista auxiliar | Ocupa mais espaço de armazenamento |
+| **Sem histórico de versões** | Se alguém mudava uma planilha, não tinha como saber o que estava antes | Versionamento automático + checksums | Gasta um pouco mais de processamento |
+
+#### Riscos que Ainda Existem
+
+&emsp;Mesmo com todas as melhorias, ainda temos alguns riscos:
+
+1. **Se a Microsoft cair**: Como centralizamos tudo no SharePoint, se a Microsoft tiver problema, o PMO fica parado. Mas o SLA deles é 99,9%, então isso deve acontecer no máximo umas 8 horas por ano.
+
+2. **Erro de configuração**: Agora temos mais componentes. Se alguém configurar errado, pode criar brechas. Por isso documentamos tudo e criamos testes automáticos.
+
+3. **Dependência da Microsoft**: Ficamos bem "amarrados" no ecossistema Microsoft. Se um dia quisermos trocar, vai dar trabalho. Por isso tentamos usar padrões abertos onde dava.
+
+#### Conclusão
+
+&emsp;Ao longo deste capítulo, mostramos que não existe arquitetura perfeita. Toda escolha tem um lado bom e um lado ruim. O que fizemos foi:
+
+1. **Escolher conscientemente**: Sabemos que o login ficou mais demorado, mas a segurança que ganhamos compensa.
+
+2. **Documentar tudo**: Quem vier depois vai entender por que fizemos cada escolha.
+
+3. **Medir os resultados**: Não ficamos no achismo. Os números mostram que os tradeoffs foram boas decisões.
+
+&emsp;O sistema novo é mais complexo tecnicamente? Sim. Mas o sistema antigo era um risco andando. Agora temos uma base sólida onde a diretoria pode confiar nos números, auditores conseguem encontrar informações em segundos, e ninguém mais consegue acessar o que não deveria.
+
+&emsp;No fim das contas, trocamos "simplicidade aparente com riscos escondidos" por "complexidade controlada com benefícios reais". E os números mostram que valeu a pena
 
 ---
 

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import os
+from datetime import datetime, timezone
 from typing import Any
 
 from testes_validacao.common.purview_logger import FileAuditSink, PurviewAuditLogger
@@ -22,12 +23,16 @@ class RiskChangeMonitor:
     ) -> None:
         self.portfolio_gateway = portfolio_gateway
         self.flow = flow
+        self._processed_ids: set[str] = set()
 
     def run_once(self, delta_token: str | None = None) -> dict[str, Any]:
         response = self.portfolio_gateway.delta(delta_token)
         processed: list[dict[str, Any]] = []
         for item in response.get("value", []):
             if "@removed" in item:
+                continue
+            item_id = str(item.get("id"))
+            if item_id in self._processed_ids:
                 continue
             previous_fields = self._get_previous_fields(item["id"])
             change = SharePointChange.from_graph_payload(item, previous_fields)
@@ -42,9 +47,12 @@ class RiskChangeMonitor:
                         "purviewEventId": result.purview_event_id,
                     }
                 )
+                self._processed_ids.add(item_id)
         return {
             "processed": processed,
             "deltaLink": response.get("@odata.deltaLink"),
+            "processedAt": datetime.now(timezone.utc).isoformat(),
+            "processedIds": sorted(self._processed_ids),
         }
 
     def _get_previous_fields(self, item_id: str) -> dict:

@@ -613,8 +613,8 @@ def executar_fluxo_auditoria_mock(
 
     # Cria fluxo de auditoria
     audit_flow = RiskChangeFlow(
-        purview_logger=mock_purview,
         audit_repository=audit_repo,
+        purview_logger=mock_purview,
         notification_service=mock_notification
     )
 

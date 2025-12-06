@@ -244,6 +244,30 @@ Durante a Sprint 3, o acompanhamento dos riscos R1–R8 foi feito via ligação 
 De forma geral, a Sprint 3 contribuiu para reduzir o risco técnico associado à implementação das táticas arquiteturais, mas ainda deixou espaço para aprofundar a integração entre evidências empíricas (testes automatizados) e a simulação do sistema novo, o que será foco da Sprint 4.
 
 
+#### 2.3.4.1
+
+A tabela a seguir organiza, de forma ratreável, como cada risco foi tratado na sprint 3, quais tasks se relacionam a ele, quais táticas arquiteturais foram aplicadas e quais evidências foram geradas.
+
+| Risco      | Foco principal                        | Táticas / Decisões na Sprint 3                                                                                        | Tasks associadas (exemplos)       | Evidências geradas na Sprint 3                                                                                                            | Status do risco na Sprint 3                                                          |
+| ---------- | ------------------------------------- | --------------------------------------------------------------------------------------------------------------------- | --------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| R1, R3, R7 | Integridade de dados e taxonomia      | Validação de consistência, reconciliação entre fontes, padronização de taxonomias e regras de negócio                 | POC-02, TEST-02, SIM3-04, SIM3-05 | Implementação de mecanismos de validação/reconciliação na PoC; testes TDD cobrindo cenários normais, limite e exceção; simulação de carga | Risco reduzido, mas simulação de cenários de carga ainda em evolução                 |
+| R2, R4     | Segurança de acesso e uso de IA       | Implementação de RBAC, testes de permissão, estudo de mocking para serviços de identidade e integração futura com RAG | POC-03, TEST-03, GAP-09           | Mecanismos de controle de acesso implementados; testes automatizados de permissão; exploração de abordagem para integração segura com IA  | Risco parcialmente mitigado; integração com simulação prevista para próximas sprints |
+| R5, R6     | Desempenho e observabilidade          | Logging estruturado, simulação de cenários de alto volume, preparação para testes de desempenho mais robustos         | POC-05, TEST-05, SIM3-04, SIM3-05 | Logs estruturados na PoC; cenários de simulação de pico/limite configurados; primeiros testes focados em tempo de resposta                | Risco em mitigação; testes de desempenho ainda em amadurecimento                     |
+| R8         | Continuidade e recuperação de serviço | Protótipo de versionamento/backup, simulação de falhas em serviços de backup e componentes críticos                   | POC-04, TEST-04, SIM3-02, SIM3-03 | Protótipo de lógica de backup/versionamento; simulações de falhas de backup e serviços para validar comportamento do sistema              | Risco reduzido, mas mecanismos de continuidade ainda em fase de protótipo            |
+
+#### 2.3.4.2
+
+Além da rastreabilidade técnica, também estruturamos o acompanhamento da evolução do grupo em termos de gestão e planejamento, comparando explicitamente Sprint 2 e Sprint 3.
+
+| Aspecto de gestão                  | Situação na Sprint 2                                                           | Mudança aplicada na Sprint 3                                                                                          | Evidência / Como verificar                                                                                 |
+| ---------------------------------- | ------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| Uso da capacidade do time          | Capacidade planejada subutilizada e concentrada em tarefas grandes e genéricas | Planejamento da Sprint 3 utilizando 100% da capacidade (112 horas) com backlog detalhado (POC, TEST, SIM, GEST, GAP)  | Board de planejamento com distribuição das horas por membro e por tipo de tarefa                           |
+| Granularidade das tasks            | Tasks grandes e pouco específicas, dificultando acompanhamento e revisão       | Quebra em tasks menores (POC-02, TEST-02, SIM3-02 etc.), com DoR/DoD explícitos                                       | Lista de tasks com estimativas P/M/G e descrição mais detalhada; cards com critérios de DoR/DoD            |
+| Balanceamento P, M e G             | Predominância de tasks G, com escopo muito amplo                               | Redução de tasks G e aumento de tasks P e M; tasks G só mantidas quando realmente indivisíveis                        | Distribuição de estimativas no board (contagem de tasks P/M/G entre Sprint 2 e Sprint 3)                   |
+| Integração entre squads            | Integração entre times mais pontual e dependente de conversas ad hoc           | Estrutura clara: Time 1 (PoC), Time 2 (Testes), Time 3 (Simulação), Time 4 (Gestão), com fluxo de informação contínuo | Registros de dailies e board com swimlanes por squad                                                       |
+| Revisões de código (PRs)           | Revisões concentradas no final da sprint                                       | Definição de janelas específicas de revisão e limite de PRs pendentes por dia                                         | Histórico de PRs no repositório (datas de abertura/merge) e registro de combinações nas dailies            |
+| Gestão de dependências (TDD x PoC) | Bloqueios por dependência não explicitamente gerenciados                       | Priorização de testes TDD no início da sprint para liberar tasks de PoC dependentes                                   | Sequenciamento de tasks no board (TEST antes de POC) e registro de bloqueios resolvidos ao longo da sprint |
+
 ## 2.4 Sprint 4
 
 A Sprint 4 tem como foco consolidar a implementação dos mecanismos arquiteturais, aprofundar os testes automatizados não funcionais (desempenho, integridade, segurança, observabilidade) e refinar o modelo de simulação do sistema novo, garantindo alinhamento entre código, testes, simulação e gestão de riscos.
@@ -344,6 +368,60 @@ Além disso, em resposta ao feedback da Sprint 2 (excesso de tarefas `G`), prior
 | S4-REV-GEST-02 | review | P       | S4-GEST-02       | Revisar atualização de `GestaoProjeto.md`.     | S4-GEST-02 em “Pronto para revisão”.     | Documento claro, sem incoerências com os artefatos do projeto.     |
 | S4-REV-GEST-03 | review | P       | S4-GEST-03       | Revisar atualização de `GestaoConfiguracao.md` | S4-GEST-03 em “Pronto para revisão”.     | Políticas compatíveis com prática e gitflow esperado pelo módulo.  |
 | S4-REV-GEST-04 | review | P       | S4-GEST-04       | Revisar backlog da Sprint 5                    | S4-GEST-04 em “Pronto para revisão”.     | Backlog coerente com escopo restante e modelo de capacidade.       |
+
+### 2.4.2 Matriz de Rastreabilidade da Sprint 4
+
+A tabela abaixo organiza, de forma rastreável, como cada risco foi tratado na Sprint 4, ligando riscos R1–R8 às tasks planejadas, às táticas aplicadas e às evidências geradas.
+
+| Risco      | Foco principal                        | Tasks da Sprint 4 (exemplos)                            | Táticas / Decisões na Sprint 4                                                                                           | Evidências geradas na Sprint 4                                                                                          | Status ao final da Sprint 4                                    |
+| ---------- | ------------------------------------- | ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| R1, R3, R7 | Integridade de dados e taxonomia      | S4-POC-01, S4-TEST-02, S4-TEST-06, S4-SIM-01            | Ajuste da lógica de validação/reconciliação; ampliação de testes de integridade; uso de métricas reais na simulação      | Código da PoC ajustado; suíte de testes de integridade ampliada; parâmetros de integridade incorporados ao modelo TO-BE | Risco reduzido, com cenários limite melhor cobertos            |
+| R2, R4     | Segurança de acesso e uso de IA       | S4-POC-02, S4-TEST-03, S4-TEST-06                       | Refinamento de RBAC; novos casos de teste de permissão/negação; consolidação de mapa de testes de segurança              | Testes de segurança com maior cobertura; mapa de testes NF atualizado com foco em RBAC                                  | Risco em mitigação, com gaps residuais documentados            |
+| R5, R6     | Desempenho e observabilidade          | S4-POC-04, S4-TEST-01, S4-TEST-05, S4-SIM-01, S4-SIM-02 | Uniformização de logging; criação de cenários de carga/stress; simulações com métricas de throughput e tempo de resposta | Métricas de desempenho coletadas; cobertura total dos eventos críticos definidos; simulações comparando AS-IS vs TO-BE  | Risco mitigado parcialmente, com limites do sistema conhecidos |
+| R8         | Continuidade e recuperação de serviço | S4-POC-03, S4-TEST-04, S4-SIM-02, S4-GEST-01            | Ajuste de mecanismo de backup/versionamento; testes de falha/retomada; simulações de falha de serviços                   | Testes de continuidade executados; simulações com falhas de storage/backup; matriz de riscos atualizada                 | Risco reduzido, com planos de continuidade mais claros         |
+
+### 2.4.3 Pontos Fortes da Execução
+
+&nbsp;&nbsp;&nbsp;&nbsp;Na Sprint 4 o grupo consolidou de fato o entendimento do projeto. Depois dos aprendizados da Sprint 3, conseguimos alinhar melhor o que o parceiro espera e o que a solução de PMO digital precisa entregar, o que se refletiu em um backlog mais focado e em decisões mais seguras sobre o que priorizar.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Houve também uma consolidação da PoC e da integração com testes e simulação: os mecanismos de integridade, segurança, continuidade e observabilidade foram ajustados de forma mais coesa, e os testes não funcionais passaram a alimentar a simulação com parâmetros mais realistas. Isso reduziu a distância entre “arquitetura desenhada”, “código implementado” e “resultado medido”.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Outro ponto positivo foi a boa distribuição de tasks entre os membros. As atividades foram planejadas com granularidade adequada (P e M na maioria dos casos) e, ao longo da sprint, o grupo fez trocas de tarefas entre integrantes quando percebeu sobrecarga ou afinidade técnica diferente. Isso contribuiu para manter o fluxo de trabalho estável e evitar que o progresso ficasse concentrado em poucas pessoas.
+
+### 2.4.4 Pontos Fracos 
+
+&nbsp;&nbsp;&nbsp;&nbsp;Nesta Sprint 4, os pontos fracos foram bem menores do que nas sprints anteriores, o que mostra que o grupo vem se consolidando em termos de processo, comunicação e entendimento técnico do projeto.
+
+&nbsp;&nbsp;&nbsp;&nbsp;O principal ponto a destacar foi uma pequena demora na entrega de algumas tasks, especialmente em atividades que dependiam de mais de um artefato (por exemplo, quando uma tarefa de documentação ou simulação precisava aguardar o fechamento completo de testes). Não chegou a comprometer a sprint como um todo, mas mostrou que ainda há espaço para melhorar a previsibilidade das entregas em cadeia.
+
+&nbsp;&nbsp;&nbsp;&nbsp;No geral, porém, os problemas foram pontuais, e não estruturais: a equipe já está mais madura, com poucos pontos fracos relevantes nesta sprint.
+
+### 2.4.5 Evolução das Práticas de Gestão entre Sprint 3 e Sprint 4
+
+| Aspecto de gestão                     | Situação na Sprint 3                                                                        | Evolução na Sprint 4                                                                                               | Evidência / Como verificar                                                            |
+| ------------------------------------- | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------- |
+| Entendimento do escopo com o parceiro | Entendimento melhorado, mas ainda com ajustes de alinhamento ao longo da sprint             | Escopo consolidado, com backlog mais focado no que o parceiro espera e no que o PMO digital precisa entregar       | Reuniões com o parceiro e refinamentos de backlog documentados em `GestaoProjeto.md`  |
+| Integração PoC + Testes + Simulação   | PoC, testes e simulação alinhados conceitualmente, mas com alguns parâmetros ainda “soltos” | Testes NF passaram a alimentar diretamente a simulação com métricas reais (tempo, throughput, falhas)              | Tasks S4-TEST-01/02/03 + S4-SIM-01/02 concluídas e documentadas                       |
+| Granularidade e distribuição de tasks | Granularidade melhor que Sprint 2, mas ainda com algumas tasks G concentrando escopo        | Predominância de P e M; poucas tasks G; trocas de tasks entre membros para evitar sobrecarga                       | Board da Sprint 4 com distribuição de P/M/G e histórico de reatribuição de tasks      |
+| Gestão de dependências                | Dependências gerando gargalos pontuais entre PoC, testes e simulação                        | Antecipação de tasks com múltiplas dependências e priorização de testes NF para liberar ajustes de PoC e simulação | Sequenciamento de S4-TEST-* antes de S4-POC/S4-SIM e dailies registrando desbloqueios |
+
+### 2.4.6 Ações de Melhorias para a Sprint 5
+
+Mesmo com uma sprint mais estável, definimos algumas melhorias pontuais para a Sprint 5:
+- **Ação 1 – Antecipar tarefas com dependências múltiplas**
+**Problema:** pequenas demoras em tasks que dependiam de PoC + testes + simulação, concentrando esforço no final da sprint.
+**Ação para a Sprint 5:** identificar no planejamento todas as tasks com mais de uma dependência e posicioná-las na primeira metade da sprint, priorizando a conclusão de testes e ajustes de PoC antes das tarefas de documentação/simulação dependentes.
+**Métrica de verificação:** reduzir em pelo menos 50% o número de tasks concluídas nos últimos dois dias da sprint que possuam mais de uma dependência (comparando Sprint 4 e Sprint 5).
+
+- **Ação 2 – Manter e reforçar a boa distribuição de tasks**
+**Problema:** risco de sobrecarga pontual, mesmo com boa distribuição geral.
+**Ação para a Sprint 5:** monitorar semanalmente a distribuição de tasks por pessoa nas dailies, realocando atividades quando algum membro ultrapassar um limiar de carga (por exemplo, mais de 25% das horas da sprint concentradas em um único integrante).
+**Métrica de verificação:** garantir que 100% dos membros tenham pelo menos uma combinação de tasks de desenvolvimento e revisão, e que nenhum integrante concentre mais de 30% das horas totais planejadas.
+
+- **Ação 3 – Ajustar estimativa de tasks mais “abertas”**
+**Problema:** algumas tarefas de testes e documentação demandaram mais tempo do que o estimado inicialmente.
+**Ação para a Sprint 5:** revisar, no planejamento, tasks de natureza mais exploratória ou com escopo amplo, avaliando explicitamente se devem ser quebradas em duas ou mais tasks menores (P/M) ao invés de uma única tarefa.
+**Métrica de verificação:** reduzir a quantidade de tasks que estouram o esforço estimado em mais de 50% (comparando estimativa de T-shirt com o esforço real anotado) entre as Sprints 4 e 5.
 
 ---
 

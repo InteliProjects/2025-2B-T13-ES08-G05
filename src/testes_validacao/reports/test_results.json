@@ -1,0 +1,352 @@
+{
+  "metadata": {
+    "execution_date": "2025-12-04T10:27:00.429327",
+    "system": "Gestão de Portfólio de Projetos - PMO",
+    "version": "1.0",
+    "total_execution_time": 3.591
+  },
+  "executive_summary": {
+    "overall_status": "HEALTHY",
+    "total_scenarios": 3,
+    "total_tests": 44,
+    "total_successes": 44,
+    "total_failures": 0,
+    "total_errors": 0,
+    "overall_success_rate": 100.0,
+    "total_execution_time": 3.589,
+    "avg_slo_compliance": 100.0,
+    "scenarios_passed": 3,
+    "scenarios_failed": 0
+  },
+  "slo_compliance": {
+    "seguranca": {
+      "acessos_nao_autorizados": 0,
+      "taxa_bloqueio": 100.0,
+      "rastreabilidade_segundos": 60,
+      "notificacoes_enviadas": 100.0,
+      "compliance": 100.0
+    },
+    "integridade": {
+      "taxa_inconsistencia": 1.0,
+      "duplicidades": 0,
+      "versionamento": 100.0,
+      "tolerancia_drift": 0.5,
+      "compliance": 100.0
+    },
+    "auditabilidade": {
+      "cobertura_eventos": 100.0,
+      "latencia_logs_segundos": 60,
+      "notificacoes_enviadas": 100.0,
+      "imutabilidade": 100.0,
+      "compliance": 100.0
+    }
+  },
+  "scenarios": [
+    {
+      "scenario": "Cenário 1: Segurança de Acesso (RBAC/ABAC)",
+      "module": "testes_validacao.cenario1.tests",
+      "status": "SUCCESS",
+      "total_tests": 7,
+      "successes": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "success_rate": 100.0,
+      "execution_time": 0.076,
+      "tests": [
+        {
+          "test": "test_as_is_allows_privilege_escalation (testes_validacao.cenario1.tests.Scenario1SecurityTests.test_as_is_allows_privilege_escalation)",
+          "status": "SUCCESS",
+          "execution_time": 0.0,
+          "message": null
+        },
+        {
+          "test": "test_conditional_access_blocks_non_compliant_device (testes_validacao.cenario1.tests.Scenario1SecurityTests.test_conditional_access_blocks_non_compliant_device)",
+          "status": "SUCCESS",
+          "execution_time": 0.0,
+          "message": null
+        },
+        {
+          "test": "test_conditional_access_blocks_unknown_location (testes_validacao.cenario1.tests.Scenario1SecurityTests.test_conditional_access_blocks_unknown_location)",
+          "status": "SUCCESS",
+          "execution_time": 0.0,
+          "message": null
+        },
+        {
+          "test": "test_director_can_view_report (testes_validacao.cenario1.tests.Scenario1SecurityTests.test_director_can_view_report)",
+          "status": "SUCCESS",
+          "execution_time": 0.0,
+          "message": null
+        },
+        {
+          "test": "test_entra_blocks_director_report (testes_validacao.cenario1.tests.Scenario1SecurityTests.test_entra_blocks_director_report)",
+          "status": "SUCCESS",
+          "execution_time": 0.002,
+          "message": null
+        },
+        {
+          "test": "test_entra_blocks_privilege_escalation (testes_validacao.cenario1.tests.Scenario1SecurityTests.test_entra_blocks_privilege_escalation)",
+          "status": "SUCCESS",
+          "execution_time": 0.0,
+          "message": null
+        },
+        {
+          "test": "test_notification_sent_on_denial (testes_validacao.cenario1.tests.Scenario1SecurityTests.test_notification_sent_on_denial)",
+          "status": "SUCCESS",
+          "execution_time": 0.0,
+          "message": null
+        }
+      ]
+    },
+    {
+      "scenario": "Cenário 2: Integridade de Dados",
+      "module": "testes_validacao.cenario2.test_funcional_cenario2",
+      "status": "SUCCESS",
+      "total_tests": 17,
+      "successes": 17,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "success_rate": 100.0,
+      "execution_time": 3.403,
+      "tests": [
+        {
+          "test": "test_fluxo_completo_end_to_end (testes_validacao.cenario2.test_funcional_cenario2.FunctionalScenario2Tests.test_fluxo_completo_end_to_end)",
+          "status": "SUCCESS",
+          "execution_time": 0.004,
+          "message": null
+        },
+        {
+          "test": "test_passo1_gestor_envia_planilha_valida (testes_validacao.cenario2.test_funcional_cenario2.FunctionalScenario2Tests.test_passo1_gestor_envia_planilha_valida)",
+          "status": "SUCCESS",
+          "execution_time": 0.0,
+          "message": null
+        },
+        {
+          "test": "test_passo1_planilha_com_dados_invalidos (testes_validacao.cenario2.test_funcional_cenario2.FunctionalScenario2Tests.test_passo1_planilha_com_dados_invalidos)",
+          "status": "SUCCESS",
+          "execution_time": 0.0,
+          "message": null
+        },
+        {
+          "test": "test_passo2_pipeline_detecta_duplicatas (testes_validacao.cenario2.test_funcional_cenario2.FunctionalScenario2Tests.test_passo2_pipeline_detecta_duplicatas)",
+          "status": "SUCCESS",
+          "execution_time": 0.0,
+          "message": null
+        },
+        {
+          "test": "test_passo2_pipeline_processa_dados_validos (testes_validacao.cenario2.test_funcional_cenario2.FunctionalScenario2Tests.test_passo2_pipeline_processa_dados_validos)",
+          "status": "SUCCESS",
+          "execution_time": 0.001,
+          "message": null
+        },
+        {
+          "test": "test_passo2_pipeline_rejeita_dados_invalidos (testes_validacao.cenario2.test_funcional_cenario2.FunctionalScenario2Tests.test_passo2_pipeline_rejeita_dados_invalidos)",
+          "status": "SUCCESS",
+          "execution_time": 0.001,
+          "message": null
+        },
+        {
+          "test": "test_passo2_validacao_tipos_e_ranges (testes_validacao.cenario2.test_funcional_cenario2.FunctionalScenario2Tests.test_passo2_validacao_tipos_e_ranges)",
+          "status": "SUCCESS",
+          "execution_time": 0.0,
+          "message": null
+        },
+        {
+          "test": "test_passo3_deteccao_drift_acima_tolerancia (testes_validacao.cenario2.test_funcional_cenario2.FunctionalScenario2Tests.test_passo3_deteccao_drift_acima_tolerancia)",
+          "status": "SUCCESS",
+          "execution_time": 0.0,
+          "message": null
+        },
+        {
+          "test": "test_passo3_drift_no_limite_tolerancia (testes_validacao.cenario2.test_funcional_cenario2.FunctionalScenario2Tests.test_passo3_drift_no_limite_tolerancia)",
+          "status": "SUCCESS",
+          "execution_time": 0.0,
+          "message": null
+        },
+        {
+          "test": "test_passo3_drift_percentual_relativo (testes_validacao.cenario2.test_funcional_cenario2.FunctionalScenario2Tests.test_passo3_drift_percentual_relativo)",
+          "status": "SUCCESS",
+          "execution_time": 0.001,
+          "message": null
+        },
+        {
+          "test": "test_passo3_indicadores_sem_drift (testes_validacao.cenario2.test_funcional_cenario2.FunctionalScenario2Tests.test_passo3_indicadores_sem_drift)",
+          "status": "SUCCESS",
+          "execution_time": 0.001,
+          "message": null
+        },
+        {
+          "test": "test_passo4_deteccao_alteracao_manual (testes_validacao.cenario2.test_funcional_cenario2.FunctionalScenario2Tests.test_passo4_deteccao_alteracao_manual)",
+          "status": "SUCCESS",
+          "execution_time": 0.0,
+          "message": null
+        },
+        {
+          "test": "test_passo4_multiplas_alteracoes_manuais (testes_validacao.cenario2.test_funcional_cenario2.FunctionalScenario2Tests.test_passo4_multiplas_alteracoes_manuais)",
+          "status": "SUCCESS",
+          "execution_time": 0.0,
+          "message": null
+        },
+        {
+          "test": "test_passo4_sem_alteracoes_sem_falsos_positivos (testes_validacao.cenario2.test_funcional_cenario2.FunctionalScenario2Tests.test_passo4_sem_alteracoes_sem_falsos_positivos)",
+          "status": "SUCCESS",
+          "execution_time": 0.0,
+          "message": null
+        },
+        {
+          "test": "test_reporting_month_iso_timezone_nao_rejeita (testes_validacao.cenario2.test_funcional_cenario2.FunctionalScenario2Tests.test_reporting_month_iso_timezone_nao_rejeita)",
+          "status": "SUCCESS",
+          "execution_time": 0.0,
+          "message": null
+        },
+        {
+          "test": "test_slo_taxa_inconsistencia_menor_1_porcento (testes_validacao.cenario2.test_funcional_cenario2.FunctionalScenario2Tests.test_slo_taxa_inconsistencia_menor_1_porcento)",
+          "status": "SUCCESS",
+          "execution_time": 0.007,
+          "message": null
+        },
+        {
+          "test": "test_slo_versionamento_100_porcento (testes_validacao.cenario2.test_funcional_cenario2.FunctionalScenario2Tests.test_slo_versionamento_100_porcento)",
+          "status": "SUCCESS",
+          "execution_time": 0.0,
+          "message": null
+        }
+      ]
+    },
+    {
+      "scenario": "Cenário 3: Transparência e Auditabilidade",
+      "module": "testes_validacao.cenario3.test_funcional_cenario3",
+      "status": "SUCCESS",
+      "total_tests": 20,
+      "successes": 20,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "success_rate": 100.0,
+      "execution_time": 0.11,
+      "tests": [
+        {
+          "test": "test_fluxo_completo_end_to_end (testes_validacao.cenario3.test_funcional_cenario3.FunctionalScenario3Tests.test_fluxo_completo_end_to_end)",
+          "status": "SUCCESS",
+          "execution_time": 0.0,
+          "message": null
+        },
+        {
+          "test": "test_passo1_gestor_atualiza_risco_baixo_para_critico (testes_validacao.cenario3.test_funcional_cenario3.FunctionalScenario3Tests.test_passo1_gestor_atualiza_risco_baixo_para_critico)",
+          "status": "SUCCESS",
+          "execution_time": 0.0,
+          "message": null
+        },
+        {
+          "test": "test_passo1_mudanca_contem_metadados_completos (testes_validacao.cenario3.test_funcional_cenario3.FunctionalScenario3Tests.test_passo1_mudanca_contem_metadados_completos)",
+          "status": "SUCCESS",
+          "execution_time": 0.0,
+          "message": null
+        },
+        {
+          "test": "test_passo1_multiplas_mudancas_diferentes_projetos (testes_validacao.cenario3.test_funcional_cenario3.FunctionalScenario3Tests.test_passo1_multiplas_mudancas_diferentes_projetos)",
+          "status": "SUCCESS",
+          "execution_time": 0.0,
+          "message": null
+        },
+        {
+          "test": "test_passo2_fluxo_processa_todos_tipos_mudanca (testes_validacao.cenario3.test_funcional_cenario3.FunctionalScenario3Tests.test_passo2_fluxo_processa_todos_tipos_mudanca)",
+          "status": "SUCCESS",
+          "execution_time": 0.0,
+          "message": null
+        },
+        {
+          "test": "test_passo2_power_automate_acionado_automaticamente (testes_validacao.cenario3.test_funcional_cenario3.FunctionalScenario3Tests.test_passo2_power_automate_acionado_automaticamente)",
+          "status": "SUCCESS",
+          "execution_time": 0.0,
+          "message": null
+        },
+        {
+          "test": "test_passo3_entrada_criada_lista_auxiliar (testes_validacao.cenario3.test_funcional_cenario3.FunctionalScenario3Tests.test_passo3_entrada_criada_lista_auxiliar)",
+          "status": "SUCCESS",
+          "execution_time": 0.0,
+          "message": null
+        },
+        {
+          "test": "test_passo3_log_contem_ids_de_auditoria (testes_validacao.cenario3.test_funcional_cenario3.FunctionalScenario3Tests.test_passo3_log_contem_ids_de_auditoria)",
+          "status": "SUCCESS",
+          "execution_time": 0.0,
+          "message": null
+        },
+        {
+          "test": "test_passo3_log_contem_todos_detalhes_mudanca (testes_validacao.cenario3.test_funcional_cenario3.FunctionalScenario3Tests.test_passo3_log_contem_todos_detalhes_mudanca)",
+          "status": "SUCCESS",
+          "execution_time": 0.0,
+          "message": null
+        },
+        {
+          "test": "test_passo3_log_registrado_no_purview (testes_validacao.cenario3.test_funcional_cenario3.FunctionalScenario3Tests.test_passo3_log_registrado_no_purview)",
+          "status": "SUCCESS",
+          "execution_time": 0.0,
+          "message": null
+        },
+        {
+          "test": "test_passo3_notificacao_enviada_ao_responsavel (testes_validacao.cenario3.test_funcional_cenario3.FunctionalScenario3Tests.test_passo3_notificacao_enviada_ao_responsavel)",
+          "status": "SUCCESS",
+          "execution_time": 0.0,
+          "message": null
+        },
+        {
+          "test": "test_passo4_busca_logs_por_projeto (testes_validacao.cenario3.test_funcional_cenario3.FunctionalScenario3Tests.test_passo4_busca_logs_por_projeto)",
+          "status": "SUCCESS",
+          "execution_time": 0.0,
+          "message": null
+        },
+        {
+          "test": "test_passo4_log_visivel_dentro_de_60_segundos (testes_validacao.cenario3.test_funcional_cenario3.FunctionalScenario3Tests.test_passo4_log_visivel_dentro_de_60_segundos)",
+          "status": "SUCCESS",
+          "execution_time": 0.002,
+          "message": null
+        },
+        {
+          "test": "test_passo4_metadados_corretos_no_log (testes_validacao.cenario3.test_funcional_cenario3.FunctionalScenario3Tests.test_passo4_metadados_corretos_no_log)",
+          "status": "SUCCESS",
+          "execution_time": 0.0,
+          "message": null
+        },
+        {
+          "test": "test_passo4_modificacao_visivel_no_purview (testes_validacao.cenario3.test_funcional_cenario3.FunctionalScenario3Tests.test_passo4_modificacao_visivel_no_purview)",
+          "status": "SUCCESS",
+          "execution_time": 0.0,
+          "message": null
+        },
+        {
+          "test": "test_slo_cobertura_eventos_100_porcento (testes_validacao.cenario3.test_funcional_cenario3.FunctionalScenario3Tests.test_slo_cobertura_eventos_100_porcento)",
+          "status": "SUCCESS",
+          "execution_time": 0.0,
+          "message": null
+        },
+        {
+          "test": "test_slo_imutabilidade_logs_100_porcento (testes_validacao.cenario3.test_funcional_cenario3.FunctionalScenario3Tests.test_slo_imutabilidade_logs_100_porcento)",
+          "status": "SUCCESS",
+          "execution_time": 0.0,
+          "message": null
+        },
+        {
+          "test": "test_slo_latencia_auditoria_menor_60_segundos (testes_validacao.cenario3.test_funcional_cenario3.FunctionalScenario3Tests.test_slo_latencia_auditoria_menor_60_segundos)",
+          "status": "SUCCESS",
+          "execution_time": 0.0,
+          "message": null
+        },
+        {
+          "test": "test_slo_notificacoes_enviadas_100_porcento (testes_validacao.cenario3.test_funcional_cenario3.FunctionalScenario3Tests.test_slo_notificacoes_enviadas_100_porcento)",
+          "status": "SUCCESS",
+          "execution_time": 0.0,
+          "message": null
+        },
+        {
+          "test": "test_slo_rastreabilidade_100_porcento (testes_validacao.cenario3.test_funcional_cenario3.FunctionalScenario3Tests.test_slo_rastreabilidade_100_porcento)",
+          "status": "SUCCESS",
+          "execution_time": 0.0,
+          "message": null
+        }
+      ]
+    }
+  ]
+}

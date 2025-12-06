@@ -209,6 +209,25 @@ class FunctionalScenario3Tests(unittest.TestCase):
         evento = eventos_purview[0]
         validar_evento_purview(evento)
 
+    def test_passo3_log_contem_ids_de_auditoria(self):
+        """
+        Teste Funcional Passo 3: Evento do Purview registra IDs de auditoria.
+        """
+        mudanca = criar_mudanca_risco_critica('PROJ-021')
+
+        executar_fluxo_auditoria_mock(
+            mudanca,
+            mock_purview=self.mock_purview,
+            mock_audit_gateway=self.mock_audit,
+            mock_notification=self.mock_notification
+        )
+
+        eventos_purview = self.mock_purview.get_events()
+        self.assertGreater(len(eventos_purview), 0)
+        payload = eventos_purview[-1].get('payload', {})
+        self.assertIn('auditItemId', payload)
+        self.assertIn('purviewEventId', payload)
+
     def test_passo3_entrada_criada_lista_auxiliar(self):
         """
         Teste Funcional Passo 3: Entrada criada na lista auxiliar de auditoria.
