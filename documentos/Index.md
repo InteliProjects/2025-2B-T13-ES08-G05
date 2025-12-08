@@ -5,7 +5,18 @@
   </tr>
 </table>
 
-# Arquitetura de software flexível e sustentável
+# Nome do Projeto: <architecture of Sé>
+
+## Integrantes:
+
+- <a href="https://www.linkedin.com/in/vinicius-ibiapina/">Vinicius Ibiapina</a>
+- <a href="https://www.linkedin.com/in/lucas-tort/">Lucas Tort</a>
+- <a href="https://www.linkedin.com/in/lucas-nunes-matheus/">Lucas Nunes</a>
+- <a href="https://www.linkedin.com/in/lucas-brasil9/">Lucas Brasil</a>
+- <a href="https://www.linkedin.com/in/joao-souza-campos/">João Campos</a>
+- <a href="https://www.linkedin.com/in/kauarodrigues/">Kauã Rodrigues</a>
+- <a href="https://www.linkedin.com/in/kauanmassuia/">Kauan Massui</a>
+
 ## Grupo: Sé
 
 Este índice reúne os principais artefatos do projeto, cobrindo **gestão**, **processo de desenvolvimento** e **documentação do produto**. Use os links abaixo para navegar rapidamente.
