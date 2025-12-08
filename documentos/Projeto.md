@@ -55,7 +55,7 @@
 - [11. Evidências de Testes Não Funcionais](#11-evidências-de-testes-não-funcionais)
 - [12. Medição e Avaliação do Sistema Novo](#12-medição-e-avaliação-do-sistema-novo)
 - [13. Tradeoffs Arquiteturais](#13-tradeoffs-arquiteturais)
-- [14. A construir](#14-a-construir)
+- [14. Arquitetura do Sistema Novo](#-14-Arquitetura-do-Sistema-Novo-(Storytelling-de-Dados))
 - [Referências](#referências)
 
 # Projeto · Módulo 08 – Arquitetura Digital Segura e Tolerante a Falhas
@@ -3629,9 +3629,72 @@ Rodamos 39 testes automatizados que simulam situações reais:
 
 ---
 
-# 14. [A construir]
-_(As próximas seções serão adicionadas conforme os artefatos da Sprint 5 forem definidos.)_
+# 14. Arquitetura do Sistema Novo (Storytelling de Dados)
 
+&emsp;Este capítulo consolida a jornada de evolução arquitetural do sistema de gestão de portfólio do PMO do Metrô-SP. Aqui, traduzimos decisões técnicas em valor de negócio, evidenciando como saímos de um cenário manual e fragmentado para uma arquitetura governada, segura e preparada para Inteligência Artificial.
+
+## 1. Business Drivers
+
+### O Desafio de Negócio (AS-IS)
+
+&emsp;O Metrô-SP gerencia projetos de infraestrutura crítica que impactam a vida de milhões de passageiros e envolvem orçamentos bilionários. No entanto, havia um descompasso claro: enquanto a engenharia era de ponta, a gestão administrativa do portfólio sofria com processos artesanais. O "Business Driver" de eficiência operacional estava travado por três grandes barreiras:
+
+1.  **Fragmentação de Ferramentas:** A informação nascia no Miro, passava por planilhas Excel locais e tramitava por e-mail. Não havia um "fio condutor" digital.
+2.  **Latência de Decisão:** Para gerar um relatório executivo, a equipe levava dias consolidando dados manualmente. A diretoria olhava para uma "foto do passado", nunca para o "filme em tempo real".
+3.  **Desconfiança no Dado:** Por depender de transcrição humana (copiar de uma planilha e colar no sistema), a margem de erro exigia um retrabalho constante de validação antes de qualquer reunião oficial.
+
+### A Evolução Necessária (TO-BE)
+
+&emsp;A evolução arquitetural não foi guiada apenas por modernismo tecnológico, mas pela necessidade estratégica de transformar o PMO em um **Centro de Inteligência**.
+
+> **O Pitch da Mudança:**
+> *"Estamos migrando de uma cultura de 'Gestão de Arquivos' para uma cultura de 'Governança de Dados'. O objetivo não é apenas automatizar planilhas, mas estabelecer uma Fonte Única da Verdade (SSoT). Isso permite ao Metrô-SP reduzir o tempo de resposta a incidentes, garantir conformidade absoluta com órgãos de controle e preparar o terreno para assistentes de IA que dependem de dados estruturados."*
+
+---
+
+## 2. Riscos e Oportunidades como Requisitos Não Funcionais
+
+&emsp;Durante o diagnóstico (ATAM), percebemos que os riscos do sistema antigo não eram apenas técnicos, mas ameaçavam a credibilidade do PMO. Transformamos cada um desses riscos em uma oportunidade de arquitetura, usando dados reais para justificar o investimento.
+
+### Do Risco à Oportunidade: O Caminho dos Dados
+
+| Risco Identificado (AS-IS) | Evidência (O Dado Real) | Oportunidade Arquitetural (TO-BE) |
+|----------------------------|-------------------------|-----------------------------------|
+| **Segurança Frágil**<br>Gestão de permissões era manual e reativa. | **~50 incidentes/mês** estimados de acesso fora do padrão ou privilégios excessivos. | **Identidade como Perímetro**<br>Implementação de Zero Trust com Microsoft Entra ID. O acesso é concedido automaticamente pelo cargo, não por pedido manual. |
+| **Integridade Comprometida**<br>Transcrição manual de Excel para SharePoint. | **Taxa de erro de ~8%** nos dados inseridos, exigindo revisão humana constante. | **Automação de Qualidade**<br>Pipelines em Python que validam os dados na entrada. Se estiver errado, o sistema rejeita. |
+| **Caixa Preta de Auditoria**<br>Logs dispersos em várias ferramentas. | **Média de 2 horas** para conseguir montar uma trilha de auditoria completa de um evento. | **Transparência Total**<br>Centralização no Microsoft Purview. Tempo de auditoria cai para segundos. |
+
+### A Estratégia Adotada
+
+&emsp;Ao olharmos para esses números, a estratégia ficou clara: não adiantava colocar uma interface bonita se o dado embaixo estava sujo ou inseguro. A oportunidade abraçada foi **atacar a fundação**. Transformamos vulnerabilidades em fortalezas: onde havia vazamento, colocamos barreiras automáticas; onde havia erro de digitação, colocamos código validador.
+
+---
+
+## 3. Seleção e Foco dos RNFs
+
+&emsp;Não tentamos abraçar o mundo. Com base nos Business Drivers e nos Riscos acima, a arquitetura do novo sistema priorizou rigorosamente três Requisitos Não Funcionais (RNFs). Essa seleção não foi aleatória; ela forma a base de confiabilidade necessária para uma empresa pública.
+
+### A Tríade de Qualidade Selecionada
+
+&emsp;Decidimos que o sistema poderia até ser menos flexível (tradeoff), mas não poderia falhar nestes três pontos:
+
+#### RNF 01: Segurança de Acesso (Access Security)
+* **A Dor:** Proteger informações financeiras e estratégicas contra acessos não autorizados.
+* **A Decisão:** Eliminar a gestão manual. Implementar **RBAC** (controle por papel) e **ABAC** (controle por atributo) direto no Azure AD.
+* **O Resultado Esperado:** Garantir que apenas a pessoa certa, no dispositivo certo, acesse o dado certo.
+
+#### RNF 02: Integridade de Dados (Data Integrity)
+* **A Dor:** Decisões de investimento bilionário não podem ser baseadas em dados incorretos ou desatualizados.
+* **A Decisão:** Implementar a filosofia de *"Garbage In, Garbage Out"* bloqueada. O sistema usa pipelines automatizados que impedem a entrada de dados fora do padrão.
+* **O Resultado Esperado:** Derrubar a taxa de inconsistência de ~8% para níveis residuais (<1%).
+
+#### RNF 03: Transparência e Auditabilidade (Auditability)
+* **A Dor:** Atender às exigências legais e de compliance do setor público (Tribunais de Contas e LGPD).
+* **A Decisão:** Logs imutáveis e centralizados.
+* **O Resultado Esperado:** Garantir o não-repúdio de todas as ações críticas em tempo real (SLA < 60s).
+
+> **O Racional da Escolha:**
+> *"Nossa arquitetura foi desenhada sob a filosofia de 'Security and Quality by Design'. Escolhemos focar nessa tríade porque ela sustenta a operação. Sem segurança, expomos a estratégia. Sem integridade, comprometemos a decisão da diretoria. Sem auditabilidade, falhamos com o compliance público. Estes RNFs são os guardiões inegociáveis do novo sistema."*
 # Referências
 _conteúdo_
 
