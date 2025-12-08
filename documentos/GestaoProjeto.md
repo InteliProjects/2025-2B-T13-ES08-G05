@@ -504,3 +504,20 @@ _conteúdo_
 
 ## 4.3 Lições Aprendidas
 _conteúdo_
+
+## Licença/License
+<img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/cc.svg?ref=chooser-v1"><img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/by.svg?ref=chooser-v1">
+<p xmlns:cc="http://creativecommons.org/ns#" xmlns:dct="http://purl.org/dc/terms/">
+  <a property="dct:title" rel="cc:attributionURL" href="https://github.com/Inteli-College/2025-2B-T13-ES08-G05">Repositório no GitHub</a>
+  mantido por
+  <a rel="cc:attributionURL dct:creator" property="cc:attributionName" href="https://www.inteli.edu.br/">Inteli</a> e pelos integrantes
+  <a href="https://github.com/souzajv">João Victor de Souza Campos</a>,
+  <a href="https://github.com/kauanmassuia">Kauan Massuia</a>,
+  <a href="https://github.com/kauarodriguessss">Kauã Rodrigues</a>,
+  <a href="https://github.com/lucastort1">Lucas Cozzolino Tort</a>,
+  <a href="https://github.com/lucas-nunes-matheus">Lucas Matheus Nunes</a>,
+  <a href="https://github.com/lucasbrasil9">Lucas Paiva Brasil</a>,
+  <a href="https://github.com/Viniciusibin">Vinícius Ibiapina</a>
+  está licenciado sob a
+  <a href="https://creativecommons.org/licenses/by/4.0/?ref=chooser-v1" target="_blank" rel="license noopener noreferrer">CC BY 4.0</a>.
+</p>

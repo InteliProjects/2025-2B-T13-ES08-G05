@@ -3632,6 +3632,41 @@ Rodamos 39 testes automatizados que simulam situações reais:
 # 14. [A construir]
 _(As próximas seções serão adicionadas conforme os artefatos da Sprint 5 forem definidos.)_
 
+
+
 # Referências
-_conteúdo_
+- Conventional Commits: https://www.conventionalcommits.org/en/v1.0.0/
+- GitFlow: https://nvie.com/posts/a-successful-git-branching-model/
+- Gitihub/iuricode: https://github.com/iuricode/padroes-de-commits
+- Docker (documentação oficial): https://docs.docker.com/
+- Best Practices for Writing Dockerfiles: https://docs.docker.com/develop/develop-images/dockerfile_best-practices/
+- Docker Compose (documentação oficial): https://docs.docker.com/compose/
+- .dockerignore Reference: https://docs.docker.com/engine/reference/builder/#dockerignore-file
+- .gitignore (documentação oficial): https://git-scm.com/docs/gitignore
+- gitignore.io (gerador de .gitignore para diferentes stacks): https://www.toptal.com/developers/gitignore/
+- Handling secrets in Git repos (GitHub Guide): https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/creating-and-storing-encrypted-secrets
+- Creating a pull request template for your repository: https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/creating-a-pull-request-template-for-your-repository
+- Exemplo de Checklists para PRs: https://github.com/othneildrew/Best-README-Template#pull-request-template
+- Best Practices for Rollbacks (Atlassian): https://www.atlassian.com/continuous-delivery/principles/rollback-strategies
+- How to Use Git Revert and Git Reset: https://www.git-tower.com/learn/git/faq/git-reset-vs-revert/
+- 12 Factor App: Config: https://12factor.net/config
+- Dotenv (Exemplo e uso de arquivos .env): https://github.com/motdotla/dotenv#usage
+
+
+## Licença/License
+<img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/cc.svg?ref=chooser-v1"><img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/by.svg?ref=chooser-v1">
+<p xmlns:cc="http://creativecommons.org/ns#" xmlns:dct="http://purl.org/dc/terms/">
+  <a property="dct:title" rel="cc:attributionURL" href="https://github.com/Inteli-College/2025-2B-T13-ES08-G05">Repositório no GitHub</a>
+  mantido por
+  <a rel="cc:attributionURL dct:creator" property="cc:attributionName" href="https://www.inteli.edu.br/">Inteli</a> e pelos integrantes
+  <a href="https://github.com/souzajv">João Victor de Souza Campos</a>,
+  <a href="https://github.com/kauanmassuia">Kauan Massuia</a>,
+  <a href="https://github.com/kauarodriguessss">Kauã Rodrigues</a>,
+  <a href="https://github.com/lucastort1">Lucas Cozzolino Tort</a>,
+  <a href="https://github.com/lucas-nunes-matheus">Lucas Matheus Nunes</a>,
+  <a href="https://github.com/lucasbrasil9">Lucas Paiva Brasil</a>,
+  <a href="https://github.com/Viniciusibin">Vinícius Ibiapina</a>
+  está licenciado sob a
+  <a href="https://creativecommons.org/licenses/by/4.0/?ref=chooser-v1" target="_blank" rel="license noopener noreferrer">CC BY 4.0</a>.
+</p>
 
