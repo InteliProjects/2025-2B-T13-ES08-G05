@@ -3631,70 +3631,83 @@ Rodamos 39 testes automatizados que simulam situações reais:
 
 # 14. Arquitetura do Sistema Novo (Storytelling de Dados)
 
-&emsp;Este capítulo consolida a jornada de evolução arquitetural do sistema de gestão de portfólio do PMO do Metrô-SP. Aqui, traduzimos decisões técnicas em valor de negócio, evidenciando como saímos de um cenário manual e fragmentado para uma arquitetura governada, segura e preparada para Inteligência Artificial.
-
-## 1. Business Drivers
-
-### O Desafio de Negócio (AS-IS)
-
-&emsp;O Metrô-SP gerencia projetos de infraestrutura crítica que impactam a vida de milhões de passageiros e envolvem orçamentos bilionários. No entanto, havia um descompasso claro: enquanto a engenharia era de ponta, a gestão administrativa do portfólio sofria com processos artesanais. O "Business Driver" de eficiência operacional estava travado por três grandes barreiras:
-
-1.  **Fragmentação de Ferramentas:** A informação nascia no Miro, passava por planilhas Excel locais e tramitava por e-mail. Não havia um "fio condutor" digital.
-2.  **Latência de Decisão:** Para gerar um relatório executivo, a equipe levava dias consolidando dados manualmente. A diretoria olhava para uma "foto do passado", nunca para o "filme em tempo real".
-3.  **Desconfiança no Dado:** Por depender de transcrição humana (copiar de uma planilha e colar no sistema), a margem de erro exigia um retrabalho constante de validação antes de qualquer reunião oficial.
-
-### A Evolução Necessária (TO-BE)
-
-&emsp;A evolução arquitetural não foi guiada apenas por modernismo tecnológico, mas pela necessidade estratégica de transformar o PMO em um **Centro de Inteligência**.
-
-> **O Pitch da Mudança:**
-> *"Estamos migrando de uma cultura de 'Gestão de Arquivos' para uma cultura de 'Governança de Dados'. O objetivo não é apenas automatizar planilhas, mas estabelecer uma Fonte Única da Verdade (SSoT). Isso permite ao Metrô-SP reduzir o tempo de resposta a incidentes, garantir conformidade absoluta com órgãos de controle e preparar o terreno para assistentes de IA que dependem de dados estruturados."*
+&emsp;Este capítulo consolida a jornada de evolução arquitetural do sistema de gestão de portfólio do PMO do Metrô-SP. Mais do que um registro técnico, esta seção apresenta a narrativa da transformação digital — fundamentada em evidências — de como uma operação manual e fragmentada evoluiu para uma arquitetura governada, segura e preparada para o futuro.
 
 ---
 
-## 2. Riscos e Oportunidades como Requisitos Não Funcionais
+## 14.1. Business Drivers – A Justificativa para a Evolução
 
-&emsp;Durante o diagnóstico (ATAM), percebemos que os riscos do sistema antigo não eram apenas técnicos, mas ameaçavam a credibilidade do PMO. Transformamos cada um desses riscos em uma oportunidade de arquitetura, usando dados reais para justificar o investimento.
+### O Contexto Operacional: O Custo da Fragmentação (AS-IS)
 
-### Do Risco à Oportunidade: O Caminho dos Dados
+&emsp;O Metrô-SP gerencia projetos de infraestrutura crítica com orçamentos bilionários e impacto direto na mobilidade urbana de milhões de cidadãos. No entanto, o diagnóstico inicial da Sprint 1 revelou um descompasso estrutural: a excelência da engenharia na ponta contrastava com processos administrativos artesanais no *backoffice* do PMO.
 
-| Risco Identificado (AS-IS) | Evidência (O Dado Real) | Oportunidade Arquitetural (TO-BE) |
-|----------------------------|-------------------------|-----------------------------------|
-| **Segurança Frágil**<br>Gestão de permissões era manual e reativa. | **~50 incidentes/mês** estimados de acesso fora do padrão ou privilégios excessivos. | **Identidade como Perímetro**<br>Implementação de Zero Trust com Microsoft Entra ID. O acesso é concedido automaticamente pelo cargo, não por pedido manual. |
-| **Integridade Comprometida**<br>Transcrição manual de Excel para SharePoint. | **Taxa de erro de ~8%** nos dados inseridos, exigindo revisão humana constante. | **Automação de Qualidade**<br>Pipelines em Python que validam os dados na entrada. Se estiver errado, o sistema rejeita. |
-| **Caixa Preta de Auditoria**<br>Logs dispersos em várias ferramentas. | **Média de 2 horas** para conseguir montar uma trilha de auditoria completa de um evento. | **Transparência Total**<br>Centralização no Microsoft Purview. Tempo de auditoria cai para segundos. |
+&emsp;Os **Business Drivers** de eficiência e governança estavam sendo severamente limitados por uma arquitetura de dados fragmentada, caracterizada por:
 
-### A Estratégia Adotada
+1.  **Silos de Informação:** O ciclo de vida do dado nascia em quadros visuais (Miro), era transcrito manualmente para planilhas locais (Excel) e tramitava via e-mail para validação. Não havia um "fio digital" conectando essas pontas.
+2.  **Latência de Decisão:** A consolidação de relatórios executivos exigia dias de esforço manual de compilação. A diretoria frequentemente tomava decisões baseadas em uma "foto do passado" (D-15 ou D-30), nunca em tempo real.
+3.  **Overhead Administrativo:** Gerentes de projeto seniores dedicavam até 30% de seu tempo formatando dados em vez de gerir riscos e entregas.
 
-&emsp;Ao olharmos para esses números, a estratégia ficou clara: não adiantava colocar uma interface bonita se o dado embaixo estava sujo ou inseguro. A oportunidade abraçada foi **atacar a fundação**. Transformamos vulnerabilidades em fortalezas: onde havia vazamento, colocamos barreiras automáticas; onde havia erro de digitação, colocamos código validador.
+### O Desafio de Crescimento e Continuidade
+
+&emsp;A análise de escalabilidade indicou que o sistema legado (AS-IS) atingiria o colapso operacional com a entrada prevista dos novos projetos de expansão da rede. O aumento linear no volume de projetos resultaria em um aumento exponencial na probabilidade de erro humano, tornando a gestão insustentável e elevando os riscos de continuidade do negócio.
+
+> **O Pitch da Evolução:**
+> *"Nossa missão foi migrar de uma 'Cultura de Arquivos' para uma 'Cultura de Dados'. A evolução arquitetural não foi estética, foi estrutural: o objetivo central foi estabelecer uma **Fonte Única da Verdade (SSoT)** automatizada. Eliminamos o erro humano da equação de transporte de dados e preparamos a fundação arquitetural para o uso futuro de agentes de Inteligência Artificial."*
+
+<div align="center">
+  <sub>Figura 14.1 - Evolução dos Business Drivers: Do Caos Manual à Governança Digital</sub><br>
+  <img src="../documentos/img/diagrama_business_drivers_evolucao.png" alt="Comparativo AS-IS vs TO-BE" width="90%"><br>
+  <sup>Fonte: Material produzido pelos autores (2025)</sup>
+</div>
 
 ---
 
-## 3. Seleção e Foco dos RNFs
+## 14.2. Riscos e Oportunidades como RNFs
 
-&emsp;Não tentamos abraçar o mundo. Com base nos Business Drivers e nos Riscos acima, a arquitetura do novo sistema priorizou rigorosamente três Requisitos Não Funcionais (RNFs). Essa seleção não foi aleatória; ela forma a base de confiabilidade necessária para uma empresa pública.
+&emsp;Durante a fase de diagnóstico (ATAM), identificamos que as vulnerabilidades do sistema atual não eram apenas dívidas técnicas, mas riscos corporativos latentes. A estratégia da nova arquitetura foi converter cada um desses riscos em um Requisito Não Funcional (RNF) mandatório, transformando pontos de falha em fortalezas sistêmicas.
 
-### A Tríade de Qualidade Selecionada
+### Da Vulnerabilidade à Fortaleza: Matriz de Transformação
 
-&emsp;Decidimos que o sistema poderia até ser menos flexível (tradeoff), mas não poderia falhar nestes três pontos:
+&emsp;A tabela abaixo evidencia como os riscos mapeados nas primeiras sprints ditaram a arquitetura da solução final:
 
-#### RNF 01: Segurança de Acesso (Access Security)
-* **A Dor:** Proteger informações financeiras e estratégicas contra acessos não autorizados.
-* **A Decisão:** Eliminar a gestão manual. Implementar **RBAC** (controle por papel) e **ABAC** (controle por atributo) direto no Azure AD.
-* **O Resultado Esperado:** Garantir que apenas a pessoa certa, no dispositivo certo, acesse o dado certo.
+| Risco Identificado (AS-IS) | Evidência (A Dor Real) | Oportunidade Técnica (Estratégia TO-BE) |
+| :--- | :--- | :--- |
+| **Segurança Frágil (Broken Access Control)**<br>A gestão de permissões era manual, descentralizada e não sincronizada entre SharePoint e Power BI. | **~50 incidentes/mês (estimado)**<br>Risco real de usuários acessarem dados financeiros ou estratégicos sem a devida autorização ou manterem acesso após mudança de cargo. | **Identidade como Perímetro (Zero Trust)**<br>Implementação de RBAC (Role-Based) e ABAC (Attribute-Based) via Microsoft Entra ID. O acesso passa a ser concedido dinamicamente pelo sistema, eliminando o erro humano na concessão de privilégios. |
+| **Integridade Comprometida**<br>Dependência total da digitação humana para mover dados entre ferramentas (Miro → Excel → SharePoint). | **Taxa de erro de ~8%**<br>Dados inconsistentes entravam no sistema oficial, poluindo os dashboards da diretoria e exigindo retrabalho de validação. | **Automação de Qualidade ("Garbage Out")**<br>Implementação de pipelines de validação (Python/Power Automate) na entrada. O sistema rejeita dados fora do padrão antes que eles sejam gravados no Data Lake. |
+| **Caixa Preta de Auditoria**<br>Logs dispersos, sem centralização, retenção garantida ou correlação de eventos. | **Latência de ~2 horas**<br>Tempo necessário para compilar evidências manuais em caso de auditoria do Tribunal de Contas, sem garantia de integridade. | **Transparência em Tempo Real**<br>Centralização de logs imutáveis no Microsoft Purview. O tempo de rastreabilidade caiu para segundos, garantindo o princípio de não-repúdio. |
 
-#### RNF 02: Integridade de Dados (Data Integrity)
-* **A Dor:** Decisões de investimento bilionário não podem ser baseadas em dados incorretos ou desatualizados.
-* **A Decisão:** Implementar a filosofia de *"Garbage In, Garbage Out"* bloqueada. O sistema usa pipelines automatizados que impedem a entrada de dados fora do padrão.
-* **O Resultado Esperado:** Derrubar a taxa de inconsistência de ~8% para níveis residuais (<1%).
+> **Pitch da Estratégia:**
+> *"Transformamos riscos em alavancas de valor. Onde havia risco de vazamento, implementamos barreiras de identidade automáticas. Onde havia erro de digitação, colocamos validação por código. O que era uma 'caixa preta' para auditoria, tornou-se um aquário transparente. Esta arquitetura não apenas mitiga riscos; ela devolve a confiança institucional aos dados do PMO."*
 
-#### RNF 03: Transparência e Auditabilidade (Auditability)
-* **A Dor:** Atender às exigências legais e de compliance do setor público (Tribunais de Contas e LGPD).
-* **A Decisão:** Logs imutáveis e centralizados.
-* **O Resultado Esperado:** Garantir o não-repúdio de todas as ações críticas em tempo real (SLA < 60s).
+---
 
-> **O Racional da Escolha:**
-> *"Nossa arquitetura foi desenhada sob a filosofia de 'Security and Quality by Design'. Escolhemos focar nessa tríade porque ela sustenta a operação. Sem segurança, expomos a estratégia. Sem integridade, comprometemos a decisão da diretoria. Sem auditabilidade, falhamos com o compliance público. Estes RNFs são os guardiões inegociáveis do novo sistema."*
+## 14.3. Seleção e Foco dos RNFs Críticos
+
+&emsp;Em um ecossistema complexo, tentar otimizar todos os atributos de qualidade simultaneamente é ineficiente. Baseado nos riscos de maior impacto financeiro e legal para o Metrô-SP, realizamos uma priorização rigorosa. O foco da arquitetura recaiu sobre a **Tríade de Confiabilidade**.
+
+### A Tríade Selecionada e Seus Indicadores-Alvo
+
+&emsp;Abaixo detalhamos os três RNFs escolhidos, as justificativas baseadas nas evidências coletadas e as metas agressivas definidas para a nova arquitetura.
+
+#### 1. RNF de Segurança de Acesso (Access Security)
+* **A Justificativa:** O Metrô-SP é uma empresa pública sujeita a escrutínio rigoroso. O vazamento de dados estratégicos, orçamentos sigilosos ou dados pessoais (LGPD) é inadmissível.
+* **O Objetivo Estratégico:** Eliminar a gestão manual de permissões, que era a raiz das vulnerabilidades.
+* **Indicador-Alvo (Meta):** Reduzir de ~50 para **0 (zero)** o número de incidentes de acesso concedidos fora do padrão de governança.
+
+#### 2. RNF de Integridade de Dados (Data Integrity)
+* **A Justificativa:** Decisões de investimento não podem se basear em dados errados. Com uma taxa de erro de ~8% no AS-IS, a confiança nos relatórios era baixa, gerando paralisia por análise.
+* **O Objetivo Estratégico:** Garantir que o dado visualizado no Dashboard seja matemático e estruturalmente idêntico à origem.
+* **Indicador-Alvo (Meta):** Reduzir a inconsistência para **< 1%** e eliminar 100% das duplicidades de registros.
+
+#### 3. RNF de Auditabilidade e Transparência (Auditability)
+* **A Justificativa:** A conformidade com órgãos de controle (TCU/TCE) exige rastreabilidade total. Perguntas como *"Quem alterou o orçamento deste projeto?"* exigem respostas imediatas e irrefutáveis.
+* **O Objetivo Estratégico:** Prover proteção jurídica e institucional através de logs à prova de adulteração.
+* **Indicador-Alvo (Meta):** Reduzir o tempo de recuperação de evidências (MTTI - Mean Time to Identify) de horas para **segundos** (< 60s).
+
+> **O Racional da Priorização:**
+> *"Adotamos uma abordagem de 'Security and Quality by Design'. Escolhemos esta tríade porque ela sustenta a operação no setor público: sem segurança, expomos a estratégia; sem integridade, comprometemos a decisão; sem auditabilidade, falhamos com o compliance legal. Estes RNFs são os guardiões inegociáveis do novo sistema."*
+
+
 # Referências
 _conteúdo_
 
