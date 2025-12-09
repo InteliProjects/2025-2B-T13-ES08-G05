@@ -1,67 +1,83 @@
 <Table>
   <tr>
-    <td><a href= "https://www.metro.sp.gov.br/"><img src="img/logo-metrosp.png" alt="Centro Paula Souza" border="0" width=350></td>
-    <td>
-      <a href= "https://www.inteli.edu.br/"><img src="img/logo-Inteli.png" alt="Inteli - Instituto de Tecnologia e Liderança" border="0"></a>
-    </td>
+    <td><a href="https://www.metro.sp.gov.br/"><img src="img/logo-metrosp.png" alt="Metrô de São Paulo" border="0" width="350"></a></td>
+    <td><a href="https://www.inteli.edu.br/"><img src="img/logo-Inteli.png" alt="Inteli - Instituto de Tecnologia e Liderança" border="0"></a></td>
   </tr>
 </table>
 
 # Nome do Projeto: <architecture of Sé>
 
-## Nome do Grupo: <Grupo Sé>
+## Integrantes:
 
+- <a href="https://www.linkedin.com/in/vinicius-ibiapina/">Vinicius Ibiapina</a>
+- <a href="https://www.linkedin.com/in/lucas-tort/">Lucas Tort</a>
+- <a href="https://www.linkedin.com/in/lucas-nunes-matheus/">Lucas Nunes</a>
+- <a href="https://www.linkedin.com/in/lucas-brasil9/">Lucas Brasil</a>
+- <a href="https://www.linkedin.com/in/joao-souza-campos/">João Campos</a>
+- <a href="https://www.linkedin.com/in/kauarodrigues/">Kauã Rodrigues</a>
+- <a href="https://www.linkedin.com/in/kauanmassuia/">Kauan Massui</a>
 
-Esta documentação está organizada em diferentes arquivos, que reúnem informações sobre a **gestão do projeto**, o **processo de desenvolvimento de software** e o **desenvolvimento do produto**.  
-O objetivo é centralizar todos os materiais que orientam o time em relação à metodologia, práticas técnicas, padrões e operação do sistema.
+## Grupo: Sé
+
+Este índice reúne os principais artefatos do projeto, cobrindo **gestão**, **processo de desenvolvimento** e **documentação do produto**. Use os links abaixo para navegar rapidamente.
+
+---
+
+## Navegação rápida
+- [README (visão geral do repositório)](../README.md)
+- [Manual de Instalação e Uso do Protótipo](Manual-instalacao.md)
+- [Documentação do Projeto](Projeto.md)
+- [Arquitetura Final](arquitetura_final.md)
 
 ---
 
 ## Gestão do Projeto
-
-- **GestaoProjeto.md**  
-  Documento que descreve como o projeto é planejado, acompanhado e controlado.  
-  Inclui informações sobre a metodologia utilizada (Scrum), definição de papéis, cronograma, sprints, reuniões e critérios de entrega.  
-  Serve como guia para o alinhamento entre a equipe e o parceiro, garantindo que todas as etapas sejam conduzidas de forma organizada e transparente.
+- **GestaoProjeto.md**: planejamento, cronograma, sprints, papéis e critérios de entrega.  
+- **PlanejamentoFinanceiro.md**: controle e previsões de custos do projeto.
+  
+Quando usar: consulte essas referências para alinhamento com o parceiro, definição de entregas e acompanhamento de riscos e custos.
 
 ---
 
 ## Processo de Desenvolvimento de Software
-
-- **GestaoConfiguracao.md**  
-  Documento que apresenta as práticas de **gerenciamento de configuração** do projeto, incluindo o uso do GitHub, controle de versões, criação de branches, revisão de código e controle de mudanças.  
-  Define regras para versionamento, nomeação de commits e merge requests, assegurando integridade e rastreabilidade no desenvolvimento.
-
-- **GuiaPadroesDesenvolvimento.md**  
-  Documento que consolida os **padrões de codificação, design e boas práticas** adotados pela equipe.  
-  Especifica convenções de nomenclatura, estrutura de pastas, estilo de código, ferramentas de apoio e princípios de qualidade (como legibilidade, modularidade e reutilização).  
-  Seu propósito é manter **consistência e qualidade técnica** em todo o código do projeto.
+- **GestaoConfiguracao.md**: práticas de versionamento no GitHub, branches, revisões e controle de mudanças.  
+- **GuiaPadroesDesenvolvimento.md**: padrões de código, design, estrutura de pastas e ferramentas de apoio.
+  
+Quando usar: antes de abrir PRs, definir convenções ou integrar novas ferramentas de qualidade.
 
 ---
 
 ## Desenvolvimento do Produto
-
-- **Projeto.md**  
-  Documento que detalha o **projeto técnico e funcional do produto**, descrevendo sua arquitetura, componentes principais, tecnologias utilizadas e integrações previstas.  
-  Apresenta também os requisitos do sistema, diagramas de estrutura (como casos de uso e arquitetura de software) e decisões de design.  
-  Serve como base para o entendimento completo da solução desenvolvida.
-
-- **Manual-Instalacao.md**  
-  Guia prático que explica como **instalar, configurar e executar** o sistema em diferentes ambientes (desenvolvimento, testes e produção).  
-  Inclui os pré-requisitos de software e hardware, variáveis de ambiente, dependências e instruções de deploy.  
-  Seu objetivo é permitir que qualquer pessoa consiga preparar o ambiente e executar o produto de forma segura e padronizada.
+- **Projeto.md**: arquitetura, componentes principais, requisitos e decisões de design.  
+- **Manual-instalacao.md**: instalação, configuração e execução do protótipo (ambiente local e testes).  
+- **arquitetura_final.md**: visão final da arquitetura e entregáveis consolidados.
+  
+Quando usar: para entender a solução, reconstruir o ambiente local, executar a suíte de testes ou apresentar a arquitetura final para stakeholders.
 
 ---
 
 ## Estrutura e Organização
+Cada documento apoia uma etapa do ciclo de vida do projeto:
+- Planejar e acompanhar (Gestão)  
+- Padronizar e controlar (Processo)  
+- Construir, implantar e evidenciar (Produto)
 
-Cada documento tem um papel específico dentro do ciclo de vida do projeto:
-- **Planejar e gerenciar** o trabalho (Gestão do Projeto)  
-- **Padronizar e controlar** o processo de desenvolvimento (Processo de Software)  
-- **Construir, implantar e documentar** o produto final (Desenvolvimento do Produto)
-
-Essa estrutura garante que o projeto mantenha **clareza, rastreabilidade e consistência** desde a concepção até a entrega final.
-
+Essa organização garante **clareza, rastreabilidade e consistência** desde a concepção até a entrega final. Sempre que houver dúvida sobre contexto, decisões ou procedimentos, retorne a este índice para localizar a referência adequada.
 
 
-<p xmlns:cc="http://creativecommons.org/ns#" xmlns:dct="http://purl.org/dc/terms/"><a property="dct:title" rel="cc:attributionURL" href="https://github.com/ENDEREÇOGRUPO>"><nome do projeto></a> by <a rel="cc:attributionURL dct:creator" property="cc:attributionName" href="https://github.com/ENDEREÇOGRUPO">INTELI, <aluno1>, <aluno2>, <aluno3>, <aluno4>, <aluno5>, <aluno6></a> is licensed under <a href="http://creativecommons.org/licenses/by/4.0/?ref=chooser-v1" target="_blank" rel="license noopener noreferrer" style="display:inline-block;">Attribution 4.0 International<img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/cc.svg?ref=chooser-v1"><img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/by.svg?ref=chooser-v1"></a></p>
+## Licença/License
+<img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/cc.svg?ref=chooser-v1"><img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/by.svg?ref=chooser-v1">
+<p xmlns:cc="http://creativecommons.org/ns#" xmlns:dct="http://purl.org/dc/terms/">
+  <a property="dct:title" rel="cc:attributionURL" href="https://github.com/Inteli-College/2025-2B-T13-ES08-G05">Repositório no GitHub</a>
+  mantido por
+  <a rel="cc:attributionURL dct:creator" property="cc:attributionName" href="https://www.inteli.edu.br/">Inteli</a> e pelos integrantes
+  <a href="https://github.com/souzajv">João Victor de Souza Campos</a>,
+  <a href="https://github.com/kauanmassuia">Kauan Massuia</a>,
+  <a href="https://github.com/kauarodriguessss">Kauã Rodrigues</a>,
+  <a href="https://github.com/lucastort1">Lucas Cozzolino Tort</a>,
+  <a href="https://github.com/lucas-nunes-matheus">Lucas Matheus Nunes</a>,
+  <a href="https://github.com/lucasbrasil9">Lucas Paiva Brasil</a>,
+  <a href="https://github.com/Viniciusibin">Vinícius Ibiapina</a>
+  está licenciado sob a
+  <a href="https://creativecommons.org/licenses/by/4.0/?ref=chooser-v1" target="_blank" rel="license noopener noreferrer">CC BY 4.0</a>.
+</p>
