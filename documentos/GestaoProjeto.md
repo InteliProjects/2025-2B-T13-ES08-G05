@@ -426,8 +426,93 @@ Mesmo com uma sprint mais estável, definimos algumas melhorias pontuais para a 
 ---
 
 ## 2.5 Sprint 5
-_conteúdo_
- **Nota:** Insira informações sobre mudanças realizadas.
+
+&nbsp;&nbsp;&nbsp;&nbsp;A Sprint 5 marcou o encerramento do módulo e teve como foco principal consolidar tudo o que foi construído ao longo das sprints anteriores: finalizar a PoC dos mecanismos arquiteturais, estabilizar os testes automatizados (principalmente os não funcionais), fechar o modelo de simulação e amarrar a gestão de riscos e de projeto em um conjunto coerente de artefatos finais.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Do ponto de vista de equipe, esta sprint evidenciou o quanto o grupo amadureceu. Todos já sabiam exatamente qual era o papel de cada um, as trocas de tarefas fluíram de forma natural e houve um senso claro de responsabilidade compartilhada: ninguém “empurrou” problemas para os outros, e as entregas finais foram resultado de um trabalho realmente unido.
+
+### 2.5.1 Pontos Fortes
+
+Nesta Sprint 5, os principais pontos fortes foram:
+
+- **Maturidade do grupo e trabalho em equipe:**
+
+&nbsp;&nbsp;&nbsp;&nbsp;Ao longo do módulo, o grupo foi se ajustando em comunicação, divisão de tarefas e entendimento técnico. Na Sprint 5 isso ficou muito evidente: as discussões foram mais objetivas, todos se sentiram à vontade para opinar e assumir responsabilidades, e as decisões eram tomadas em conjunto, sempre olhando para o impacto no parceiro e no projeto.
+Houve um clima de colaboração forte – quando alguém travava em uma task, outro membro se antecipava para ajudar, seja com pair programming, revisão mais próxima ou até assumindo parte da implementação.
+
+- **Fechamento consistente da PoC, testes e simulação**
+
+&nbsp;&nbsp;&nbsp;&nbsp;Outro ponto forte foi a capacidade de fechar o ciclo completo: mecanismos arquiteturais implementados na PoC, cobertos por testes automatizados e refletidos no modelo de simulação.
+Na Sprint 5 consolidamos ajustes finais de integridade, segurança, continuidade e observabilidade, validamos os limites do sistema por meio de testes não funcionais e conectamos essas métricas com o modelo TO-BE. Isso reduziu o “gap” entre o que estava no desenho arquitetural, o que estava no código e o que foi medido na prática.
+
+- **Organização e qualidade dos artefatos finais**
+
+&nbsp;&nbsp;&nbsp;&nbsp;Os artefatos finais de gestão (GestaoProjeto, GestaoConfiguracao, artefato de testes NF, seção de simulação, matriz de riscos) foram organizados de forma coerente e rastreável.
+&nbsp;&nbsp;&nbsp;&nbsp;A experiência acumulada nas Sprints 3 e 4 com DoR/DoD, T-shirt, revisões e rastreabilidade ajudou muito a manter um padrão de qualidade. Na Sprint 5, isso apareceu no cuidado com documentação, na clareza das justificativas e na forma como conectamos cada artefato aos riscos R1–R8.
+
+- **Compromisso e engajamento até o fim do módulo**
+
+&nbsp;&nbsp;&nbsp;&nbsp;Mesmo sendo a sprint final – quando normalmente o cansaço pesa – o grupo manteve um nível alto de comprometimento. As tasks não ficaram abandonadas, as dailies continuaram sendo usadas para ajustes finos e o grupo manteve o foco em entregar algo que realmente fizesse sentido para o parceiro, não apenas “cumprir requisito”. Isso mostra uma evolução não só técnica, mas de postura profissional.
+
+### 2.5.2 Pontos Fracos
+
+Apesar da evolução clara, ainda identificamos alguns pontos fracos na Sprint 5:
+
+- **Tempo limitado para explorar melhorias extras**
+
+&nbsp;&nbsp;&nbsp;&nbsp;Como o escopo principal precisava ser garantido, o grupo acabou tendo pouco espaço para explorar melhorias adicionais (refino de dashboards, automações extras, ou aprofundar ainda mais alguns testes de desempenho). Houve boas ideias que ficaram registradas como “futuro trabalho”, mas não caberam dentro do tempo da Sprint 5.
+
+&nbsp;&nbsp;&nbsp;&nbsp;No geral, porém, esse ponto fraco foi pontual e não estrutural. Ele mostra mais uma limitação de tempo e escopo do que uma falha de processo ou de equipe, o que reforça a percepção de que o grupo chegou ao final do módulo mais estruturado e alinhado.
+
+### 2.5.3 Ações de Melhoria (para próximos projetos / módulos) – Verificáveis
+
+Mesmo sendo a última sprint deste módulo, definimos ações de melhoria voltadas para os próximos projetos, usando o aprendizado acumulado:
+
+#### Ação 1 – Planejar explicitamente um “buffer de acabamento”
+
+**Problema:** acúmulo de tarefas de acabamento (documentação, pequenos ajustes) no final da sprint.
+
+**Ação para projetos futuros:** reservar, no planejamento da sprint final, um bloco explícito de capacidade (por exemplo, 15–20% das horas totais) destinado apenas a refinamentos finais, integração de artefatos e revisão cruzada.
+
+**Métrica de verificação:** em projetos futuros, monitorar o número de tasks concluídas no último dia de sprint; o objetivo é reduzir em pelo menos 30% o volume de tarefas concluídas somente na reta final.
+
+#### Ação 2 – Priorizar “melhorias de impacto” já no meio do módulo
+
+**Problema:** pouco tempo para implementar melhorias extras de alto valor (dashboards, automações complementares, etc.) na Sprint 5.
+
+**Ação para próximos módulos:** identificar, já na metade do projeto, um conjunto reduzido de melhorias “opcionais de alto impacto” e tentar encaixá-las a partir da Sprint 3, evitando deixar tudo para o fim.
+
+**Métrica de verificação:** garantir que pelo menos 50% das melhorias opcionais planejadas sejam iniciadas antes da sprint final nos próximos projetos.
+
+#### Ação 3 – Tornar ainda mais explícita a rastreabilidade desde o início
+
+**Problema:** embora a rastreabilidade tenha sido bem consolidada nas Sprints 3, 4 e 5, ela poderia ter sido adotada de forma mais estruturada já desde a Sprint 1.
+
+**Ação para próximos módulos:** iniciar o projeto já com uma matriz simples de Riscos → Táticas → Tasks → Evidências, atualizada sprint a sprint, evitando retrabalho de consolidação no final.
+
+**Métrica de verificação:** em novos projetos, garantir que a matriz de rastreabilidade esteja presente e atualizada em todas as sprints, não apenas nas finais.
+
+### 2.5.4 Análise Final dos Riscos e Fechamento do Acompanhamento
+
+&nbsp;&nbsp;&nbsp;&nbsp;Ao longo do módulo, monitoramos e tratamos os riscos R1–R8 através da PoC, dos testes (funcionais e não funcionais), da simulação e dos artefatos de gestão. Na Sprint 5, fizemos o fechamento desse acompanhamento:
+
+**R1, R3, R7 – Integridade de dados e taxonomia:**
+A PoC consolidou regras de validação, reconciliação e padronização de dados; os testes de integridade cobriram cenários normais, de limite e de erro; a simulação incorporou parâmetros realistas de qualidade de dados.
+Status final: risco significativamente reduzido, com mecanismos claros para evitar e detectar inconsistências.
+
+**R2, R4 – Segurança de acesso e uso de IA:**
+As regras de RBAC foram refinadas, cobertas por testes de permissão/negação e integradas à visão de simulação e ao artefato de testes NF.
+Status final: risco mitigado, com alguns pontos de atenção documentados para implementação real (por exemplo, integração com ambientes corporativos e políticas de identidade).
+
+**R5, R6 – Desempenho e observabilidade:**
+Foram realizados testes de carga e stress, definidas métricas de desempenho (tempo de resposta, throughput) e configurada uma estratégia de logging estruturado que permite monitorar eventos críticos e investigar problemas.
+Status final: risco mitigado parcialmente; os limites do sistema foram identificados e documentados, permitindo que futuras evoluções tenham uma base de desempenho clara.
+
+**R8 – Continuidade e recuperação de serviço:**
+A PoC prototipou mecanismos de backup/versionamento, os testes de continuidade validaram comportamentos em cenários de falha e a simulação avaliou o impacto de quedas de serviços.
+Status final: risco reduzido, com estratégias de continuidade formalizadas em nível conceitual e prototipal, servindo de base para uma implementação robusta em ambiente real.
+
+&nbsp;&nbsp;&nbsp;&nbsp;De forma geral, o fechamento da Sprint 5 mostrou que o acompanhamento de riscos não ficou só “no papel”: cada risco teve tarefas associadas, evidências concretas e uma análise final que conecta o que foi planejado ao que foi efetivamente entregue.
 
 # 3. Análise de Riscos
 
