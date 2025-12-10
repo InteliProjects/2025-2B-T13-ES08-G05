@@ -505,6 +505,89 @@ _conteúdo_
 ## 4.3 Lições Aprendidas
 _conteúdo_
 
+# 5. Análise de Métricas
+
+Esta seção sintetiza a evolução das principais métricas acompanhadas ao longo das sprints e discutidas nas retrospectivas. Embora cada sprint tenha tido foco em aspectos diferentes (entendimento do escopo, arquitetura, PoC, testes, simulação, riscos), as métricas nos ajudaram a enxergar dois eixos principais:
+
+- Eficiência – quão bem utilizamos a capacidade do time, evitamos gargalos e reduzimos retrabalho.
+- Eficácia – quão bem as entregas de fato endereçaram os riscos, atenderam o parceiro e consolidaram a solução proposta.
+
+De forma geral, as métricas mostram uma trajetória de amadurecimento: começamos com indicadores mais instáveis (baixa integração, planejamento subutilizado, dependências mal geridas) e fechamos o módulo com um time mais organizado, previsível e coerente nas entregas.
+
+## 5.1 Evolução da Eficiência
+
+&nbsp;&nbsp;&nbsp;&nbsp;Uso de capacidade e planejamento
+Na Sprint 1, o uso da capacidade foi claramente abaixo do potencial do time, tanto em horas planejadas quanto em foco técnico – o esforço foi mais voltado a entendimento do projeto do que a entregas concretas. A partir da Sprint 2, passamos a planejar 112h por sprint (7 membros × 16h), e isso se refletiu nas métricas: o backlog deixou de ser genérico e passou a cobrir a capacidade real, com maior visibilidade de quem faria o quê.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Nas Sprints 3 e 4, a adoção do T-shirt sizing (P, M, G) combinada com DoR/DoD ajudou a reduzir estimativas irreais e a distribuir melhor o trabalho entre desenvolvimento, testes, simulação e gestão. As retrospectivas mostraram queda na quantidade de tarefas “arrastadas” entre sprints e maior equilíbrio entre membros, com menos concentração de tarefas em poucas pessoas.
+
+**Granularidade das tasks e retrabalho**
+Outra tendência observada foi a melhora contínua na granularidade das tasks.
+
+- Na Sprint 2, ainda existiam tarefas grandes demais, o que aparecia em métricas de atraso e em relatos de dificuldade de acompanhar o progresso.
+- A partir da Sprint 3, a divisão em tasks menores (P e M na maioria dos casos) reduziu retrabalho e facilitou a conclusão antecipada de itens, o que foi percebido nas dailies e nas retros como “fluxo mais estável”.
+
+Com isso, o time passou a ter menos “surpresas” na reta final de cada sprint, e o volume de tarefas concluídas apenas no último dia diminuiu, principalmente nas Sprints 4 e 5.
+
+**Gestão de dependências e gargalos**
+As métricas qualitativas (comentários nas retros e bloqueios registrados) mostraram que:
+
+- Na Sprint 3 ainda havia muitos gargalos causados por dependência entre PoC, testes e simulação (por exemplo, código parado esperando teste ou simulação esperar métricas).
+- Após as ações definidas (priorizar testes TDD antes das implementações, antecipar tarefas com múltiplas dependências), as Sprints 4 e 5 apresentaram menos bloqueios críticos e menor acúmulo de tarefas complexas na reta final.
+
+Em resumo, as métricas de eficiência indicam que o time aprendeu a se planejar melhor, a usar a capacidade de forma mais inteligente e a reduzir desperdícios de tempo e esforço.
+
+## 5.2 Evolução da Eficácia
+
+Cobertura dos riscos e conexão com as entregas
+Ao longo do projeto, uma das principais referências de eficácia foram os riscos R1–R8. As métricas associadas (cobertura de testes, presença de cenários na simulação, status dos mecanismos na PoC) mostraram uma evolução clara:
+
+- Na Sprint 2, os riscos ainda estavam muito no nível conceitual (ATAM/TO-BE).
+- Na Sprint 3, passamos a ter mecanismos implementados na PoC e testes TDD cobrindo integridade, segurança, continuidade e observabilidade.
+- Nas Sprints 4 e 5, os testes não funcionais, o refinamento da PoC e a atualização da simulação começaram a quantificar o impacto das mitigações, permitindo reclassificar riscos em termos de risco residual.
+
+As retrospectivas finais e a análise de riscos mostram que, ao encerrar o módulo, todos os riscos priorizados tinham algum tipo de evidência concreta associada (código, teste, simulação, documentação) – o que indica boa eficácia naquilo que o projeto se propôs a fazer.
+
+**Integração entre arquitetura, código, testes e simulação**
+Outro aspecto de eficácia foi a capacidade de integrar as diferentes camadas do projeto. As métricas de cobertura de testes, de execução das simulações e de atualização de artefatos mostraram um avanço significativo:
+
+- No início, cada artefato (ATAM, TO-BE, simulação) era mais percebido como “entrega isolada”.
+- Nas sprints seguintes, as métricas passaram a evidenciar encadeamento: testes alimentando simulação, PoC refletindo táticas arquiteturais definidas, e documentos de gestão sendo atualizados com base nessas evidências.
+
+Esse comportamento aparece claramente nas entregas das Sprints 4 e 5, quando as simulações passaram a usar métricas reais da PoC e os artefatos de testes NF passaram a reavaliar formalmente os riscos.
+
+**Satisfação com o processo e percepção de valor**
+Embora não tenhamos trabalhado com métricas formais de “satisfação do time” numérica aqui no texto, os registros das retrospectivas indicam uma mudança de percepção importante:
+
+- Nas primeiras sprints, havia relatos de insegurança quanto ao escopo, dificuldade de comunicação e sensação de que o trabalho não estava totalmente direcionado.
+- Nas últimas sprints, o discurso mudou para confiança maior no processo, sensação de evolução técnica e organizacional, e clareza de que o que estava sendo entregue gerava valor para o parceiro.
+
+Essa mudança qualitativa é um indicador forte de eficácia: o time não só produziu artefatos, mas passou a enxergar sentido e coerência no que estava construindo.
+
+## 5.3 Conclusões sobre Comportamento das Métricas
+
+Analisando o conjunto de métricas acompanhadas ao longo das sprints, podemos destacar três grandes tendências:
+
+1. **Tendência de melhoria contínua na eficiência**
+
+    - Melhor uso da capacidade (de 62h subutilizadas para 112h bem distribuídas);
+    - Redução de tarefas grandes e aumento de tasks P/M;
+    - Menos gargalos por dependências e melhor equilíbrio de carga entre integrantes.
+
+2. **Tendência de aumento da eficácia na entrega de valor**
+
+    - Mitigação progressiva dos riscos R1–R8 com evidências concretas;
+    - Integração cada vez maior entre arquitetura, PoC, testes e simulação;
+    - Artefatos finais mais coerentes, rastreáveis e alinhados às necessidades do parceiro.
+
+3. **Tendência de amadurecimento do time como sistema**
+
+    - Rituais ágeis mais bem estabelecidos e respeitados;
+    - Comunicação mais clara e colaborativa;
+    - Maior satisfação com o processo e sentimento de pertencimento ao projeto.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Em resumo, as métricas registradas ao longo das retrospectivas mostram que o projeto não evoluiu apenas em linha reta, mas em espiral: a cada sprint, o time revisava sua forma de trabalhar, ajustava planejamento, fortalecia a rastreabilidade e aprofundava a qualidade das entregas. Essa evolução em eficiência e eficácia é um dos principais resultados deste módulo e serve de base para projetos futuros com um patamar ainda mais alto de desempenho.
+
 ## Licença/License
 <img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/cc.svg?ref=chooser-v1"><img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/by.svg?ref=chooser-v1">
 <p xmlns:cc="http://creativecommons.org/ns#" xmlns:dct="http://purl.org/dc/terms/">
