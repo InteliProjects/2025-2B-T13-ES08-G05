@@ -55,8 +55,8 @@
 - [11. Evidências de Testes Não Funcionais](#11-evidências-de-testes-não-funcionais)
 - [12. Medição e Avaliação do Sistema Novo](#12-medição-e-avaliação-do-sistema-novo)
 - [13. Tradeoffs Arquiteturais](#13-tradeoffs-arquiteturais)
-- [14. Arquitetura do Sistema Novo](#-14-Arquitetura-do-Sistema-Novo-(Storytelling-de-Dados))
-- [15. Aperfeiçoamentos Futuros](#-15-aperfeiçoamentos-futuros)
+- [14. Arquitetura do Sistema Novo](#14-arquitetura-do-sistema-novo-storytelling-de-dados)
+- [15. Aperfeiçoamentos Futuros](#15-aperfeiçoamentos-futuros)
 - [Referências](#referências)
 
 # Projeto · Módulo 08 – Arquitetura Digital Segura e Tolerante a Falhas
