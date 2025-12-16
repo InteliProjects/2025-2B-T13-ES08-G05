@@ -579,16 +579,90 @@ Na Sprint 4, o foco passa a ser consolidar e medir o efeito dessas mitigações 
 Ao final da Sprint 4, a tarefa `S4-GEST-01` consolida a reavaliação dos riscos R1–R8, classificando o risco residual de cada um com base na combinação de PoC implementada, testes automatizados (funcionais e não funcionais) e resultados de simulação do sistema novo.
 
 # 4. Análise Post Mortem
-_conteúdo_
+
+&nbsp;&nbsp;&nbsp;&nbsp;A Análise Post Mortem sintetiza tudo o que aconteceu ao longo do módulo, olhando tanto para os resultados técnicos quanto para a forma como o grupo trabalhou. Mais do que listar o que deu certo ou errado em cada sprint, aqui buscamos enxergar o projeto como um todo: onde o time se destacou, onde poderíamos ter ido além e o que aprendemos para levar para os próximos módulos e projetos.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Ao longo das cinco sprints, o grupo saiu de um cenário inicial de incerteza, comunicação ainda tímida e planejamento genérico, para um contexto de time maduro, alinhado com o parceiro, com rituais ágeis estruturados, backlog rastreável e uma entrega final consistente, cobrindo PoC, testes automatizados, simulação e gestão de riscos. Esse percurso só foi possível porque a equipe trabalhou de forma muito unida, com alto senso de responsabilidade coletiva e apoio mútuo nas fases mais críticas do projeto.
 
 ## 4.1 Sucessos do Projeto
-_conteúdo_
+
+Nesta seção destacamos os principais sucessos do projeto, tanto do ponto de vista técnico quanto de equipe.
+
+- **Evolução do time e trabalho em equipe:**
+Um dos maiores sucessos foi a evolução do grupo como time. Saímos de uma Sprint 1 com comunicação truncada, baixa integração e divisão de tarefas concentrada em poucas pessoas, para uma Sprint 5 em que todos sabiam claramente o seu papel, participavam ativamente das discussões e assumiam responsabilidade pelas entregas.
+O grupo se mostrou muito unido: quando alguém travava em uma atividade, outro se oferecia para ajudar, seja revisando código, fazendo pair programming ou assumindo parte da implementação. Esse comportamento colaborativo foi constante nas sprints finais e fez diferença direta na qualidade das entregas.
+
+- **Consolidação da PoC, testes automatizados e simulação:**
+Do ponto de vista técnico, o projeto conseguiu ir além da simples documentação. A equipe construiu uma Prova de Conceito dos mecanismos arquiteturais, cobriu esses mecanismos com testes automatizados (incluindo não funcionais) e conectou os resultados com o modelo de simulação.
+Na prática, isso significou fechar o ciclo “arquitetura → código → testes → simulação”, reduzindo o gap entre o que estava no desenho teórico e o que foi validado empiricamente. Esse nível de integração entre PoC, testes e simulação mostra um grau de maturidade técnica acima do mínimo esperado para o módulo.
+
+- **Melhoria contínua na gestão e no planejamento:**
+Outro sucesso importante foi a capacidade do grupo de aprender com os próprios erros e ajustar o processo de gestão ao longo das sprints.
+Depois de um início com planejamento genérico e pouca rastreabilidade, o time passou a utilizar a capacidade completa (112h), introduziu estimativas em T-shirt (P, M, G), definiu DoR e DoD, criou squads por frente (Implementação, Testes, Simulação, Gestão) e estabeleceu revisões cruzadas (peer review) de forma sistemática.
+Além disso, a equipe respondeu aos feedbacks do professor, estruturando melhor a rastreabilidade (Riscos → Táticas → Tasks → Evidências) e passando a acompanhar não só o que era entregue, mas como cada entrega contribuía para reduzir riscos e melhorar a qualidade do sistema.
+
+- **Qualidade e coerência dos artefatos finais:**
+Os artefatos finais – GestaoProjeto, GestaoConfiguracao, matriz de riscos, artefato de testes não funcionais e seção de simulação – foram entregues de forma organizada e coerente entre si.
+A documentação passou a refletir de fato o que estava implementado na PoC e o que era medido nos testes e simulações, evitando o problema clássico de “documento bonito, mas desconectado da prática”. Esse cuidado mostra que o grupo não apenas cumpriu os requisitos do módulo, mas também se preocupou em deixar um legado claro e reaproveitável para o parceiro.
+
+- **Compromisso e engajamento até o final:**
+Mesmo com o cansaço natural de um módulo intenso, o grupo manteve o ritmo até a Sprint 5. As dailies continuaram acontecendo, as tasks não foram abandonadas e todos estavam focados em entregar algo que fizesse sentido para o parceiro, e não apenas em “entregar por entregar”.
+Esse nível de engajamento coletivo foi um dos pontos altos do projeto e reforça a ideia de que o time, além de tecnicamente competente, soube se comportar como um time profissional.
 
 ## 4.2 Oportunidades de Melhoria
-_conteúdo_
+
+Apesar dos muitos pontos positivos, o projeto também revelou oportunidades de melhoria que podem ser trabalhadas em futuros módulos:
+
+- **Início mais estruturado desde a Sprint 1:**
+A Sprint 1 foi marcada por pouco tempo útil, dificuldade de entendimento do escopo e baixa integração entre os membros. Em futuros projetos, seria importante começar mais cedo com:
+
+- definição clara dos rituais (dailies, planning, review, retro),
+- uso de um board desde o primeiro dia,
+- e um momento específico de alinhamento para garantir que todos entendam o problema e o papel de cada artefato.
+
+Isso poderia reduzir a sensação de “estar tateando” e acelerar a curva de aprendizado inicial.
+
+- **Gestão de dependências entre artefatos:**
+Ao longo das Sprints 3 e 4, algumas tarefas ficaram bloqueadas por dependências entre PoC, testes e simulação (por exemplo, código esperando testes, ou simulação esperando métricas). Embora o grupo tenha melhorado isso com o tempo, ainda apareceram gargalos pontuais.
+Como melhoria, em novos projetos vale identificar mais cedo as tasks com múltiplas dependências e trazê-las para o início da sprint, reduzindo o risco de congestionamento na reta final.
+
+- **Distribuição de tarefas de acabamento ao longo da sprint:**
+Outro ponto recorrente foi o acúmulo de tarefas de “acabamento” (documentação, ajustes finos, atualização de artefatos de gestão) no final das sprints, especialmente na Sprint 5.
+Uma oportunidade de melhoria é reservar, no planejamento, uma parte explícita da capacidade para essas atividades e antecipar o máximo possível as atualizações de documentos, evitando que tudo fique concentrado nos últimos dias.
+
+- **Rastreabilidade forte desde o início do projeto:**
+A estrutura de rastreabilidade entre riscos, táticas, tasks e evidências ficou muito boa a partir das Sprints 3 e 4, mas poderia ter sido aplicada desde as etapas iniciais.
+Se a matriz de rastreio tivesse sido usada já na Sprint 1, o grupo teria conseguido acompanhar a evolução de forma ainda mais fluida, reduzindo retrabalho e facilitando o entendimento global do projeto ao longo do tempo.
+
+- **Espaço para melhorias opcionais de alto impacto:**
+Na Sprint 5 ficou claro que, mesmo com o núcleo do projeto bem entregue, faltou tempo para explorar algumas melhorias extras (como refinamento de dashboards, automações adicionais ou testes mais avançados de desempenho).
+Em futuros projetos, seria interessante planejar com antecedência um pequeno “pacote” de melhorias opcionais de alto impacto, tentando encaixá-las a partir da metade do módulo, em vez de deixar tudo como possibilidade apenas na sprint final.
 
 ## 4.3 Lições Aprendidas
-_conteúdo_
+
+A partir das experiências, acertos e erros ao longo das cinco sprints, destacamos as principais lições aprendidas:
+
+- **Processos ágeis bem definidos fazem diferença real:**
+Definir dailies, planning, review, retrospectiva, padrões de commit e políticas de branch não é só “burocracia”: quando aplicados de forma consistente, esses rituais deram ritmo ao projeto, aumentaram a transparência e facilitaram a tomada de decisão nas sprints seguintes.
+Aprendemos que vale a pena investir tempo logo no início para alinhar o “jeito de trabalhar” do time.
+
+- **Planejamento com capacidade realista e tasks granulares é fundamental:**
+A adoção da capacidade de 112h, do T-shirt sizing (P, M, G) e de DoR/DoD ajudou a transformar um planejamento genérico em um plano executável.
+Aprendemos que tarefas grandes demais tendem a esconder problemas; quebrar em tasks menores, com critérios de entrada e saída claros, facilita o acompanhamento e reduz o risco de surpresas na entrega.
+
+- **Rastreabilidade não é detalhe, é estratégia:**
+Ligar riscos a táticas, tasks e evidências (testes, simulações, artefatos) mostrou que a rastreabilidade não serve apenas para “mostrar para o professor”, mas para o próprio time entender se o que está sendo desenvolvido de fato ataca os problemas certos.
+Essa visão orientou decisões técnicas e de priorização ao longo do módulo e é uma prática que o grupo pretende levar adiante.
+
+- **Integração entre arquitetura, código, testes e simulação aumenta a qualidade da solução:**
+Outra lição importante foi perceber o valor de não tratar ATAM, TO-BE, PoC, testes e simulação como coisas isoladas. Quando os mecanismos arquiteturais são implementados na PoC, validados por testes automatizados e refletidos em simulações com dados reais, a solução deixa de ser apenas conceitual e passa a ter base empírica.
+Isso gera mais confiança tanto para o time quanto para o parceiro.
+
+- **Um time unido entrega mais do que a soma das partes:**
+Talvez a lição mais marcante seja relacionada à dinâmica de grupo: quando há confiança, comunicação aberta e disposição para ajudar, o time consegue ir além do mínimo esperado.
+Ao longo do projeto, o grupo mostrou que consegue se adaptar, absorver feedbacks, corrigir rota e, principalmente, trabalhar de forma colaborativa. Essa maturidade coletiva é um dos maiores resultados do módulo e certamente será um diferencial nos próximos projetos.
+
+&nbsp;&nbsp;&nbsp;&nbsp;Em resumo, o projeto não foi apenas uma entrega técnica de PoC, testes e simulação, mas também um processo de formação de um time mais maduro, organizado e unido. As conquistas e os aprendizados desta Análise Post Mortem servem como base para que os próximos desafios sejam enfrentados com ainda mais segurança e qualidade.
 
 ## Licença/License
 <img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/cc.svg?ref=chooser-v1"><img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/by.svg?ref=chooser-v1">
