@@ -56,6 +56,7 @@
 - [12. Medição e Avaliação do Sistema Novo](#12-medição-e-avaliação-do-sistema-novo)
 - [13. Tradeoffs Arquiteturais](#13-tradeoffs-arquiteturais)
 - [14. Arquitetura do Sistema Novo](#-14-Arquitetura-do-Sistema-Novo-(Storytelling-de-Dados))
+- [15. Aperfeiçoamentos Futuros](#-15-aperfeiçoamentos-futuros)
 - [Referências](#referências)
 
 # Projeto · Módulo 08 – Arquitetura Digital Segura e Tolerante a Falhas
@@ -3714,6 +3715,33 @@ Rodamos 39 testes automatizados que simulam situações reais:
 > **O Racional da Priorização:**
 > *"Adotamos uma abordagem de 'Security and Quality by Design'. Escolhemos esta tríade porque ela sustenta a operação no setor público: sem segurança, expomos a estratégia; sem integridade, comprometemos a decisão; sem auditabilidade, falhamos com o compliance legal. Estes RNFs são os guardiões inegociáveis do novo sistema."*
 
+# 15. Aperfeiçoamentos Futuros
+
+&emsp;Em conformidade com o planejamento do projeto, os benefícios esperados da nova arquitetura — Segurança de Acesso, Integridade dos Dados e Rastreabilidade — foram atingidos com sucesso, conforme evidenciado pelos testes de validação e simulação. No entanto, apesar do êxito no desenvolvimento e implementação, existem oportunidades estratégicas de evolução para maximizar os ganhos obtidos e preparar o ambiente para tecnologias emergentes.
+
+### 15.1. Políticas de Segurança *Zero-Trust* Avançadas
+
+&emsp;A adoção do Microsoft Entra ID representou um marco na segurança do projeto, garantindo controle de acesso robusto com baixa sobrecarga operacional. Contudo, a evolução para um modelo *Zero-Trust* maduro exige a implementação de Autenticação Baseada em Risco (*Risk-Based Authentication* - RBA).
+
+&emsp;Nesta futura etapa, o sistema deverá avaliar dinamicamente o contexto de cada tentativa de acesso — considerando geolocalização, integridade do dispositivo e comportamento do usuário — para aplicar políticas de acesso condicional em tempo real. Isso tornará a estrutura de segurança do Metrô-SP resiliente a credenciais comprometidas, exigindo verificações adicionais sempre que anomalias forem detectadas.
+
+### 15.2. Governança de Contexto para LLMs
+
+&emsp;Com a introdução de Grandes Modelos de Linguagem (LLMs) para apoio à decisão, é imperativo estabelecer controles rígidos sobre o contexto documental acessível aos agentes de IA. O sistema deverá garantir que a IA herde estritamente as permissões do usuário solicitante, impedindo que documentos confidenciais fora do escopo de autorização sejam consultados para a geração de respostas. Essa medida é crucial para evitar vulnerabilidades de *Broken Access Control* em interfaces conversacionais.
+
+&emsp;Adicionalmente, mecanismos de proteção contra escrita devem ser implementados para assegurar que agentes de IA não possam alterar, excluir ou criar documentos críticos autonomamente. Qualquer modificação sugerida por IA deverá passar, obrigatoriamente, por um fluxo de aprovação humana explícita.
+
+### 15.3. *Guardrails* e Segurança de Respostas
+
+&emsp;Para garantir a confiabilidade das interações com a IA, deverão ser implementados *Guardrails* (barreiras de proteção) restritivos. O sistema interceptará tanto os *prompts* de entrada quanto as respostas geradas, bloqueando automaticamente conteúdos que envolvam dados sensíveis não autorizados ou que desviem do contexto corporativo do Metrô-SP.
+
+&emsp;Esses controles baseados em função assegurarão que as respostas da IA estejam sempre em conformidade com as políticas de classificação da informação, prevenindo vazamento de dados (*Data Leakage*) e garantindo que o assistente virtual atue exclusivamente como uma ferramenta de produtividade dentro dos limites éticos e operacionais definidos pelo PMO.
+
+### 15.4. Plataforma de Observabilidade Unificada
+
+&emsp;A próxima fase da monitoração visa a criação de uma Plataforma de Observabilidade Unificada, capaz de ingerir e correlacionar logs de todas as fontes do ecossistema: Power Automate, Power BI, Entra ID e SharePoint. Diferente de logs isolados, esta plataforma oferecerá uma visão holística da saúde do portfólio através de *dashboards* centralizados.
+
+&emsp;O sistema utilizará IA para gerar resumos executivos de incidentes e identificará padrões de comportamento anômalo que escapam a regras estáticas. Funcionalidades de alerta em tempo real notificarão a governança sobre tentativas de escalação de privilégios (vertical ou horizontal) e acessos suspeitos a documentos críticos, proporcionando uma capacidade de resposta proativa a ameaças de segurança.
 
 
 
