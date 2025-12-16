@@ -55,7 +55,8 @@
 - [11. Evidências de Testes Não Funcionais](#11-evidências-de-testes-não-funcionais)
 - [12. Medição e Avaliação do Sistema Novo](#12-medição-e-avaliação-do-sistema-novo)
 - [13. Tradeoffs Arquiteturais](#13-tradeoffs-arquiteturais)
-- [14. Arquitetura do Sistema Novo](#-14-Arquitetura-do-Sistema-Novo-(Storytelling-de-Dados))
+- [14. Arquitetura do Sistema Novo](#14-arquitetura-do-sistema-novo-storytelling-de-dados)
+- [15. Aperfeiçoamentos Futuros](#15-aperfeiçoamentos-futuros)
 - [Referências](#referências)
 
 # Projeto · Módulo 08 – Arquitetura Digital Segura e Tolerante a Falhas
@@ -3076,6 +3077,7 @@ Os gráficos evidenciam que:
 **Linguagem:** Python 3.12
 **Framework:** unittest (Python standard library)
 **Metodologia:** TDD (Test-Driven Development) + Behavior-Driven (cenários funcionais)
+**Justificativa de Escolha**: O time de desenvolvimento possui expertise em Python, o que acelera a codificação. Além disso, Python é uma linguagem amplamente usada para diferentes contextos, como testes, scripting e desenvolvimento back-end, assim como foi usada nesse projeto.
 
 ### 11.5.2 Estrutura de Execução
 
@@ -3099,6 +3101,7 @@ Para permitir execução dos testes sem dependências externas, foram criados mo
 - ABAC com atributos de usuário
 - PIM (Privileged Identity Management)
 - Conditional Access Policies
+- *Justificativa*: É uma das soluções mais robustas do mercado para autenticação e autorização, com um ecossistema de ferramentas completo e, sobretudo, integração com o ecossistema Microsoft já adotado pelo parceiro Metrô-SP. 
 
 **SharePoint Online**
 - Content Types com validação de schema
@@ -3106,28 +3109,33 @@ Para permitir execução dos testes sem dependências externas, foram criados mo
 - Webhooks para detecção de mudanças
 - Delta API para sincronização
 - Listas com campos obrigatórios
+- *Justificativa*: O parceiro já adota essa tecnologia como repositório central de dados e *"source of truth"*, portanto, a escolha de manter o uso da tecnologia garante uma implementação da nova arquitetura de forma mais rápida e com menos atrito, tanto burocrático e financeiro, quando de capacitação de pessoas e usabilidade.
 
 **Microsoft Purview**
 - Unified Audit Log
 - Retention Policies (imutabilidade)
 - Data Lineage
 - Compliance Records
+- *Justificativa*: Uma ferramenta de monitoramento que se integra perfeitamente ao ecossistema Microsoft (como EntraID) e possui ferramentas robustas de auditabilidade.
 
 **Power Automate**
 - Fluxos automatizados com triggers
 - Ações de auditoria
 - Notificações por email
 - Integração com SharePoint e Purview
+- *Justificativa*: Considerando que algumas rotinas, ou *scripts*, deveriam ser executados, o time de desenvolvimento preferiu usar a plataforma do Power Automate para executar esses códigos Python, considerando a sua simplicidade de desenvolvimento e manutenção quase inexistente.  
 
 **Power BI**
 - Refresh de datasets
 - Comparação de indicadores
 - Data Quality checks
+- *Justificativa*: Uma plataforma já utilizada pelo Metrô-SP para acompanhar e visualizar métricas do portfólio de projetos. Nesse sentido, manteve-se a escolha pela ferramenta visando priorizar a integração, a consistência e a velocidade de adoção.  
 
 **Microsoft Graph API**
 - Envio de emails (notifications)
 - Acesso a dados de usuários
 - Consulta de grupos e permissões
+- *Justificativa*: Como muitas das soluções da Microsoft adotadas são *Software as a Service*, isto é, produtos completos que são oferecidos aos usuários, a integração com diferentes plataformas que usam código, como Power Automate, ou a obtenção de dados de forma estruturada, como logs do Sharepoint, podem ser dificultadas. Dessa forma, o Microsoft Graph API oferece a interface única para integração e obtenção desses dados multi-plataforma.
 
 ## 11.6 Critérios de Aceitação Validados
 
@@ -3707,6 +3715,33 @@ Rodamos 39 testes automatizados que simulam situações reais:
 > **O Racional da Priorização:**
 > *"Adotamos uma abordagem de 'Security and Quality by Design'. Escolhemos esta tríade porque ela sustenta a operação no setor público: sem segurança, expomos a estratégia; sem integridade, comprometemos a decisão; sem auditabilidade, falhamos com o compliance legal. Estes RNFs são os guardiões inegociáveis do novo sistema."*
 
+# 15. Aperfeiçoamentos Futuros
+
+&emsp;Em conformidade com o planejamento do projeto, os benefícios esperados da nova arquitetura — Segurança de Acesso, Integridade dos Dados e Rastreabilidade — foram atingidos com sucesso, conforme evidenciado pelos testes de validação e simulação. No entanto, apesar do êxito no desenvolvimento e implementação, existem oportunidades estratégicas de evolução para maximizar os ganhos obtidos e preparar o ambiente para tecnologias emergentes.
+
+### 15.1. Políticas de Segurança *Zero-Trust* Avançadas
+
+&emsp;A adoção do Microsoft Entra ID representou um marco na segurança do projeto, garantindo controle de acesso robusto com baixa sobrecarga operacional. Contudo, a evolução para um modelo *Zero-Trust* maduro exige a implementação de Autenticação Baseada em Risco (*Risk-Based Authentication* - RBA).
+
+&emsp;Nesta futura etapa, o sistema deverá avaliar dinamicamente o contexto de cada tentativa de acesso — considerando geolocalização, integridade do dispositivo e comportamento do usuário — para aplicar políticas de acesso condicional em tempo real. Isso tornará a estrutura de segurança do Metrô-SP resiliente a credenciais comprometidas, exigindo verificações adicionais sempre que anomalias forem detectadas.
+
+### 15.2. Governança de Contexto para LLMs
+
+&emsp;Com a introdução de Grandes Modelos de Linguagem (LLMs) para apoio à decisão, é imperativo estabelecer controles rígidos sobre o contexto documental acessível aos agentes de IA. O sistema deverá garantir que a IA herde estritamente as permissões do usuário solicitante, impedindo que documentos confidenciais fora do escopo de autorização sejam consultados para a geração de respostas. Essa medida é crucial para evitar vulnerabilidades de *Broken Access Control* em interfaces conversacionais.
+
+&emsp;Adicionalmente, mecanismos de proteção contra escrita devem ser implementados para assegurar que agentes de IA não possam alterar, excluir ou criar documentos críticos autonomamente. Qualquer modificação sugerida por IA deverá passar, obrigatoriamente, por um fluxo de aprovação humana explícita.
+
+### 15.3. *Guardrails* e Segurança de Respostas
+
+&emsp;Para garantir a confiabilidade das interações com a IA, deverão ser implementados *Guardrails* (barreiras de proteção) restritivos. O sistema interceptará tanto os *prompts* de entrada quanto as respostas geradas, bloqueando automaticamente conteúdos que envolvam dados sensíveis não autorizados ou que desviem do contexto corporativo do Metrô-SP.
+
+&emsp;Esses controles baseados em função assegurarão que as respostas da IA estejam sempre em conformidade com as políticas de classificação da informação, prevenindo vazamento de dados (*Data Leakage*) e garantindo que o assistente virtual atue exclusivamente como uma ferramenta de produtividade dentro dos limites éticos e operacionais definidos pelo PMO.
+
+### 15.4. Plataforma de Observabilidade Unificada
+
+&emsp;A próxima fase da monitoração visa a criação de uma Plataforma de Observabilidade Unificada, capaz de ingerir e correlacionar logs de todas as fontes do ecossistema: Power Automate, Power BI, Entra ID e SharePoint. Diferente de logs isolados, esta plataforma oferecerá uma visão holística da saúde do portfólio através de *dashboards* centralizados.
+
+&emsp;O sistema utilizará IA para gerar resumos executivos de incidentes e identificará padrões de comportamento anômalo que escapam a regras estáticas. Funcionalidades de alerta em tempo real notificarão a governança sobre tentativas de escalação de privilégios (vertical ou horizontal) e acessos suspeitos a documentos críticos, proporcionando uma capacidade de resposta proativa a ameaças de segurança.
 
 
 
