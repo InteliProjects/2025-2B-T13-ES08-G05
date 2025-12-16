@@ -3076,6 +3076,7 @@ Os gráficos evidenciam que:
 **Linguagem:** Python 3.12
 **Framework:** unittest (Python standard library)
 **Metodologia:** TDD (Test-Driven Development) + Behavior-Driven (cenários funcionais)
+**Justificativa de Escolha**: O time de desenvolvimento possui expertise em Python, o que acelera a codificação. Além disso, Python é uma linguagem amplamente usada para diferentes contextos, como testes, scripting e desenvolvimento back-end, assim como foi usada nesse projeto.
 
 ### 11.5.2 Estrutura de Execução
 
@@ -3099,6 +3100,7 @@ Para permitir execução dos testes sem dependências externas, foram criados mo
 - ABAC com atributos de usuário
 - PIM (Privileged Identity Management)
 - Conditional Access Policies
+- *Justificativa*: É uma das soluções mais robustas do mercado para autenticação e autorização, com um ecossistema de ferramentas completo e, sobretudo, integração com o ecossistema Microsoft já adotado pelo parceiro Metrô-SP. 
 
 **SharePoint Online**
 - Content Types com validação de schema
@@ -3106,28 +3108,33 @@ Para permitir execução dos testes sem dependências externas, foram criados mo
 - Webhooks para detecção de mudanças
 - Delta API para sincronização
 - Listas com campos obrigatórios
+- *Justificativa*: O parceiro já adota essa tecnologia como repositório central de dados e *"source of truth"*, portanto, a escolha de manter o uso da tecnologia garante uma implementação da nova arquitetura de forma mais rápida e com menos atrito, tanto burocrático e financeiro, quando de capacitação de pessoas e usabilidade.
 
 **Microsoft Purview**
 - Unified Audit Log
 - Retention Policies (imutabilidade)
 - Data Lineage
 - Compliance Records
+- *Justificativa*: Uma ferramenta de monitoramento que se integra perfeitamente ao ecossistema Microsoft (como EntraID) e possui ferramentas robustas de auditabilidade.
 
 **Power Automate**
 - Fluxos automatizados com triggers
 - Ações de auditoria
 - Notificações por email
 - Integração com SharePoint e Purview
+- *Justificativa*: Considerando que algumas rotinas, ou *scripts*, deveriam ser executados, o time de desenvolvimento preferiu usar a plataforma do Power Automate para executar esses códigos Python, considerando a sua simplicidade de desenvolvimento e manutenção quase inexistente.  
 
 **Power BI**
 - Refresh de datasets
 - Comparação de indicadores
 - Data Quality checks
+- *Justificativa*: Uma plataforma já utilizada pelo Metrô-SP para acompanhar e visualizar métricas do portfólio de projetos. Nesse sentido, manteve-se a escolha pela ferramenta visando priorizar a integração, a consistência e a velocidade de adoção.  
 
 **Microsoft Graph API**
 - Envio de emails (notifications)
 - Acesso a dados de usuários
 - Consulta de grupos e permissões
+- *Justificativa*: Como muitas das soluções da Microsoft adotadas são *Software as a Service*, isto é, produtos completos que são oferecidos aos usuários, a integração com diferentes plataformas que usam código, como Power Automate, ou a obtenção de dados de forma estruturada, como logs do Sharepoint, podem ser dificultadas. Dessa forma, o Microsoft Graph API oferece a interface única para integração e obtenção desses dados multi-plataforma.
 
 ## 11.6 Critérios de Aceitação Validados
 
