@@ -4211,6 +4211,9 @@ Rodamos 39 testes automatizados que simulam situações reais:
 
 O resultado é uma plataforma de gestão de portfólio moderna, segura, auditada e preparada para o futuro – alinhada aos padrões de PMOs de classe mundial e às necessidades do Metrô-SP para a próxima década.
 
+Abaixo vou deixar o link de documentos para comprovação das evidências:
+https://drive.google.com/drive/folders/174F7HTsDYIxBtYiMbcASzQxXI1LKq_SF?usp=sharing
+
 # 15. Aperfeiçoamentos Futuros
 
 &emsp;Em conformidade com o planejamento do projeto, os benefícios esperados da nova arquitetura — Segurança de Acesso, Integridade dos Dados e Rastreabilidade — foram atingidos com sucesso, conforme evidenciado pelos testes de validação e simulação. No entanto, apesar do êxito no desenvolvimento e implementação, existem oportunidades estratégicas de evolução para maximizar os ganhos obtidos e preparar o ambiente para tecnologias emergentes.
