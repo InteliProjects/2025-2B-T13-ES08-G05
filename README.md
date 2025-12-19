@@ -140,31 +140,48 @@ Avaliação e evolução da arquitetura de software da plataforma de gestão de 
 
 ## 📝 LINKS
 
-<a href="/documentos/Manual-instalacao.md">Link para o Manual de Instruções</a> que explica como montar, conectar e utilizar o protótipo.
-
-<a href="/documentos/Index.md">Link para a documentação geral</a> do projeto.
+- [Manual de Instalação](documentos/Manual-instalacao.md): passo a passo para montar, conectar e utilizar o protótipo.
+- [Documentação Geral](documentos/Index.md): índice principal da documentação do projeto.
+- [Projeto](documentos/Projeto.md): visão geral do projeto.
+- [Arquitetura Final](documentos/arquitetura_final.md): entregáveis e visão final da arquitetura.
 
 ## 📁 Estrutura de pastas
 |--> documentos<br>
-  &emsp;| --> img <br>
+  &emsp;|--> img<br>
+  &emsp;|--> Manual-instalacao.md<br>
+  &emsp;|--> Index.md<br>
+  &emsp;|--> Projeto.md<br>
+  &emsp;|--> arquitetura_final.md<br>
 |--> src<br>
-| README.md<br>
+  &emsp;|--> testes_validacao<br>
+|--> README.md<br>
 
 Dentre os arquivos e pastas presentes na raiz do projeto, definem-se:
 
-- <b>docs</b>: aqui estão todos os documentos do projeto. Há também um arquivo README para o grupo registrar a localização de cada artefato.
-
-- <b>src</b>: Todo o código fonte criado para o desenvolvimento do projeto.
-
-- <b>README.md</b>: arquivo que serve como guia e explicação geral sobre o projeto (o mesmo que você está lendo agora).
+- <b>documentos</b>: aqui estão todos os documentos do projeto (manuais, planejamento, arquitetura e referências).
+- <b>src</b>: todo o código fonte criado para o desenvolvimento do projeto, incluindo a suíte de testes em `src/testes_validacao`.
+- <b>README.md</b>: guia e explicação geral sobre o projeto (o mesmo que você está lendo agora).
 
 ## Instalação
 
-Para configurar o desenvolvimento da aplicação, [instale o git](https://git-scm.com/downloads) e clone esse repositório em seu computador através do comando:
+Siga os passos abaixo para configurar o ambiente local:
 
-```
-git clone https://github.com/Inteli-College/2025-2B-T13-ES08-G05.git
-```
+1. Instale o [Git](https://git-scm.com/downloads) e o [Python 3.10+](https://www.python.org/downloads/).
+2. Clone o repositório:
+   ```bash
+   git clone https://github.com/Inteli-College/2025-2B-T13-ES08-G05.git
+   cd 2025-2B-T13-ES08-G05
+   ```
+3. Crie e ative um ambiente virtual:
+   ```bash
+   python -m venv .venv
+   source .venv/bin/activate  # No Windows: .venv\\Scripts\\activate
+   ```
+4. Instale as dependências usadas nos testes e geração de gráficos:
+   ```bash
+   python -m pip install --upgrade pip
+   pip install matplotlib numpy
+   ```
 
 ## Execução dos Testes Automatizados
 
@@ -172,7 +189,7 @@ Para validar os Requisitos Não Funcionais (RNFs) de Segurança, Integridade e A
 
 ### Pré-requisitos
 
-Certifique-se de ter o Python instalado e as bibliotecas necessárias para geração de gráficos:
+Certifique-se de estar com o ambiente virtual ativado e com as dependências instaladas (matplotlib, numpy). Caso ainda não tenha instalado, execute:
 
 ```bash
 pip install matplotlib numpy
@@ -257,4 +274,18 @@ Os testes automatizados confirmam que a nova arquitetura atende aos requisitos d
 
 
 ## Licença/License
-<img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/cc.svg?ref=chooser-v1"><img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/by.svg?ref=chooser-v1"><p xmlns:cc="http://creativecommons.org/ns#" xmlns:dct="http://purl.org/dc/terms/"><a property="dct:title" rel="cc:attributionURL" href="https://github.com/Inteli-College/2025-2A-T13-ES07-G01">Projeto</a> by <a rel="cc:attributionURL dct:creator" property="cc:attributionName" href="https://www.inteli.edu.br/">Inteli</a>, <a href="https://github.com/gabrielsnascimento">Gabriel Nascimento</a>, <a href="https://github.com/Zema02">Giacomo Zema</a>, <a href="https://github.com/iwsmimsantos">Iasmim Jesus</a>, <a href="https://github.com/lucas-nunes-matheus">Lucas Nunes</a>, <a href="https://github.com/Renan-Coding">Renan Reis</a>, <a href="https://github.com/thalytaviana">Thalyta Viana</a>, <a href="https://github.com/viniciusmflor">Vinicius Maciel</a>, <a href="https://github.com/ViniciusSavian">Vinicius Savian<a> is licensed under <a href="http://creativecommons.org/licenses/by/4.0/?ref=chooser-v1" target="_blank" rel="license noopener noreferrer" style="display:inline-block;">Attribution 4.0 International</a>.</p>
+<img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/cc.svg?ref=chooser-v1"><img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/by.svg?ref=chooser-v1">
+<p xmlns:cc="http://creativecommons.org/ns#" xmlns:dct="http://purl.org/dc/terms/">
+  <a property="dct:title" rel="cc:attributionURL" href="https://github.com/Inteli-College/2025-2B-T13-ES08-G05">Repositório no GitHub</a>
+  mantido por
+  <a rel="cc:attributionURL dct:creator" property="cc:attributionName" href="https://www.inteli.edu.br/">Inteli</a> e pelos integrantes
+  <a href="https://github.com/souzajv">João Victor de Souza Campos</a>,
+  <a href="https://github.com/kauanmassuia">Kauan Massuia</a>,
+  <a href="https://github.com/kauarodriguessss">Kauã Rodrigues</a>,
+  <a href="https://github.com/lucastort1">Lucas Cozzolino Tort</a>,
+  <a href="https://github.com/lucas-nunes-matheus">Lucas Matheus Nunes</a>,
+  <a href="https://github.com/lucasbrasil9">Lucas Paiva Brasil</a>,
+  <a href="https://github.com/Viniciusibin">Vinícius Ibiapina</a>
+  está licenciado sob a
+  <a href="https://creativecommons.org/licenses/by/4.0/?ref=chooser-v1" target="_blank" rel="license noopener noreferrer">CC BY 4.0</a>.
+</p>
